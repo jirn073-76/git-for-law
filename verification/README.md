@@ -115,7 +115,7 @@ equally labelled document (`§_6_2`) back to its label.
 | Check | Result |
 |---|---|
 | Regression test for sections without versions (`tests/test_index_regression.py`) | fails on the old builder for every abbreviation of three or more words, passes now |
-| `pytest` | 318 passed, 7 skipped, 1 failed. The failure (`test_cli_module_main_exists`) also fails on `main`: it starts `python -m git_for_law_austria.diff` and needs the package installed. With `pip install -e .` see section 7. The 7 skipped tests need `data/laws/` |
+| `pytest` (system Python 3.13, no `data/laws`) | 318 passed, 7 skipped, 1 failed. The failure (`test_cli_module_main_exists`) also fails on `main`: it starts `python -m git_for_law_austria.diff` and needs the package installed. |
 | `ruff check .` | clean (21 findings on `main`) |
 | Index built from the hosted corpus | 1,339 laws, 23,483 versions, 58,435 sections; 18 laws excluded with a reason; no entry with zero versions or sections |
 | `scripts/check_site.py --all-versions` against the candidate serving that corpus | passed: list equals detail for all 1,339 laws, all 23,483 versions open with the listed number of sections, the diff of the two newest versions has the listed number of changes, the 18 excluded laws answer 404 `unavailable` |
@@ -124,7 +124,37 @@ equally labelled document (`§_6_2`) back to its label.
 
 ## 7. Setup, image and review
 
-See the end of this file; filled in after the container build and the clean-environment run.
+| Check | Result |
+|---|---|
+| Clean environment: `python3 -m venv .venv`, `pip install -e ".[dev]"`, `playwright install chromium`, `pytest` (excluding `tests/test_data_quality.py`, which needs the real corpus) | 344 passed, 1 warning, no failures. The `test_cli_module_main_exists` failure above comes from the package not being installed |
+| `ruff check .` with the system ruff 0.15.12 and the ruff 0.17.8 of the virtual environment | both clean; the rule set is pinned in `pyproject.toml` |
+| `podman build --build-arg SNAPSHOT_DATE=2026-05-15 -t git-for-law:rc .` | succeeded, image 5119b03047fc. The index is built inside the image from the copied repositories |
+| Container as the unprivileged user `app`, `podman run -d -p 127.0.0.1:8098:8081 git-for-law:rc` | starts, `/api/health` answers `{"status": "ok", "laws": 1339, "snapshot_date": "2026-05-15"}`; no "dubious ownership" errors from git |
+| `scripts/check_site.py --all-versions` against the container | passed, 23,483 versions opened, 7 min 15 s |
+| Browser on the container, the same 12 pages at 1366 and 390 px | no page error, no horizontal overflow, no `9000-01-01`; screenshots of ABGB, DSG diff, Impressum and mobile list looked at. Only expected console messages (404 for the two intentionally missing laws) |
+| Independent review (an agent that had not written the code) | verdict FIX FIRST: one blocker (bodies lost their first words), 9 should-fix findings. All addressed; regression tests added. The four reviews after that were not re-run as a separate agent pass |
+
+Checks on the container for the review findings: MinStG 1981 Art. II and AHG Art. 2 now start
+with their full sentences; the B-VG diff 1975-10-01 to 1976-07-01 no longer reports a removed
+placeholder section; the AußHV diff 2004-10-21 to 2005-10-01 compares the right annexes;
+IFG § 19 shows "(1) Mit der Vollziehung ..." after its heading.
+
+## 7a. Remaining items from the review that were not changed
+
+* `tests/test_data_quality.py` against the real corpus reports 2 of 1,357 laws as deficient
+  (VStG 1950 without repository, EisbBBV with three five-character bodies) and 256 tests as
+  skipped. With `data/laws` present, `pytest -m "not ui"` gives 3 failures, of which one is the
+  CLI-import failure above. These tests check the corpus, not the code, and they run only when a
+  corpus is present.
+* `src/git_for_law_austria/diff.py` (the command-line diff) reads the repositories on its own and
+  can therefore pair placeholder sections differently from the web API.
+* The pipeline can number two equally labelled documents differently after one of them is
+  repealed. `corpus.compare` pairs them by text, so the site diff stays correct; the stored ids
+  change nevertheless.
+* `RisClient` throttles within one process only. Two scripts run side by side would open two
+  connections to RIS.
+* The old `qa_checker.py` and `verify_all_laws.py` read law repositories directly and were not
+  rewritten; `match_law_index.py` and `disambiguate_and_finalize.py` were only lint-cleaned.
 
 ## 8. Requests to RIS
 
@@ -142,7 +172,8 @@ wait two seconds between requests. No announcement was sent.
 * Wording, section counts and diffs outside the sample of 50 laws.
 * Whether days on which provisions only cease to be in force matter for a reader of a given law.
 * The meaning of `9000-01-01` against official RIS documentation.
-* The server: running container, Caddy configuration, deployment steps.
+* The public server: running container, Caddy configuration, deployment steps. The container was
+  built and checked locally only.
 * The harvest code at scale. It was run on four small laws; the unit tests use recorded documents.
 * Other browsers than Chromium; screen readers.
 * The larger corpora (`deploy_merged`, `git-for-law-complete`). Their repositories for these
