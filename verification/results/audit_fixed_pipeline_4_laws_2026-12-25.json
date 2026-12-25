@@ -1,0 +1,568 @@
+{
+ "audited_laws_dir": "/home/n073/git-for-law/.audit/rebuild/laws",
+ "snapshot": "2026-12-25",
+ "ris_queried_on": "2026-12-25",
+ "sample_sha256": "3cacfa9da9d9671aa597e13fe59f4884802aeb65a370dcaaba0b1f60a1d85072",
+ "thresholds": {
+  "wording_match": 0.99,
+  "wording_minor": 0.9
+ },
+ "ris_requests_made": 0,
+ "laws": [
+  {
+   "abbrev": "BFRG 2010 bis 2013",
+   "gsn": "20006325",
+   "stored_versions": 1,
+   "ris_documents": 9,
+   "ris_documents_published_by_snapshot": 9,
+   "dates": {
+    "stored": 1,
+    "ris_published_by_snapshot": 1,
+    "stored_not_in_ris": [],
+    "missing_from_stored": [],
+    "ris_only_published_after_snapshot": [],
+    "sentinel_dates_stored": [],
+    "future_dates_stored": [],
+    "repeal_only_change_dates_not_versions": 2
+   },
+   "sections": [
+    {
+     "date": "2010-01-01",
+     "stored_sections": 6,
+     "ris_documents_in_force": 6,
+     "ris_header_documents_excluded": 1,
+     "ris_distinct_labels": 6,
+     "ris_labels_missing_in_stored": [],
+     "ris_labels_missing_count": 0,
+     "stored_not_in_ris_labels": [],
+     "stored_not_in_ris_count": 0,
+     "ris_labels_not_derivable": 0
+    }
+   ],
+   "wording": [
+    {
+     "date": "2010-01-01",
+     "nor": "NOR40106379",
+     "apa": "Art. 2 § 6",
+     "section_id": "Art_2_§_6",
+     "ris_chars": 164,
+     "located_by": "nor_id",
+     "stored_chars": 164,
+     "stored_found_in_ris": 1.0,
+     "ris_found_in_stored": 1.0,
+     "result": "match"
+    },
+    {
+     "date": "2010-01-01",
+     "nor": "NOR40106377",
+     "apa": "Art. 2 § 4",
+     "section_id": "Art_2_§_4",
+     "ris_chars": 1062,
+     "located_by": "nor_id",
+     "stored_chars": 1062,
+     "stored_found_in_ris": 1.0,
+     "ris_found_in_stored": 1.0,
+     "result": "match"
+    },
+    {
+     "date": "2010-01-01",
+     "nor": "NOR40108760",
+     "apa": "Art. 2 § 2",
+     "section_id": "Art_2_§_2",
+     "ris_chars": 2026,
+     "located_by": "nor_id",
+     "stored_chars": 2026,
+     "stored_found_in_ris": 1.0,
+     "ris_found_in_stored": 1.0,
+     "result": "match"
+    }
+   ],
+   "status": "checked"
+  },
+  {
+   "abbrev": "AnmG",
+   "gsn": "10000367",
+   "stored_versions": 3,
+   "ris_documents": 26,
+   "ris_documents_published_by_snapshot": 26,
+   "dates": {
+    "stored": 3,
+    "ris_published_by_snapshot": 3,
+    "stored_not_in_ris": [],
+    "missing_from_stored": [],
+    "ris_only_published_after_snapshot": [],
+    "sentinel_dates_stored": [],
+    "future_dates_stored": [],
+    "repeal_only_change_dates_not_versions": 0
+   },
+   "sections": [
+    {
+     "date": "1962-04-01",
+     "stored_sections": 19,
+     "ris_documents_in_force": 19,
+     "ris_header_documents_excluded": 1,
+     "ris_distinct_labels": 19,
+     "ris_labels_missing_in_stored": [],
+     "ris_labels_missing_count": 0,
+     "stored_not_in_ris_labels": [],
+     "stored_not_in_ris_count": 0,
+     "ris_labels_not_derivable": 0
+    },
+    {
+     "date": "1964-06-24",
+     "stored_sections": 20,
+     "ris_documents_in_force": 20,
+     "ris_header_documents_excluded": 1,
+     "ris_distinct_labels": 20,
+     "ris_labels_missing_in_stored": [],
+     "ris_labels_missing_count": 0,
+     "stored_not_in_ris_labels": [],
+     "stored_not_in_ris_count": 0,
+     "ris_labels_not_derivable": 0
+    },
+    {
+     "date": "1970-12-17",
+     "stored_sections": 25,
+     "ris_documents_in_force": 25,
+     "ris_header_documents_excluded": 1,
+     "ris_distinct_labels": 25,
+     "ris_labels_missing_in_stored": [],
+     "ris_labels_missing_count": 0,
+     "stored_not_in_ris_labels": [],
+     "stored_not_in_ris_count": 0,
+     "ris_labels_not_derivable": 0
+    }
+   ],
+   "wording": [
+    {
+     "date": "1962-04-01",
+     "nor": "NOR12006187",
+     "apa": "§ 22",
+     "section_id": "§_22",
+     "ris_chars": 184,
+     "located_by": "nor_id",
+     "stored_chars": 184,
+     "stored_found_in_ris": 1.0,
+     "ris_found_in_stored": 1.0,
+     "result": "match"
+    },
+    {
+     "date": "1962-04-01",
+     "nor": "NOR12006181",
+     "apa": "§ 13",
+     "section_id": "§_13",
+     "ris_chars": 519,
+     "located_by": "nor_id",
+     "stored_chars": 519,
+     "stored_found_in_ris": 1.0,
+     "ris_found_in_stored": 1.0,
+     "result": "match"
+    },
+    {
+     "date": "1962-04-01",
+     "nor": "NOR12006173",
+     "apa": "§ 5",
+     "section_id": "§_5",
+     "ris_chars": 723,
+     "located_by": "nor_id",
+     "stored_chars": 723,
+     "stored_found_in_ris": 1.0,
+     "ris_found_in_stored": 1.0,
+     "result": "match"
+    },
+    {
+     "date": "1964-06-24",
+     "nor": "NOR12006182",
+     "apa": "§ 14",
+     "section_id": "§_14",
+     "ris_chars": 284,
+     "located_by": "nor_id",
+     "stored_chars": 284,
+     "stored_found_in_ris": 1.0,
+     "ris_found_in_stored": 1.0,
+     "result": "match"
+    },
+    {
+     "date": "1964-06-24",
+     "nor": "NOR12006369",
+     "apa": "§ 20",
+     "section_id": "§_20",
+     "ris_chars": 1097,
+     "located_by": "nor_id",
+     "stored_chars": 1097,
+     "stored_found_in_ris": 1.0,
+     "ris_found_in_stored": 1.0,
+     "result": "match"
+    },
+    {
+     "date": "1964-06-24",
+     "nor": "NOR12006187",
+     "apa": "§ 22",
+     "section_id": "§_22",
+     "ris_chars": 184,
+     "located_by": "nor_id",
+     "stored_chars": 184,
+     "stored_found_in_ris": 1.0,
+     "ris_found_in_stored": 1.0,
+     "result": "match"
+    },
+    {
+     "date": "1970-12-17",
+     "nor": "NOR12006171",
+     "apa": "§ 3",
+     "section_id": "§_3",
+     "ris_chars": 870,
+     "located_by": "nor_id",
+     "stored_chars": 870,
+     "stored_found_in_ris": 1.0,
+     "ris_found_in_stored": 1.0,
+     "result": "match"
+    },
+    {
+     "date": "1970-12-17",
+     "nor": "NOR12006185",
+     "apa": "§ 19",
+     "section_id": "§_19",
+     "ris_chars": 682,
+     "located_by": "nor_id",
+     "stored_chars": 682,
+     "stored_found_in_ris": 1.0,
+     "ris_found_in_stored": 1.0,
+     "result": "match"
+    },
+    {
+     "date": "1970-12-17",
+     "nor": "NOR12006178",
+     "apa": "§ 10",
+     "section_id": "§_10",
+     "ris_chars": 842,
+     "located_by": "nor_id",
+     "stored_chars": 842,
+     "stored_found_in_ris": 1.0,
+     "ris_found_in_stored": 1.0,
+     "result": "match"
+    }
+   ],
+   "diff": {
+    "from": "1964-06-24",
+    "to": "1970-12-17",
+    "stored_changed": 5,
+    "ris_changed": 5,
+    "both": 5,
+    "stored_only": [],
+    "stored_only_count": 0,
+    "ris_only": [],
+    "ris_only_count": 0
+   },
+   "status": "checked"
+  },
+  {
+   "abbrev": "C-HG",
+   "gsn": "20011109",
+   "stored_versions": 5,
+   "ris_documents": 13,
+   "ris_documents_published_by_snapshot": 13,
+   "dates": {
+    "stored": 5,
+    "ris_published_by_snapshot": 5,
+    "stored_not_in_ris": [],
+    "missing_from_stored": [],
+    "ris_only_published_after_snapshot": [],
+    "sentinel_dates_stored": [],
+    "future_dates_stored": [],
+    "repeal_only_change_dates_not_versions": 3
+   },
+   "sections": [
+    {
+     "date": "2020-04-05",
+     "stored_sections": 8,
+     "ris_documents_in_force": 8,
+     "ris_header_documents_excluded": 1,
+     "ris_distinct_labels": 8,
+     "ris_labels_missing_in_stored": [],
+     "ris_labels_missing_count": 0,
+     "stored_not_in_ris_labels": [],
+     "stored_not_in_ris_count": 0,
+     "ris_labels_not_derivable": 0
+    },
+    {
+     "date": "2021-07-01",
+     "stored_sections": 9,
+     "ris_documents_in_force": 9,
+     "ris_header_documents_excluded": 1,
+     "ris_distinct_labels": 8,
+     "ris_labels_missing_in_stored": [],
+     "ris_labels_missing_count": 0,
+     "stored_not_in_ris_labels": [],
+     "stored_not_in_ris_count": 0,
+     "ris_labels_not_derivable": 0
+    },
+    {
+     "date": "2023-04-21",
+     "stored_sections": 3,
+     "ris_documents_in_force": 3,
+     "ris_header_documents_excluded": 1,
+     "ris_distinct_labels": 3,
+     "ris_labels_missing_in_stored": [],
+     "ris_labels_missing_count": 0,
+     "stored_not_in_ris_labels": [],
+     "stored_not_in_ris_count": 0,
+     "ris_labels_not_derivable": 0
+    }
+   ],
+   "wording": [
+    {
+     "date": "2020-04-05",
+     "nor": "NOR40222354",
+     "apa": "§ 6",
+     "section_id": "§_6",
+     "ris_chars": 541,
+     "located_by": "nor_id",
+     "stored_chars": 541,
+     "stored_found_in_ris": 1.0,
+     "ris_found_in_stored": 1.0,
+     "result": "match"
+    },
+    {
+     "date": "2020-04-05",
+     "nor": "NOR40222351",
+     "apa": "§ 3",
+     "section_id": "§_3",
+     "ris_chars": 676,
+     "located_by": "nor_id",
+     "stored_chars": 676,
+     "stored_found_in_ris": 1.0,
+     "ris_found_in_stored": 1.0,
+     "result": "match"
+    },
+    {
+     "date": "2020-04-05",
+     "nor": "NOR40222355",
+     "apa": "§ 7",
+     "section_id": "§_7",
+     "ris_chars": 97,
+     "located_by": "nor_id",
+     "stored_chars": 97,
+     "stored_found_in_ris": 1.0,
+     "ris_found_in_stored": 1.0,
+     "result": "match"
+    },
+    {
+     "date": "2021-07-01",
+     "nor": "NOR40222356",
+     "apa": "§ 8",
+     "section_id": "§_8",
+     "ris_chars": 163,
+     "located_by": "nor_id",
+     "stored_chars": 163,
+     "stored_found_in_ris": 1.0,
+     "ris_found_in_stored": 1.0,
+     "result": "match"
+    },
+    {
+     "date": "2021-07-01",
+     "nor": "NOR40224492",
+     "apa": "§ 6",
+     "section_id": "§_6",
+     "ris_chars": 1241,
+     "located_by": "nor_id",
+     "stored_chars": 1241,
+     "stored_found_in_ris": 1.0,
+     "ris_found_in_stored": 1.0,
+     "result": "match"
+    },
+    {
+     "date": "2021-07-01",
+     "nor": "NOR40237320",
+     "apa": "§ 6",
+     "section_id": "§_6_2",
+     "ris_chars": 2059,
+     "located_by": "nor_id",
+     "stored_chars": 2059,
+     "stored_found_in_ris": 1.0,
+     "ris_found_in_stored": 1.0,
+     "result": "match"
+    },
+    {
+     "date": "2023-04-21",
+     "nor": "NOR40222352",
+     "apa": "§ 4",
+     "section_id": "§_4",
+     "ris_chars": 684,
+     "located_by": "nor_id",
+     "stored_chars": 684,
+     "stored_found_in_ris": 1.0,
+     "ris_found_in_stored": 1.0,
+     "result": "match"
+    },
+    {
+     "date": "2023-04-21",
+     "nor": "NOR40222353",
+     "apa": "§ 5",
+     "section_id": "§_5",
+     "ris_chars": 420,
+     "located_by": "nor_id",
+     "stored_chars": 420,
+     "stored_found_in_ris": 1.0,
+     "ris_found_in_stored": 1.0,
+     "result": "match"
+    },
+    {
+     "date": "2023-04-21",
+     "nor": "NOR40252100",
+     "apa": "§ 6",
+     "section_id": "§_6",
+     "ris_chars": 117,
+     "located_by": "nor_id",
+     "stored_chars": 117,
+     "stored_found_in_ris": 1.0,
+     "ris_found_in_stored": 1.0,
+     "result": "match"
+    }
+   ],
+   "diff": {
+    "from": "2021-09-10",
+    "to": "2023-04-21",
+    "stored_changed": 7,
+    "ris_changed": 6,
+    "both": 6,
+    "stored_only": [
+     "§_6_2"
+    ],
+    "stored_only_count": 1,
+    "ris_only": [],
+    "ris_only_count": 0
+   },
+   "status": "checked"
+  },
+  {
+   "abbrev": "ESchV",
+   "gsn": "20006879",
+   "stored_versions": 2,
+   "ris_documents": 9,
+   "ris_documents_published_by_snapshot": 9,
+   "dates": {
+    "stored": 2,
+    "ris_published_by_snapshot": 2,
+    "stored_not_in_ris": [],
+    "missing_from_stored": [],
+    "ris_only_published_after_snapshot": [],
+    "sentinel_dates_stored": [],
+    "future_dates_stored": [],
+    "repeal_only_change_dates_not_versions": 0
+   },
+   "sections": [
+    {
+     "date": "2010-09-01",
+     "stored_sections": 6,
+     "ris_documents_in_force": 6,
+     "ris_header_documents_excluded": 1,
+     "ris_distinct_labels": 6,
+     "ris_labels_missing_in_stored": [],
+     "ris_labels_missing_count": 0,
+     "stored_not_in_ris_labels": [],
+     "stored_not_in_ris_count": 0,
+     "ris_labels_not_derivable": 0
+    },
+    {
+     "date": "2012-07-14",
+     "stored_sections": 6,
+     "ris_documents_in_force": 6,
+     "ris_header_documents_excluded": 1,
+     "ris_distinct_labels": 6,
+     "ris_labels_missing_in_stored": [],
+     "ris_labels_missing_count": 0,
+     "stored_not_in_ris_labels": [],
+     "stored_not_in_ris_count": 0,
+     "ris_labels_not_derivable": 0
+    }
+   ],
+   "wording": [
+    {
+     "date": "2010-09-01",
+     "nor": "NOR40121293",
+     "apa": "§ 5",
+     "section_id": "§_5",
+     "ris_chars": 58,
+     "located_by": "nor_id",
+     "stored_chars": 58,
+     "stored_found_in_ris": 1.0,
+     "ris_found_in_stored": 1.0,
+     "result": "match"
+    },
+    {
+     "date": "2010-09-01",
+     "nor": "NOR40121295",
+     "apa": "Anl. 1",
+     "section_id": "Anlage_1",
+     "ris_chars": 62,
+     "located_by": "nor_id",
+     "stored_chars": 62,
+     "stored_found_in_ris": 1.0,
+     "ris_found_in_stored": 1.0,
+     "result": "match"
+    },
+    {
+     "date": "2010-09-01",
+     "nor": "NOR40121291",
+     "apa": "§ 3",
+     "section_id": "§_3",
+     "ris_chars": 1450,
+     "located_by": "nor_id",
+     "stored_chars": 1450,
+     "stored_found_in_ris": 1.0,
+     "ris_found_in_stored": 1.0,
+     "result": "match"
+    },
+    {
+     "date": "2012-07-14",
+     "nor": "NOR40141062",
+     "apa": "§ 5",
+     "section_id": "§_5",
+     "ris_chars": 73,
+     "located_by": "nor_id",
+     "stored_chars": 73,
+     "stored_found_in_ris": 1.0,
+     "ris_found_in_stored": 1.0,
+     "result": "match"
+    },
+    {
+     "date": "2012-07-14",
+     "nor": "NOR40121292",
+     "apa": "§ 4",
+     "section_id": "§_4",
+     "ris_chars": 645,
+     "located_by": "nor_id",
+     "stored_chars": 645,
+     "stored_found_in_ris": 1.0,
+     "ris_found_in_stored": 1.0,
+     "result": "match"
+    },
+    {
+     "date": "2012-07-14",
+     "nor": "NOR40141063",
+     "apa": "Anl. 1",
+     "section_id": "Anlage_1",
+     "ris_chars": 71,
+     "located_by": "nor_id",
+     "stored_chars": 71,
+     "stored_found_in_ris": 1.0,
+     "ris_found_in_stored": 1.0,
+     "result": "match"
+    }
+   ],
+   "diff": {
+    "from": "2010-09-01",
+    "to": "2012-07-14",
+    "stored_changed": 2,
+    "ris_changed": 2,
+    "both": 2,
+    "stored_only": [],
+    "stored_only_count": 0,
+    "ris_only": [],
+    "ris_only_count": 0
+   },
+   "status": "checked"
+  }
+ ]
+}

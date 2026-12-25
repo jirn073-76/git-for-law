@@ -29,7 +29,7 @@ LIST_TAGS = {
 
 # Elements that separate words inside a table cell although RIS puts no space there.
 CELL_BREAKS = {
-    "absatz", "abstand", "br", "listelem", "nbsp", "schlussteil", "symbol", "tab",
+    "absatz", "abstand", "br", "listelem", "nbsp", "schluss", "schlussteil", "symbol", "tab",
     "table", "td", "th", "tr", "ueberschrift",
 }
 
@@ -205,7 +205,7 @@ def parse_nor_xml(xml_text: str, nor_id: str, apa: str = "") -> dict:
                     if t:
                         heading_parts.append(t)
 
-            elif tag in ("absatz", "listelem", "schlussteil", "beschr"):
+            elif tag in ("absatz", "listelem", "schlussteil", "schluss", "beschr"):
                 if ct != "text":
                     continue
                 pieces = _split_at_tables(child)
@@ -386,7 +386,7 @@ def _process_list(list_elem, blocks):
 
     for child in list_elem:
         tag = strip_ns(child.tag)
-        if tag == "schlussteil" and child.get("ct") == "text":
+        if tag in ("schlussteil", "schluss") and child.get("ct") == "text":
             for piece in _split_at_tables(child):
                 if isinstance(piece, str):
                     schluss_items.append({"text": piece})

@@ -325,7 +325,12 @@ def audit_law(abbrev: str, gsn: str | None, repo: Path, ris: RisClient,
                 unmapped += 1
             else:
                 ris_ids.setdefault(sid, []).append(d)
-        stored_ids = set(fassung)
+        # New harvests keep equally labelled documents as <id>, <id>_2, ...; count them under <id>.
+        stored_ids = set()
+        for key in fassung:
+            base = re.sub(r"_\d+$", "", key)
+            stored_ids.add(base if base != key and len(ris_ids.get(base, [])) > 1 else key)
+        by_document = {sec.get("nor_id"): key for key, sec in fassung.items() if sec.get("nor_id")}
         out["sections"].append({
             "date": date,
             "stored_sections": len(fassung),
@@ -360,7 +365,11 @@ def audit_law(abbrev: str, gsn: str | None, repo: Path, ris: RisClient,
                 # RIS prints the heading inside the text block; the corpus stores it separately.
                 return letters(sec.get("heading", "") + " " + sec.get("body", ""))
 
-            if sid in fassung:
+            if d["nor"] in by_document:
+                entry["located_by"] = "nor_id"
+                entry["section_id"] = by_document[d["nor"]]
+                stored = stored_text(fassung[by_document[d["nor"]]])
+            elif sid in fassung:
                 stored = stored_text(fassung[sid])
             else:
                 best, best_score = None, 0.0

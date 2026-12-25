@@ -252,3 +252,13 @@ class TestAssembleFassung:
         assert stored["nor_id"] == "NOR40045733"
         assert stored["fassung_vom"] == "2004-01-01"
         assert stored["body"] == parsed["body"]
+
+
+class TestClosingText:
+    """`schluss` holds the words that follow an enumeration; without them the sentence is cut off."""
+
+    def test_closing_words_after_a_list_are_kept(self):
+        xml = (FIXTURES / "NOR12006171.xml").read_text(encoding="utf-8")
+        body = nor_xml.parse_nor_xml(xml, "NOR12006171", "§ 3")["body"]
+        assert "umgesiedelt worden ist, weil sie in ihrer Heimat" in body
+        assert body.count("umgesiedelt worden ist, weil sie in ihrer Heimat") == 1
