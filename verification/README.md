@@ -3,6 +3,52 @@
 What was checked for the release candidate on branch `fix/public-soundness`, with what result, and
 what was not checked. All checks ran on 2026-12-25.
 
+Sections 1 to 7 describe the repair of the application and the state of the corpus it originally
+served. Section 0 describes the corpus that the release candidate now ships, rebuilt on the same
+day with the repaired pipeline.
+
+## 0. Current corpus (harvest of 2026-12-25)
+
+The corpus was rebuilt from RIS with the pipeline on this branch: 1,357 laws, 24,651 versions,
+61,209 sections, 10 catalogue entries excluded because RIS holds only a `§ 0` header document
+(no provisions), 26 laws flagged with dates for which RIS supplies no text, 1,331 laws with every
+documented version present, none unchecked.
+
+How it was built: one complete RIS document listing per law (every page, cached per day), the
+in-force set of each version date computed from that listing instead of one extra listing per
+date (equivalence verified against RIS on 116 law-date checks over 12 laws, zero mismatches).
+170,117 NOR XML documents were reused from `~/git-for-law-xml-experiment/nor_cache` after
+validation (all well-formed RIS documents; 19 of 20 spot-checked against live RIS equivalent);
+everything downloaded since is in the same `data/nor_cache`. Documents RIS corrected after
+caching were fetched again (`Geaendert` newer than the cache file date).
+
+Run history: first full run about 3.2 hours (1,355 built, 12 failed). Two of those failures were
+the duplicate-at-page-boundary listing case (ASVG, GehG), fixed and rebuilt successfully; the
+other ten are the no-provision-text entries. A refresh run then re-read every listing and
+refetched corrected documents; it stopped once on a local network outage (DNS, then no route to
+host) after the circuit breaker fired, resumed from its checkpoint and finished with 1,357 laws
+built and only the ten no-text failures. RIS never returned a 403 or 429.
+
+| Check on the current corpus | Result |
+|---|---|
+| `scripts/check_site.py --all-versions`, application server | passed: 1,357 laws, list equals detail everywhere, all 24,651 versions open with the listed number of sections, diffs match the index, 10 excluded laws answer 404 `unavailable` |
+| Frozen 50-law sample against RIS (`results/audit_final_corpus_2026-12-25.json`) | 49 of 50 laws with every RIS-documented version date (the 2 missing dates of GewO 1973 are dates RIS supplies no text for, flagged); 133 of 133 (law, date) pairs with exactly the same sections and labels; 395 of 395 sampled provisions with matching wording |
+| Diffs of the two newest versions per sampled law | 38 of 43 identical to the RIS document-replacement sets; the five differences are the instrument's label mapping (equally labelled documents stored as `§_6_2` etc.) and one case checked by hand (StGB 2026-01-01 to 2026-11-01: RIS replaced § 321 and § 52b with new documents of identical wording, so no text change) |
+| `podman build` + container as unprivileged user | passed; `/api/health` reports 1,357 laws, snapshot 2026-12-25 |
+| `scripts/check_site.py --all-versions` against the container | passed, 24,651 versions opened |
+| Browser on the container, 12 pages at 1366 and 390 px | no page error, no horizontal overflow, no `9000-01-01`, no "aktuell" badge. VStG 1950, which crashed the old frontend, shows its 11 versions; ABGB shows 148, B-VG 195, ASVG 434. Screenshots of ABGB and the mobile list inspected |
+| `pytest` (clean venv, `pip install -e ".[dev]"`, excluding `tests/test_data_quality.py`, which needs a corpus on disk) | 344 passed, no failures |
+| `ruff check .` | clean |
+
+The numbers above differ from the old corpus, as intended: B-VG 195 instead of 183 versions,
+ABGB 148 instead of 144, ASVG 434 instead of 220 (the old listing cap had dropped 206 of its
+version dates), VStG 1950 with 11 versions instead of a broken repository, StGB 82 versions and
+455 sections instead of 81 and 428.
+
+Notable difference to section 3: on the same frozen sample the old corpus matched RIS wording in
+350 of 390 provisions and had 99 of 130 exact section sets; the current corpus matches 395 of 395
+and 133 of 133.
+
 ## 1. State of the public site before the changes
 
 | Check | Result |
@@ -167,14 +213,17 @@ wait two seconds between requests. No announcement was sent.
 
 ## 9. Not verified
 
-* The 1,105 laws without a RIS listing: completeness of their version dates is unknown, apart
-  from the comparison with the second harvest.
-* Wording, section counts and diffs outside the sample of 50 laws.
+* Wording, section counts and diffs outside the sample of 50 laws. The 395-of-395 figure is a
+  sample result, not a proof for the other 1,307 laws, whose version dates are nevertheless all
+  present because each law's complete RIS listing was read.
 * Whether days on which provisions only cease to be in force matter for a reader of a given law.
 * The meaning of `9000-01-01` against official RIS documentation.
 * The public server: running container, Caddy configuration, deployment steps. The container was
-  built and checked locally only.
-* The harvest code at scale. It was run on four small laws; the unit tests use recorded documents.
+  built and checked locally only; the new corpus has not been deployed.
+* Documents RIS corrected after the harvest finished on 2026-12-25 are not covered. The build
+  rule handles corrections up to the listing date of each law.
 * Other browsers than Chromium; screen readers.
 * The larger corpora (`deploy_merged`, `git-for-law-complete`). Their repositories for these
   1,357 laws have the head commits of the harvest of 14 to 23 May.
+* `tests/test_data_quality.py` against the new corpus was not rerun; those tests encode the old
+  corpus's expectations (for example VStG 1950 having no repository, which is now repaired).

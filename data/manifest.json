@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-25T10:50:48Z",
+ "generated_at": "2026-12-25T22:25:20Z",
  "snapshot_date": "2026-12-25",
  "source": {
   "name": "Rechtsinformationssystem des Bundes (RIS), Bundesrecht konsolidiert",
@@ -30,8 +30,8 @@
   "generated_by": "scripts/make_known_issues.py --harvest-report",
   "snapshot": "2026-12-25",
   "harvest_report": {
-   "started_at": "2026-12-25T10:43:39Z",
-   "finished_at": "2026-12-25T10:47:26Z",
+   "started_at": "2026-12-25T20:12:56Z",
+   "finished_at": "2026-12-25T22:00:24Z",
    "user_agent": "git-for-law/0.2 (+https://github.com/jirn073-76/git-for-law; d.ramadani@ieee.org)"
   },
   "summary": {
@@ -113,9 +113,9 @@
    "evidence": "harvest_report"
   }
  ],
- "corpus_fingerprint": "sha256:083fd10ba4c66b18197c457be32a7ec9a2aee2238abe4a8d9a4e987bbb166a56",
+ "corpus_fingerprint": "sha256:1aa65dcf8ca3c16176a8ad5032a896b6a7da611c012152a3ea237885fa023986",
  "files": {
   "laws_index.json": "sha256:18c5e6387f1ba9ab25b5d2af0855fc28738dbd08e54b280f1a3f3b60fe9c0970",
-  "versions_index.json": "sha256:522b51d4f8a1a23778acf6efa93e348157c377b37e3b15b3b68a23929a1ceab7"
+  "versions_index.json": "sha256:d780de0c5ad48d3fe45c6759cc863b7462a00955993f838cf25214b059a21ec9"
  }
 }
