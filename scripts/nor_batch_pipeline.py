@@ -28,7 +28,7 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -39,7 +39,6 @@ from git_for_law_austria.nor_xml import (  # noqa: E402
     NORCache,
     assemble_fassung,
     fetch_listing,
-    fetch_nor_index,
     fetch_nor_xml,
     parse_nor_xml,
     strip_ns,
@@ -104,21 +103,47 @@ def _write_json(path: Path, data: dict) -> None:
     tmp.replace(path)
 
 
-def fetch_ogd_metadata(gsn: str, client: RisClient) -> list[dict]:
-    """Every document RIS lists for a Gesetzesnummer: nor_id, fassung_vom, aenderung.
+def fetch_ogd_metadata(gsn: str, client: RisClient, cache: NORCache | None = None) -> list[dict]:
+    """Every document RIS lists for a Gesetzesnummer, with the fields the build needs.
 
-    `fassung_vom` is empty for documents without a date of entry into force.
+    `fassung_vom` is empty for documents without a date of entry into force; `akra`
+    is empty for documents that have not ceased to be in force.
+
+    With a cache, the listing is stored per day (meta_<gsn>_<date>.json), so a
+    resumed run does not fetch it again, and `geaendert` lets the build detect
+    documents RIS corrected after they were cached.
     """
+    cache_key = f"meta_{gsn}_{datetime.now(timezone.utc).date().isoformat()}.json"
+    if cache is not None:
+        cached = cache.get_json(cache_key)
+        if cached is not None:
+            return cached
     items = []
     for ref in fetch_listing(client, {"Applikation": "BrKons", "Gesetzesnummer": gsn}):
         meta = ref["Data"]["Metadaten"]
         br = meta.get("Bundesrecht", {}).get("BrKons", {})
         items.append({
             "nor_id": meta["Technisch"]["ID"],
+            "apa": br.get("ArtikelParagraphAnlage") or "",
             "fassung_vom": br.get("Inkrafttretensdatum") or "",
+            "akra": br.get("Ausserkrafttretensdatum") or "",
             "aenderung": br.get("Kundmachungsorgan") or "",
+            "geaendert": (meta.get("Allgemein", {}) or {}).get("Geaendert") or "",
         })
+    if cache is not None:
+        cache.put_json(cache_key, items)
     return items
+
+
+def in_force_on(items: list[dict], date: str) -> list[dict]:
+    """Documents in force on a date, computed from the full listing of the law.
+
+    Equivalent to RIS's Fassung.FassungVom listing, verified on 116 (law, date)
+    checks over 12 laws on 2026-12-25, including 9000-01-01 placeholder dates.
+    """
+    return [item for item in items
+            if item["fassung_vom"] and item["fassung_vom"] <= date
+            and (not item["akra"] or item["akra"] >= date)]
 
 
 def _notes_by_date(items: list[dict]) -> dict[str, str]:
@@ -156,6 +181,23 @@ def _commit_version(repo: Path, abbrev: str, date: str, note: str, sections: dic
     _git(repo, "commit", "-m", f"{abbrev} [{date}]: {note[:120]}", date=f"{day} 12:00:00 +0000")
 
 
+def _drop_stale_document(cache: NORCache, nor_id: str, geaendert: str) -> None:
+    """Delete a cached document that RIS corrected after it was downloaded.
+
+    Cache files keep their original modification time, so a document RIS changed
+    after that day is fetched again instead of serving outdated wording.
+    """
+    path = cache.cache_dir / f"{nor_id}.xml"
+    if not geaendert or not path.exists():
+        return
+    try:
+        corrected = datetime.fromisoformat(geaendert).date()
+    except ValueError:
+        return
+    if datetime.fromtimestamp(path.stat().st_mtime, timezone.utc).date() < corrected:
+        path.unlink()
+
+
 def _previous(target: Path) -> Path:
     return target.with_name(f".{target.name}.previous")
 
@@ -189,7 +231,8 @@ def _build_law(gsn: str, abbrev: str, client: RisClient, paths: Paths, entry: di
         raise ValueError(f"{target} exists and is not a directory")
     _recover(target)
 
-    items = fetch_ogd_metadata(gsn, client)
+    cache = NORCache(paths.cache_dir)
+    items = fetch_ogd_metadata(gsn, client, cache)
     notes = _notes_by_date(items)
     entry["ris_documents"] = len(items)
     if unannounced_limit is not None and len(items) > unannounced_limit:
@@ -201,12 +244,12 @@ def _build_law(gsn: str, abbrev: str, client: RisClient, paths: Paths, entry: di
     if not notes:
         raise ValueError("RIS lists no document with a date of entry into force")
 
-    cache = NORCache(paths.cache_dir)
     parsed: dict[str, dict] = {}
 
     def section(ref: dict) -> dict:
         nor_id = ref["nor_id"]
         if nor_id not in parsed:
+            _drop_stale_document(cache, nor_id, ref.get("geaendert", ""))
             xml_text = fetch_nor_xml(nor_id, cache, client)
             tags = {strip_ns(elem.tag) for elem in ET.fromstring(xml_text).iter()}
             _unknown_tags.update(tags - _KNOWN_TAGS)
@@ -224,8 +267,8 @@ def _build_law(gsn: str, abbrev: str, client: RisClient, paths: Paths, entry: di
         _git(building, "init", "-q")
         for date, note in notes.items():
             try:
-                refs = fetch_nor_index(gsn, date, cache, client)
-                sections = assemble_fassung([section(ref) for ref in refs], date)
+                # No per-date listing: the full listing above already says what is in force.
+                sections = assemble_fassung([section(ref) for ref in in_force_on(items, date)], date)
             except OutsidePermittedHours:
                 raise
             except Exception as exc:
@@ -323,6 +366,15 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
                         help="send requests outside the hours RIS permits; only with the "
                              "agreement of the RIS operators")
     parser.add_argument("--user-agent", default=USER_AGENT, help="default: %(default)s")
+    parser.add_argument("--laws-dir", type=Path, help="where to write the law repositories")
+    parser.add_argument("--cache-dir", type=Path,
+                        help="NOR XML and listing cache; new downloads are added here for later runs")
+    parser.add_argument("--gsn-map", type=Path)
+    parser.add_argument("--checkpoint", type=Path)
+    parser.add_argument("--report", type=Path)
+    parser.add_argument("--max-consecutive-failures", type=int, default=10, metavar="N",
+                        help="stop after N consecutive failed laws (default 10, 0 = never stop). "
+                             "Prevents hammering RIS for days if it starts refusing requests.")
     return parser.parse_args(argv)
 
 
@@ -334,6 +386,12 @@ def main(
     now: Callable[[], datetime] = lambda: datetime.now(timezone.utc),
 ) -> int:
     args = _parse_args(argv)
+    overrides = {key: value for key, value in {
+        "laws_dir": args.laws_dir, "cache_dir": args.cache_dir, "gsn_map": args.gsn_map,
+        "checkpoint": args.checkpoint, "report": args.report,
+    }.items() if value is not None}
+    if overrides:
+        paths = replace(paths, **overrides)
 
     if not args.only and not args.announced:
         print(f"Refusing to start: {ANNOUNCE_RULE} Confirm with --announced.", file=sys.stderr)
@@ -377,6 +435,7 @@ def main(
         "laws": load_report_laws(paths.report),
     }
     failed = []
+    consecutive_failures = 0
     for position, (gsn, abbrev) in enumerate(pending):
         try:
             entry = process_law(gsn, abbrev, client, paths,
@@ -391,9 +450,20 @@ def main(
         _write_json(paths.report, report)
         if entry["status"] != "ok":
             failed.append(abbrev)
-        elif not args.only:
-            done.add(gsn)
-            save_checkpoint(done, paths.checkpoint)
+            consecutive_failures += 1
+        else:
+            consecutive_failures = 0
+            if not args.only:
+                done.add(gsn)
+                save_checkpoint(done, paths.checkpoint)
+        if args.max_consecutive_failures and consecutive_failures >= args.max_consecutive_failures:
+            report["finished_at"] = _timestamp()
+            _write_json(paths.report, report)
+            print(f"STOPPED: {consecutive_failures} consecutive laws failed. "
+                  f"Last error: {entry['errors'][:1]}. RIS may be refusing requests. "
+                  "Progress is checkpointed; investigate before rerunning the same command.",
+                  file=sys.stderr)
+            return 4
 
     report["finished_at"] = _timestamp()
     _write_json(paths.report, report)

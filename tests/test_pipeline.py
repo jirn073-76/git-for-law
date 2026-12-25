@@ -102,8 +102,10 @@ class FakeClient:
     def _reference(d):
         return {"Data": {"Metadaten": {
             "Technisch": {"ID": d["nor_id"]},
+            "Allgemein": {"Geaendert": d.get("geaendert", "")},
             "Bundesrecht": {"BrKons": {
                 "ArtikelParagraphAnlage": d["apa"], "Inkrafttretensdatum": d["start"],
+                "Ausserkrafttretensdatum": "" if d["end"] == "9999-12-31" else d["end"],
                 "Kundmachungsorgan": d["note"],
             }},
         }}}
@@ -324,7 +326,7 @@ def make_paths_with_new_cache(paths):
 
 
 FAILURES = [
-    ("listing", (GSN, 1)), ("index", "2004-01-01"), ("document", "NOR40045733"),
+    ("listing", (GSN, 1)), ("document", "NOR10000002"), ("document", "NOR40045733"),
 ]
 
 
@@ -353,7 +355,7 @@ class TestFailedLaw:
         paths.gsn_map.write_text(json.dumps({"20000002": "IFG", GSN: "B-VG"}))
         ifg = doc("NOR40260553", "§ 19", "2025-09-01", xml=fixture_xml("NOR40260553"),
                   gsn="20000002")
-        client = FakeClient([*BVG, ifg], on_request=fail_on("index", "1930-01-03"))
+        client = FakeClient([*BVG, ifg], on_request=fail_on("document", "NOR10000003"))
         assert run(paths, client, "--announced") == 1
         assert pipeline.load_checkpoint(paths.checkpoint) == {"20000002"}
         client = FakeClient([*BVG, ifg])
@@ -378,7 +380,7 @@ class TestFailedLaw:
         seen = []
 
         def interrupt(kind, key):
-            if (kind, key) == ("index", "9000-01-01"):
+            if (kind, key) == ("document", "NOR10000002"):
                 seen.extend(p.name for p in paths.laws_dir.iterdir())
                 raise KeyboardInterrupt
 
@@ -411,7 +413,8 @@ class TestFailedLaw:
         (paths.laws_dir / "B-VG").rename(paths.laws_dir / ".B-VG.previous")
         (paths.laws_dir / ".B-VG.building").mkdir()
         client = FakeClient(BVG, on_request=fail_on("listing", (GSN, 1)))
-        pipeline.process_law(GSN, "B-VG", client, paths)
+        # A fresh cache forces the metadata listing to be fetched, so the build fails.
+        pipeline.process_law(GSN, "B-VG", client, make_paths_with_new_cache(paths))
         assert tree(paths.laws_dir / "B-VG") == before
         pipeline.process_law(GSN, "B-VG", FakeClient(BVG), paths)
         assert [p.name for p in paths.laws_dir.iterdir()] == ["B-VG"]
@@ -653,3 +656,81 @@ class TestReviewFindings:
             (paths.cache_dir / f"{GSN}_{date}.json").write_text("[]")      # a partial listing of the old format
         entry = pipeline.process_law(GSN, "B-VG", FakeClient(BVG), paths)
         assert entry["status"] == "ok" and entry["dates_built"] == dates
+
+
+class TestRunSafety:
+    def test_stops_after_consecutive_failures_instead_of_hammering(self, paths, monkeypatch):
+        paths.gsn_map.write_text(json.dumps({"1": "A", "2": "B", "3": "C", "4": "D"}))
+        calls = []
+
+        def always_fail(gsn, abbrev, client, paths, unannounced_limit=None):
+            calls.append(abbrev)
+            return {"status": "failed", "errors": ["HTTP 403 blocked"], "gsn": gsn}
+
+        monkeypatch.setattr(pipeline, "process_law", always_fail)
+        rc = pipeline.main(["--announced", "--allow-office-hours", "--max-consecutive-failures", "2"], paths=paths)
+        assert rc == 4
+        assert calls == ["A", "B"]
+
+    def test_cli_path_overrides(self, paths, tmp_path, monkeypatch):
+        other = tmp_path / "elsewhere"
+        seen = {}
+
+        def ok(gsn, abbrev, client, paths, unannounced_limit=None):
+            seen["laws_dir"] = paths.laws_dir
+            return {"status": "ok", "errors": [], "gsn": gsn, "dates_built": []}
+
+        monkeypatch.setattr(pipeline, "process_law", ok)
+        rc = pipeline.main(["--announced", "--allow-office-hours", "--laws-dir", str(other)], paths=paths)
+        assert rc == 0 and seen["laws_dir"] == other
+
+
+class TestInForceComputation:
+    @pytest.mark.parametrize("date,expected", [
+        ("1930-01-03", {"NOR10000001", "NOR10000003"}),
+        ("2004-01-01", {"NOR40045733", "NOR10000002", "NOR10000003"}),
+        ("2003-12-31", {"NOR10000001", "NOR10000003"}),
+        ("9000-01-01", {"NOR40045733", "NOR10000002", "NOR10000003", "NOR10000004"}),
+    ])
+    def test_matches_the_ris_per_date_listing(self, date, expected):
+        items = pipeline.fetch_ogd_metadata(GSN, FakeClient(BVG))
+        assert {r["nor_id"] for r in pipeline.in_force_on(items, date)} == expected
+
+    def test_no_per_date_listing_is_requested(self, paths):
+        client = FakeClient(BVG)
+        assert pipeline.process_law(GSN, "B-VG", client, paths)["status"] == "ok"
+        assert {kind for kind, _ in client.calls} == {"listing", "document"}
+
+
+class TestStaleCacheRefresh:
+    def test_document_corrected_after_caching_is_fetched_again(self, paths):
+        paths.cache_dir.mkdir(parents=True)
+        nor = "NOR40045733"
+        cached = paths.cache_dir / f"{nor}.xml"
+        cached.write_text(fixture_xml(nor))
+        old = datetime(2026, 5, 24, tzinfo=timezone.utc).timestamp()
+        os.utime(cached, (old, old))
+        docs = [dict(d) for d in BVG]
+        for d in docs:
+            d["geaendert"] = "2026-12-01"
+        client = FakeClient(docs)
+        entry = pipeline.process_law(GSN, "B-VG", client, paths)
+        assert entry["status"] == "ok"
+        assert ("document", nor) in client.calls
+
+    def test_current_cached_document_is_not_refetched(self, paths):
+        paths.cache_dir.mkdir(parents=True)
+        nor = "NOR40045733"
+        cached = paths.cache_dir / f"{nor}.xml"
+        cached.write_text(fixture_xml(nor))
+        client = FakeClient(BVG)
+        entry = pipeline.process_law(GSN, "B-VG", client, paths)
+        assert entry["status"] == "ok"
+        assert ("document", nor) not in client.calls
+
+    def test_metadata_listing_is_cached_for_the_day(self, paths):
+        client = FakeClient(BVG)
+        pipeline.fetch_ogd_metadata(GSN, client, nor_xml.NORCache(paths.cache_dir))
+        calls = len(client.calls)
+        pipeline.fetch_ogd_metadata(GSN, client, nor_xml.NORCache(paths.cache_dir))
+        assert len(client.calls) == calls

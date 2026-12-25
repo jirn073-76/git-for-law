@@ -284,3 +284,29 @@ class TestUnrecognisedRisLabel:
 
     def test_without_label_the_text_is_still_consulted(self):
         assert nor_xml._derive_section_id("", "Artikel\xa08a. (1) Text", "", "") == "Art_8a"
+
+
+class TestListingCompleteness:
+    def test_a_document_repeated_at_a_page_boundary_is_deduplicated(self):
+        from tests.test_pipeline import FakeClient, doc, GSN
+
+        docs = [doc(f"NOR{i}", "§ 1", "2000-01-01") for i in range(1, 6)]
+        docs.insert(2, docs[1])  # the same NOR id on both sides of a page boundary
+        refs = nor_xml.fetch_listing(FakeClient(docs, page_size=3), {"Gesetzesnummer": GSN})
+        assert len(refs) == 5
+
+    def test_a_truncated_listing_is_an_error(self):
+        from tests.test_pipeline import FakeClient, FakeResponse, doc, GSN
+
+        class Truncating(FakeClient):
+            def post_form(self, url, fields):
+                response = super().post_form(url, fields)
+                # RIS claims one more document than it actually returns.
+                data = json.loads(response.text)
+                hits = data["OgdSearchResult"]["OgdDocumentResults"]["Hits"]
+                hits["#text"] = str(int(hits["#text"]) + 1)
+                return FakeResponse(json.dumps(data))
+
+        docs = [doc(f"NOR{i}", "§ 1", "2000-01-01") for i in range(1, 6)]
+        with pytest.raises(nor_xml.RisDataError):
+            nor_xml.fetch_listing(Truncating(docs, page_size=3), {"Gesetzesnummer": GSN})

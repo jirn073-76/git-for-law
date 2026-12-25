@@ -25,7 +25,7 @@ The web application shows the list of laws, the versions of a law, the text of a
 
 Source: RIS, application "Bundesrecht konsolidiert", published by the Bundeskanzleramt, used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de).
 
-The data set is a frozen snapshot of a subset of federal law (instruments with an official abbreviation). It is not an authentic text, it has known gaps, and it does not say whether a law is still in force. [docs/DATA.md](docs/DATA.md) describes source, snapshot date, exclusions and known defects. [verification/README.md](verification/README.md) records what was checked against RIS.
+The data set is a snapshot of the federal instruments that carry an official abbreviation (1,367 catalogue entries), harvested on 2026-12-25 with the pipeline in this repository. Every version date of every law was read from a complete RIS document listing; 10 entries whose only RIS document is a header (no provisions) are excluded, and 26 laws have dates for which RIS supplies no text. The data are not authentic texts and do not say whether a law is still in force. [docs/DATA.md](docs/DATA.md) describes source, snapshot date, exclusions and known defects. [verification/README.md](verification/README.md) records what was checked against RIS.
 
 No warranty. No legal claims can be derived from this data.
 
@@ -54,14 +54,14 @@ The tests build their own small corpus; they need neither `data/laws/` nor netwo
 The server needs the law repositories and an index built from them.
 
 ```bash
-python scripts/build_index.py --snapshot 2026-05-15     # reads data/laws/, writes the index files
+python scripts/build_index.py --snapshot 2026-12-25     # reads data/laws/, writes the index files
 python bff/server.py                                    # http://127.0.0.1:8081
 ```
 
 With the repositories somewhere else:
 
 ```bash
-python scripts/build_index.py --snapshot 2026-05-15 --laws-dir /path/to/laws
+python scripts/build_index.py --snapshot 2026-12-25 --laws-dir /path/to/laws
 GFL_LAWS_DIR=/path/to/laws python bff/server.py
 ```
 

@@ -99,10 +99,13 @@ def fetch_listing(client: RisClient, fields: dict) -> list[dict]:
             break
         page += 1
 
-    distinct = len({ref["Data"]["Metadaten"]["Technisch"]["ID"] for ref in refs})
-    if distinct != total:
-        raise RisDataError(f"RIS reports {total} documents, the listing contains {distinct}")
-    return refs
+    if len(refs) < total:
+        raise RisDataError(f"RIS reports {total} documents, only {len(refs)} were returned")
+    # RIS repeats documents at page boundaries; the hit count counts rows, not distinct documents.
+    by_id = {}
+    for ref in refs:
+        by_id[ref["Data"]["Metadaten"]["Technisch"]["ID"]] = ref
+    return list(by_id.values())
 
 
 def fetch_nor_index(gsn: str, fassung_vom: str, cache: NORCache, client: RisClient) -> list[dict]:

@@ -72,8 +72,46 @@ def main() -> int:
     ap.add_argument("--snapshot", required=True)
     ap.add_argument("--census", type=Path, help="output of scripts/ris_date_census.py")
     ap.add_argument("--second-harvest", type=Path, help="JSON object: abbreviation -> list of version dates")
+    ap.add_argument("--harvest-report", type=Path,
+                    help="data/harvest_report.json of a completed harvest; its fresh listings are the evidence")
     ap.add_argument("--out", type=Path, default=ROOT / "data" / "known_issues.json")
     args = ap.parse_args()
+
+    if args.harvest_report:
+        report = json.loads(args.harvest_report.read_text(encoding="utf-8"))
+        laws, counts = {}, {"complete": 0, "flagged": 0, "excluded": 0}
+        for abbrev, entry in sorted(report.get("laws", {}).items()):
+            without_text = entry.get("dates_without_text", [])
+            if entry.get("status") == "ok" and not without_text:
+                decision = {"completeness": "complete", "evidence": "harvest_report"}
+                counts["complete"] += 1
+            elif entry.get("status") == "ok":
+                decision = {"action": "flag", "reason": "versions_without_text", "evidence": "harvest_report",
+                            "missing_dates": without_text,
+                            "detail": "RIS liefert für diese Fassungsdaten keinen Text (etwa nur PDF)."}
+                counts["flagged"] += 1
+            elif any("no version contains provision text" in err for err in entry.get("errors", [])):
+                decision = {"action": "exclude", "reason": "no_provision_text", "evidence": "harvest_report",
+                            "detail": "RIS enthält zu dieser Vorschrift nur das Kopfdokument (§ 0), "
+                                      "keine Bestimmungen mit Text."}
+                counts["excluded"] += 1
+            else:
+                decision = {"action": "exclude", "reason": "harvest_failed", "evidence": "harvest_report",
+                            "detail": "; ".join(entry.get("errors", [])[:2])}
+                counts["excluded"] += 1
+            decision["head"] = corpus.head_commit(args.laws_dir / abbrev)
+            laws[abbrev] = decision
+        report_out = {
+            "generated_by": "scripts/make_known_issues.py --harvest-report",
+            "snapshot": args.snapshot,
+            "harvest_report": {"started_at": report.get("started_at"), "finished_at": report.get("finished_at"),
+                               "user_agent": report.get("user_agent")},
+            "summary": counts,
+            "laws": laws,
+        }
+        args.out.write_text(json.dumps(report_out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"wrote {args.out}: {counts}")
+        return 0
 
     census = json.loads(args.census.read_text(encoding="utf-8")) if args.census else {"laws": {}}
     second = json.loads(args.second_harvest.read_text(encoding="utf-8")) if args.second_harvest else {}

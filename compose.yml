@@ -3,7 +3,7 @@ services:
     build:
       context: .
       args:
-        SNAPSHOT_DATE: "2026-05-15"
+        SNAPSHOT_DATE: "2026-12-25"
     image: git-for-law:latest
     container_name: git-for-law
     ports:

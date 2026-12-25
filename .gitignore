@@ -23,3 +23,5 @@ data/nor_cache/
 data/nor_checkpoint.json
 data/harvest_report.json
 data/versions_index.json
+data/laws-next/
+data/laws-may2026/

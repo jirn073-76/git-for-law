@@ -14,7 +14,7 @@ rsync -a --delete /path/to/corpus/laws/ data/laws/
 ## 2. Build
 
 ```bash
-docker build --build-arg SNAPSHOT_DATE=2026-05-15 -t git-for-law:latest .
+docker build --build-arg SNAPSHOT_DATE=2026-12-25 -t git-for-law:latest .
 # or: docker compose build     (the date is set in compose.yml)
 ```
 

@@ -247,3 +247,14 @@ def test_ids_of_the_harvest_code_sort_and_read_like_their_neighbours():
     assert sorted(keys, key=corpus.section_sort_key) == ["§_27", "§_27A", "§_28", "§_365", "§_365m1", "§_366", "Anlage_1"]
     assert corpus.label_text("§_365m1") == "§ 365m1."
     assert corpus.label_text("§_27A") == "§ 27A."
+
+
+def test_law_whose_harvest_failed_is_listed_as_excluded_without_a_directory(data_copy):
+    path = data_copy / "known_issues.json"
+    issues = json.loads(path.read_text())
+    issues["laws"]["NichtGebaut"] = {"action": "exclude", "reason": "harvest_failed",
+                                     "detail": "HTTP 503", "evidence": "harvest_report"}
+    path.write_text(json.dumps(issues))
+    manifest = _builder().build(data_dir=data_copy, snapshot=SNAPSHOT, quiet=True)
+    entry = next(e for e in manifest["excluded"] if e["abbrev"] == "NichtGebaut")
+    assert entry["reason"] == "harvest_failed"

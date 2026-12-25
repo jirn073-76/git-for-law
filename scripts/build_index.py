@@ -176,6 +176,13 @@ def build(data_dir: Path, snapshot: str, laws_dir: Path | None = None, out_dir: 
         laws.append(entry)
         versions_index[abbrev] = s["versions"]
 
+    seen = {s["abbrev"] for s in summaries}
+    for abbrev, issue in sorted(issues.items()):
+        # A law whose harvest failed has no directory at all; it still belongs in the exclusion list.
+        if issue.get("action") == "exclude" and abbrev not in seen:
+            excluded.append({"abbrev": abbrev, "name": names.get(abbrev, ""), "reason": issue["reason"],
+                             "detail": issue.get("detail", ""), "evidence": issue.get("evidence", "")})
+
     all_versions = [v for vs in versions_index.values() for v in vs]
     manifest = {
         "schema": 1,
