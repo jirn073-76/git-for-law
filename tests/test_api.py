@@ -183,3 +183,87 @@ def test_server_refuses_an_index_whose_repository_is_gone(data_copy):
     shutil.rmtree(data_copy / "laws" / "UniStG")
     with pytest.raises(StaleIndexError, match="UniStG"):
         create_app(data_copy)
+
+
+# --- findings of the independent review (2026-12-25) -------------------------
+
+
+def test_served_body_keeps_its_first_words(client):
+    sections = client.get("/api/laws/B-VG/sections", params={"date": "2025-09-01"}).json()
+    assert sections[0]["body"].startswith("Artikel\xa08. Die deutsche Sprache")
+    first = client.get("/api/laws/ABGB/sections", params={"date": "2026-01-01"}).json()[0]
+    assert (first["heading"], first["body"]) == ("§ 1.", "Text 1")
+
+
+def test_index_changes_listed_per_version_equal_the_diff_endpoint(client):
+    for law in client.get("/api/laws").json():
+        versions = client.get(f"/api/laws/{law['abbrev']}").json()["versions_list"]
+        for newer, older in zip(versions, versions[1:]):
+            diff = client.get(f"/api/laws/{law['abbrev']}/diff",
+                              params={"from": older["fassung_vom"], "to": newer["fassung_vom"]}).json()
+            assert len(diff["changed_sections"]) == newer["changed_count"], (law["abbrev"], newer["fassung_vom"])
+
+
+def test_every_error_has_the_documented_shape(client):
+    for res, status, code in (
+        (client.get("/api/laws/ABGB/sections"), 422, "invalid_request"),
+        (client.get("/api/laws", params={"q": "x" * 300}), 422, "invalid_request"),
+        (client.post("/api/laws"), 405, "method_not_allowed"),
+        (client.get("/api/gibt-es-nicht"), 404, "not_found"),
+    ):
+        assert res.status_code == status
+        assert res.json()["error"]["code"] == code and res.json()["error"]["message"]
+        assert res.headers["x-content-type-options"] == "nosniff"
+        assert res.headers["cache-control"] == "no-store"
+
+
+def test_unexpected_failure_is_a_json_500_with_headers(sample_data, monkeypatch):
+    from bff import server
+
+    def boom(*args, **kwargs):
+        raise RuntimeError("secret path /srv/data")
+
+    monkeypatch.setattr(server.corpus, "keyed_sections", boom)
+    res = TestClient(create_app(sample_data), raise_server_exceptions=False).get(
+        "/api/laws/ABGB/sections", params={"date": "2026-01-01"})
+    assert res.status_code == 500
+    assert res.json() == {"error": {"code": "internal_error", "message": "Interner Fehler."}}
+    assert res.headers["x-content-type-options"] == "nosniff"
+
+
+def test_head_requests_are_answered(client):
+    assert client.head("/").status_code == 200
+    assert client.head("/api/health").status_code == 200
+
+
+def test_page_of_a_missing_or_excluded_law_has_status_404(client):
+    assert client.get("/law/ABGB").status_code == 200
+    for path in ("/law/Nichtvorhanden", "/law/VStG%201950", "/law/AAV"):
+        res = client.get(path)
+        assert res.status_code == 404 and "<main" in res.text
+
+
+def test_server_refuses_when_a_law_directory_was_added_after_the_build(data_copy):
+    from tests.corpus_factory import make_law, section
+    make_law(data_copy / "laws", "Neu", [("2026-01-01", "BGBl. I Nr. 1/2026", {"§_1": section("§_1", "§ 1. Neu.")})])
+    with pytest.raises(StaleIndexError, match="Neu"):
+        create_app(data_copy)
+
+
+def test_server_refuses_when_an_excluded_law_changed(data_copy):
+    repo = data_copy / "laws" / "AAV"
+    (repo / "fassung.json").write_text("{}")
+    subprocess.run(["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@example.org",
+                    "commit", "-qam", "AAV [2024-12-03]: BGBl. II Nr. 309/2004"], check=True)
+    with pytest.raises(StaleIndexError, match="not built from the repositories"):
+        create_app(data_copy)
+
+
+def test_server_refuses_index_files_of_different_builds(data_copy):
+    import json
+    path = data_copy / "versions_index.json"
+    versions = json.loads(path.read_text())
+    del versions["ASVG"]
+    path.write_text(json.dumps(versions))
+    with pytest.raises(StaleIndexError, match="versions_index.json does not belong"):
+        create_app(data_copy)

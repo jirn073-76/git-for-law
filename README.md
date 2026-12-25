@@ -80,10 +80,13 @@ Deployment as a container: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). API: [docs/
 RIS sets binding rules for automated access: at most one request every two seconds, no parallel connections, only at night, on weekends or on public holidays, and an announcement by e-mail before a mass download (https://www.ris.bka.gv.at/UI/Ogd.aspx). The pipeline keeps to rate and hours. A full harvest takes weeks. Details in [docs/DATA.md](docs/DATA.md).
 
 ```bash
-python scripts/nor_batch_pipeline.py --only IFG       # a single law
+rm -rf data/nor_cache                                 # cached RIS responses never expire
+python scripts/nor_batch_pipeline.py --only IFG       # a single small law
 python scripts/nor_batch_pipeline.py --announced      # all laws, after announcing the download to RIS
 python scripts/build_index.py --snapshot YYYY-MM-DD
 ```
+
+A single law with more than 300 documents also needs `--announced`. The scripts `ris_date_census.py`, `audit_against_ris.py` and `scan_all_gsns.py` contact RIS as well and follow the same rules.
 
 The pipeline is resumable. A law is written only when all of its versions were fetched; `data/harvest_report.json` lists what was built and what failed.
 
@@ -93,16 +96,16 @@ Parse a single law in Python:
 from git_for_law_austria.nor_xml import NORCache, build_fassung
 from git_for_law_austria.ris_client import RisClient
 
-client = RisClient("my-tool/0.1 (contact@example.org)")
+client = RisClient("my-tool/0.1 (contact@example.org)")   # waits two seconds between requests
 cache = NORCache("data/nor_cache")
-fassung = build_fassung("10001622", "2026-01-01", cache, client)  # ABGB
+fassung = build_fassung("20012537", "2025-12-01", cache, client)  # IFG, about 20 requests
 print(f"Built {len(fassung)} sections")
 ```
 
-Diff two versions from the command line:
+Diff two versions from the command line (both dates must be version dates of the law):
 
 ```bash
-python -m git_for_law_austria.diff ABGB 2017-01-01 2018-01-01
+python -m git_for_law_austria.diff IFG 2025-09-01 2025-12-01
 ```
 
 ## Repository structure

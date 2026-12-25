@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -58,12 +59,13 @@ def summarize_law(args: tuple[str, str, str]) -> dict:
     """Read one repository. Runs in a worker process."""
     repo_path, snapshot, abbrev = args
     repo = Path(repo_path)
-    if not corpus.is_repository(repo):
-        return {"abbrev": abbrev, "excluded": "no_repository",
+    head = corpus.head_commit(repo) if corpus.is_repository(repo) else None
+    if not head:
+        return {"abbrev": abbrev, "head": None, "excluded": "no_repository",
                 "detail": "Verzeichnis enthält kein lesbares Git-Repository."}
     versions = corpus.list_versions(repo)
     if not versions:
-        return {"abbrev": abbrev, "excluded": "no_versions",
+        return {"abbrev": abbrev, "head": head, "excluded": "no_versions",
                 "detail": "Repository enthält keine Fassung."}
     latest = corpus.latest_at_snapshot(versions, snapshot)
     shown = corpus.display_version(versions, snapshot)
@@ -86,12 +88,12 @@ def summarize_law(args: tuple[str, str, str]) -> dict:
             })
             older = fassung
     except corpus.CorpusError as exc:
-        return {"abbrev": abbrev, "excluded": "unreadable_version", "detail": str(exc)}
+        return {"abbrev": abbrev, "head": head, "excluded": "unreadable_version", "detail": str(exc)}
     entries.reverse()
     by_date = {e["fassung_vom"]: e for e in entries}
     return {
         "abbrev": abbrev,
-        "head": corpus.head_commit(repo),
+        "head": head,
         "versions": entries,
         "sections": by_date[shown.date]["sections"],
         "shown_fassung_vom": shown.date,
@@ -101,8 +103,10 @@ def summarize_law(args: tuple[str, str, str]) -> dict:
 
 def build(data_dir: Path, snapshot: str, laws_dir: Path | None = None, out_dir: Path | None = None,
           known_issues_path: Path | None = None, workers: int = 8, quiet: bool = False) -> dict:
-    if not corpus.ISO_DATE.match(snapshot):
-        raise ValueError(f"snapshot must be YYYY-MM-DD, got {snapshot!r}")
+    try:
+        dt.date.fromisoformat(snapshot)
+    except ValueError as exc:
+        raise ValueError(f"snapshot must be a date YYYY-MM-DD, got {snapshot!r}") from exc
     laws_dir = laws_dir or data_dir / "laws"
     out_dir = out_dir or data_dir
     known_issues_path = known_issues_path or data_dir / "known_issues.json"
@@ -111,11 +115,23 @@ def build(data_dir: Path, snapshot: str, laws_dir: Path | None = None, out_dir: 
     issues_meta = {}
     if known_issues_path.exists():
         loaded = json.loads(known_issues_path.read_text(encoding="utf-8"))
+        if loaded.get("snapshot") not in (None, snapshot):
+            raise ValueError(
+                f"{known_issues_path.name} was made for snapshot {loaded['snapshot']}, not {snapshot}. "
+                "Regenerate it with scripts/make_known_issues.py or pass --known-issues."
+            )
         issues = loaded.get("laws", {})
         issues_meta = {k: v for k, v in loaded.items() if k != "laws"}
 
-    # Names starting with a dot are work directories of a running harvest.
-    candidates = sorted(p.name for p in laws_dir.iterdir() if p.is_dir() and not p.name.startswith("."))
+    # The harvest builds a law in '.<name>.building' and keeps the old one in '.<name>.previous'
+    # while it swaps them. Indexing in that state would silently drop the law.
+    leftovers = sorted(p.name for p in laws_dir.iterdir() if p.is_dir() and p.name.startswith("."))
+    if leftovers:
+        raise RuntimeError(
+            f"{laws_dir} contains work directories of a running or interrupted harvest: {leftovers[:5]}. "
+            "Let the harvest finish (rerun it) before building the index."
+        )
+    candidates = sorted(p.name for p in laws_dir.iterdir() if p.is_dir())
     jobs = [(str(laws_dir / name), snapshot, name) for name in candidates]
     if workers > 1 and len(jobs) > 20:
         with ProcessPoolExecutor(max_workers=workers) as pool:
@@ -123,10 +139,16 @@ def build(data_dir: Path, snapshot: str, laws_dir: Path | None = None, out_dir: 
     else:
         summaries = [summarize_law(job) for job in jobs]
 
-    laws, versions_index, excluded, heads = [], {}, [], {}
+    laws, versions_index, excluded, stale_issues = [], {}, [], []
+    # Every directory counts for the fingerprint, also those left out of the index.
+    heads = {s["abbrev"]: s.get("head") or "" for s in summaries}
     for s in summaries:
         abbrev = s["abbrev"]
         issue = issues.get(abbrev, {})
+        if issue.get("head") not in (None, s.get("head")):
+            # The repository changed after the evidence was collected.
+            stale_issues.append(abbrev)
+            issue = {}
         if "excluded" in s:
             excluded.append({"abbrev": abbrev, "name": names.get(abbrev, ""), "reason": s["excluded"], "detail": s["detail"]})
             continue
@@ -153,7 +175,6 @@ def build(data_dir: Path, snapshot: str, laws_dir: Path | None = None, out_dir: 
             entry["completeness_evidence"] = issue.get("evidence", "")
         laws.append(entry)
         versions_index[abbrev] = s["versions"]
-        heads[abbrev] = s["head"] or ""
 
     all_versions = [v for vs in versions_index.values() for v in vs]
     manifest = {
@@ -173,14 +194,16 @@ def build(data_dir: Path, snapshot: str, laws_dir: Path | None = None, out_dir: 
                 for state in ("complete", "incomplete", "unchecked")
             },
         },
-        "completeness_check": issues_meta,
+        "completeness_check": {**issues_meta, "stale_entries_ignored": stale_issues},
         "excluded": excluded,
         "corpus_fingerprint": corpus.corpus_fingerprint(heads),
     }
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    _write(out_dir / "laws_index.json", laws)
-    _write(out_dir / "versions_index.json", versions_index)
+    manifest["files"] = {
+        "laws_index.json": _write(out_dir / "laws_index.json", laws),
+        "versions_index.json": _write(out_dir / "versions_index.json", versions_index),
+    }
     _write(out_dir / "manifest.json", manifest, indent=1)
     if not quiet:
         c = manifest["counts"]
@@ -189,10 +212,13 @@ def build(data_dir: Path, snapshot: str, laws_dir: Path | None = None, out_dir: 
     return manifest
 
 
-def _write(path: Path, data, indent: int | None = None) -> None:
+def _write(path: Path, data, indent: int | None = None) -> str:
+    """Write JSON atomically and return the hash of the bytes written."""
+    payload = (json.dumps(data, ensure_ascii=False, indent=indent) + "\n").encode("utf-8")
     tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=indent) + "\n", encoding="utf-8")
+    tmp.write_bytes(payload)
     tmp.replace(path)
+    return "sha256:" + hashlib.sha256(payload).hexdigest()
 
 
 def main(argv: list[str] | None = None) -> int:

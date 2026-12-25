@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-25T02:07:55Z",
+ "generated_at": "2026-12-25T03:08:53Z",
  "snapshot_date": "2026-05-15",
  "source": {
   "name": "Rechtsinformationssystem des Bundes (RIS), Bundesrecht konsolidiert",
@@ -21,30 +21,34 @@
   "undetermined_versions": 29,
   "excluded": 18,
   "completeness": {
-   "complete": 221,
+   "complete": 222,
    "incomplete": 46,
-   "unchecked": 1072
+   "unchecked": 1071
   }
  },
  "completeness_check": {
   "generated_by": "scripts/make_known_issues.py",
   "snapshot": "2026-05-15",
   "ris_listing": {
-   "queried_on": "2026-12-25",
-   "published_by": "2026-05-24",
-   "laws_checked": 252
+   "responses_retrieved_between": [
+    "2026-12-25",
+    "2026-12-25"
+   ],
+   "published_by": "2026-05-15",
+   "laws_checked": 253
   },
   "second_harvest": {
    "description": "Version dates per law in the harvest of 14 to 23 May 2026 (~/git-for-law-deploy/data/laws), the corpus the public index of 23 May was built from. Read with git log; no texts.",
    "laws_compared": 1357
   },
   "summary": {
-   "complete": 221,
+   "complete": 222,
    "flagged_ris_listing": 20,
    "flagged_second_harvest": 26,
    "excluded_ris_listing": 10,
    "excluded_second_harvest": 7
-  }
+  },
+  "stale_entries_ignored": []
  },
  "excluded": [
   {
@@ -173,5 +177,9 @@
    "evidence": "second_harvest"
   }
  ],
- "corpus_fingerprint": "sha256:ec5c4d48a28525b4c42d34d2ad9136ac346c28739de41ab6a66b47dfe4d04306"
+ "corpus_fingerprint": "sha256:7d2d4f1ae848e558c784e3a094b53b82419bdd672eb80b25e6432ebe7b20a42a",
+ "files": {
+  "laws_index.json": "sha256:e48335aa5286197b2bc8dea23a596e213275fb70a64f3ee91a777761c3082068",
+  "versions_index.json": "sha256:a18354e4a49de19955d0363ac127ce7d64e199698fcdab2d02d2baf039239d65"
+ }
 }

@@ -18,14 +18,13 @@ since the snapshot ("confirmed"); otherwise it is listed as unconfirmed and
 does not change the classification.
 
 Usage:
-    python scripts/ris_date_census.py --laws-dir data/laws --snapshot 2026-05-24 \
-        --out data/ris_date_census.json
+    python scripts/ris_date_census.py --laws-dir data/laws --snapshot 2026-05-15 --announced \
+        --out verification/results/ris_date_census.json
 """
 
 from __future__ import annotations
 
 import argparse
-import datetime as dt
 import json
 import sys
 from pathlib import Path
@@ -34,7 +33,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
-from audit_against_ris import SENTINEL_YEAR, RisClient, stored_versions  # noqa: E402
+from audit_against_ris import ANNOUNCE_HELP, SENTINEL_YEAR, CachedRis, stored_versions  # noqa: E402
 
 
 def classify(stored: set[str], docs: list[dict], snapshot: str) -> dict:
@@ -79,13 +78,18 @@ def main() -> int:
     ap.add_argument("--snapshot", required=True)
     ap.add_argument("--cache", type=Path, default=REPO_ROOT / ".cache" / "ris_audit")
     ap.add_argument("--out", type=Path, required=True)
-    ap.add_argument("--delay", type=float, default=2.0, help="seconds between RIS requests (minimum 2)")
     ap.add_argument("--offline", action="store_true", help="use cached RIS responses only; uncached laws stay 'unchecked'")
+    ap.add_argument("--announced", action="store_true", help=ANNOUNCE_HELP)
+    ap.add_argument("--allow-office-hours", action="store_true",
+                    help="send requests outside the hours RIS permits; only with the agreement of the RIS operators")
     args = ap.parse_args()
+    if not args.offline and not args.announced:
+        print("Refusing to contact RIS: the census sends one request or more per law. " + ANNOUNCE_HELP, file=sys.stderr)
+        return 2
 
     gsn_map = json.loads(args.gsn_map.read_text(encoding="utf-8"))
     abbrev_to_gsn = {abbrev: gsn for gsn, abbrev in gsn_map.items()}
-    ris = RisClient(args.cache, delay=args.delay, offline=args.offline)
+    ris = CachedRis(args.cache, offline=args.offline, allow_office_hours=args.allow_office_hours)
     laws = {}
     names = sorted(p.name for p in args.laws_dir.iterdir() if p.is_dir())
     for i, abbrev in enumerate(names, 1):
@@ -109,7 +113,7 @@ def main() -> int:
         counts[entry["status"]] = counts.get(entry["status"], 0) + 1
     report = {
         "snapshot": args.snapshot,
-        "ris_queried_on": dt.date.today().isoformat(),
+        "ris_responses_retrieved_between": ris.retrieved_between(),
         "source": "RIS OGD API v2.6, Applikation=BrKons, document listing per Gesetzesnummer",
         "laws_checked": len(laws),
         "status_counts": counts,

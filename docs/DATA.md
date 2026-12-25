@@ -79,26 +79,29 @@ evidence:
 
 | Evidence | Meaning | Laws covered |
 |---|---|---|
-| `ris_listing` | version dates compared with the RIS document listing (`scripts/ris_date_census.py`) | 252 |
-| `second_harvest` | a harvest of 14 to 23 May 2026 contains version dates this corpus lacks | the other 1,105 |
+| `ris_listing` | version dates compared with the RIS document listing (`scripts/ris_date_census.py`) | 253 |
+| `second_harvest` | a harvest of 14 to 23 May 2026 contains version dates this corpus lacks | the other 1,104 |
 
 On the 251 laws where both are available, the second harvest found 26 of the 30 laws that the
 RIS listing shows as incomplete and flagged one that the listing does not confirm. It is a
 stopgap until the census has run for all laws.
 
 Current result: 1,339 laws in the index; 18 excluded (1 without repository, 17 truncated);
-46 flagged incomplete; 221 confirmed complete; 1,072 unchecked.
+46 flagged incomplete; 222 confirmed complete; 1,071 unchecked.
 
 To finish the census (one document listing per law, probably one to three thousand requests,
 not measured; announce it first, see below):
 
 ```bash
-python scripts/ris_date_census.py --laws-dir data/laws --snapshot 2026-05-24 \
+python scripts/ris_date_census.py --laws-dir data/laws --snapshot 2026-05-15 --announced \
     --out verification/results/ris_date_census.json
 python scripts/make_known_issues.py --laws-dir data/laws --snapshot 2026-05-15 \
     --census verification/results/ris_date_census.json
 python scripts/build_index.py --snapshot 2026-05-15
 ```
+
+`known_issues.json` records the head commit of each law it judges. The index builder ignores an
+entry once that repository has changed, and refuses a file made for another snapshot date.
 
 ## Known defects of the current corpus
 

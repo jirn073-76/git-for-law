@@ -1,13 +1,16 @@
 {
- "snapshot": "2026-05-24",
- "ris_queried_on": "2026-12-25",
+ "snapshot": "2026-05-15",
+ "ris_responses_retrieved_between": [
+  "2026-12-25",
+  "2026-12-25"
+ ],
  "source": "RIS OGD API v2.6, Applikation=BrKons, document listing per Gesetzesnummer",
  "laws_checked": 1357,
  "status_counts": {
-  "complete": 221,
+  "complete": 222,
   "truncated": 10,
   "incomplete": 20,
-  "unchecked": 1105,
+  "unchecked": 1104,
   "unusable": 1
  },
  "laws": {
@@ -8253,9 +8256,16 @@
    "stored_versions": 4
   },
   "UniStG": {
-   "status": "unchecked",
-   "note": "not in cache (offline): list_10010060_p1.json",
-   "stored_versions": 13
+   "gsn": "10010060",
+   "status": "complete",
+   "stored_versions": 13,
+   "ris_documents": 294,
+   "ris_version_dates_at_snapshot": 13,
+   "newest_stored": "2008-01-01",
+   "newest_in_ris_at_snapshot": "2002-08-10",
+   "missing_dates": [],
+   "missing_dates_unconfirmed": [],
+   "stored_dates_not_in_ris": []
   },
   "Unv-Transparenz-G": {
    "status": "unchecked",

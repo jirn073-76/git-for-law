@@ -29,6 +29,10 @@ dev = [
 target-version = "py310"
 line-length = 100
 
+[tool.ruff.lint]
+# Fixed so that the result does not depend on the defaults of the installed ruff version.
+select = ["E4", "E7", "E9", "F"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src", "."]

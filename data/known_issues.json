@@ -2,16 +2,19 @@
  "generated_by": "scripts/make_known_issues.py",
  "snapshot": "2026-05-15",
  "ris_listing": {
-  "queried_on": "2026-12-25",
-  "published_by": "2026-05-24",
-  "laws_checked": 252
+  "responses_retrieved_between": [
+   "2026-12-25",
+   "2026-12-25"
+  ],
+  "published_by": "2026-05-15",
+  "laws_checked": 253
  },
  "second_harvest": {
   "description": "Version dates per law in the harvest of 14 to 23 May 2026 (~/git-for-law-deploy/data/laws), the corpus the public index of 23 May was built from. Read with git log; no texts.",
   "laws_compared": 1357
  },
  "summary": {
-  "complete": 221,
+  "complete": 222,
   "flagged_ris_listing": 20,
   "flagged_second_harvest": 26,
   "excluded_ris_listing": 10,
@@ -20,11 +23,13 @@
  "laws": {
   "A-QSG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "256e054bf0e5ce3492f3874ab237898d8448340d"
   },
   "A-RG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "84dea55a329babc6845659f7e2e744e3b46ca2be"
   },
   "AAV": {
    "action": "exclude",
@@ -46,15 +51,18 @@
     "2016-04-27",
     "2017-05-10",
     "2024-12-03"
-   ]
+   ],
+   "head": "68b1413df59d25835812d8d85b7794286d1dadc3"
   },
   "ABAG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "8d35fa7e8a469b3156f4cdb23d268e9e0c6d4614"
   },
   "ABBAG-Gesetz": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "45ed0803103e585115790af525dcf75b224ecbfe"
   },
   "ABBG": {
    "action": "flag",
@@ -62,15 +70,18 @@
    "evidence": "ris_listing",
    "missing_dates": [
     "2020-07-01"
-   ]
+   ],
+   "head": "808fa162677b6c50de3d98ad2fe6006b9c1f817a"
   },
   "ABD-V": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "99ad88f4407a5008e0134e0b3e796a962f3947f6"
   },
   "ABG 2012": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "18b8266e4b472788c81505c25acd7635dafca50b"
   },
   "ABGB": {
    "action": "flag",
@@ -78,7 +89,8 @@
    "evidence": "ris_listing",
    "missing_dates": [
     "1983-01-01"
-   ]
+   ],
+   "head": "fb74a11222fb902697dc6420ffe40ad4e924c9db"
   },
   "ABO 2005": {
    "action": "exclude",
@@ -87,23 +99,28 @@
    "detail": "Jüngste enthaltene Fassung: 2024-02-02; RIS dokumentiert zum Datenstand Fassungen bis 2025-01-04.",
    "missing_dates": [
     "2025-01-04"
-   ]
+   ],
+   "head": "da3d52a844e7b19b09fbb2523d46b7ac12e710f8"
   },
   "ABV": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "c652e7aee1297f7f2029976fda87a1ce4880793b"
   },
   "ABVO": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "b2dda3b685610a30812cc49356727c5895d4199e"
   },
   "ABlVO": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "15330af3d8801d7f85e69ee41314c4b6f6ddf302"
   },
   "ADAG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "d86f71bdbbfc2e2f0fcfd4bd0b0ce040da90ea1e"
   },
   "ADBG 2007": {
    "action": "exclude",
@@ -118,51 +135,63 @@
     "2018-05-25",
     "2018-06-15",
     "2020-12-24"
-   ]
+   ],
+   "head": "c2bd341abe2f641b46b4a1d9ca20c7eaf903bfa7"
   },
   "ADBG 2021": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "a712e9a1277198e395b4dbe2ad2b9db4b1f5e5b2"
   },
   "ADFG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "937725370176035268ab2d1fba5373473bac019a"
   },
   "ADG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "25fbc9fe900a6b9af91154b0fd68e0e71dd834db"
   },
   "ADGMV 2010": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "3ec0c7385eb36445d26b8c481d4366c8439255a6"
   },
   "ADGMV 2015": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "e4da230447d261a151880f138defee78fdaded8a"
   },
   "ADNVO": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "10ce489c5da6aaff26d2f8541e943076c5f3faab"
   },
   "ADV": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "0698852bbf80709ec3b5e0d4ba238e4c5437738c"
   },
   "AE-GG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "89d2cf76783bc63623e887ce868904a36e49d08a"
   },
   "AEG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "4841997d6da16e84e6bfd8d8f37c413ba57ceec4"
   },
   "AEV": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "f39daef19d7c0f336ff608e740e13e1e1c30ad4a"
   },
   "AEZG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "ceef699477fab73d603505f7d035580b70ac8bf4"
   },
   "AFFG": {
    "action": "exclude",
@@ -177,7 +206,8 @@
     "2015-01-01",
     "2017-04-25",
     "2022-12-07"
-   ]
+   ],
+   "head": "5f79a0cd992f5562fd3ac754315aff9d6f6796c5"
   },
   "AFG": {
    "action": "exclude",
@@ -191,11 +221,13 @@
     "2014-01-01",
     "2018-05-25",
     "2018-06-15"
-   ]
+   ],
+   "head": "8d5251384b3aa13f2b68110fb5395d7e204cbcc7"
   },
   "AFGV": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "c1f3a3fe8e45938ee1e6be293de661ac20117331"
   },
   "AFV": {
    "action": "exclude",
@@ -211,39 +243,48 @@
     "2012-01-01",
     "2019-12-13",
     "2020-01-01"
-   ]
+   ],
+   "head": "37a6d280958fd4c372670abc2c349218f4dfe955"
   },
   "AFV 2002": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "ab2125929071c03455d4addddb222d9049bf38b1"
   },
   "AGG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "b723c946789228caed1debb422fbf866475b31dd"
   },
   "AGVG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "d45fa90e0211d59a1ea181eadd7b5697a3e1f37f"
   },
   "AGesVG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "b03c64ddf1389a6f833eb2f8c4685bb55ecb60f4"
   },
   "AHG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "d3a76bf0e6466cd716d455bedf19b5af44142936"
   },
   "AHStG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "1bf0cc67fc64dc08c2bc1308d89199bb1d39fdba"
   },
   "AIFMG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "a1b6ee90691baa853ca4c53350df4516f065c9eb"
   },
   "AIV 2010": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "aedf3acb81d8526d4a68f6929dba45258085a198"
   },
   "AKG": {
    "action": "flag",
@@ -251,15 +292,18 @@
    "evidence": "ris_listing",
    "missing_dates": [
     "2025-07-25"
-   ]
+   ],
+   "head": "b1250eacb3ca3348b941e5218375a390ae6c897b"
   },
   "AKV": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "e8c3388c1ba6f6a78e11b5e30f59c7e0abfabf1e"
   },
   "AKWO": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "eb8fef7056e4b63e74f60879c5883f629342473c"
   },
   "ALSAG": {
    "action": "flag",
@@ -267,19 +311,23 @@
    "evidence": "ris_listing",
    "missing_dates": [
     "2002-10-05"
-   ]
+   ],
+   "head": "f78af75142e9f48baa676eee5059add209b17c69"
   },
   "AM-VO": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "caa3d4a65a4dfdecfb58fdfb65da9a9b63d760d8"
   },
   "AMD-G": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "3357fdc8dd04db3a2b99b9a0f474e81d6203b294"
   },
   "AMEA": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "6bde3f8cec2483afffbf9c58566cb37da9b1dc53"
   },
   "AMFG": {
    "action": "flag",
@@ -287,11 +335,13 @@
    "evidence": "ris_listing",
    "missing_dates": [
     "2022-07-20"
-   ]
+   ],
+   "head": "c9d54d7afaa26667fb6aa6583ea28b28454f130a"
   },
   "AMG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "0bc23ee622e632fcc00ddb3a4d54179035af07c8"
   },
   "AMGSV": {
    "action": "flag",
@@ -300,27 +350,33 @@
    "missing_dates": [
     "1988-01-01",
     "1990-01-01"
-   ]
+   ],
+   "head": "4caa01c2db4af0417916e2792bc8ffb6d6577e3e"
   },
   "AMPFG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "440517cdab2302aaeac9bb73ae2d790150c6423f"
   },
   "AMSAnwVO": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "bddbcc35b097c09ecc23c9c8e9847aa4c8fa5dd3"
   },
   "AMSG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "1223dc97b34b24f90e6fc91c651270d64b0005c6"
   },
   "AMSprV": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "5de4d7b1b2b99c2fe865f7c312f4f7e106124e74"
   },
   "ANV 2012": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "47b2fdefb03b29cb24769981573d6283bde16082"
   },
   "AO": {
    "action": "flag",
@@ -328,59 +384,73 @@
    "evidence": "ris_listing",
    "missing_dates": [
     "2002-01-01"
-   ]
+   ],
+   "head": "9389d69cf984abe83eaa064e5fe6ef1407321687"
   },
   "AOCV": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "7b408aa35f860711b11f7a8986f7b07ade593aaa"
   },
   "AOG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "60478f53cbac797be4526c8c7bd51f790fdd53d8"
   },
   "APAB-QPBV": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "66801ed3b1a1030e21bd38fbf8ff79e49bea5567"
   },
   "APAG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "2d5ffcac381e01e4717c7131c1842197c8c3a3b5"
   },
   "APG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "e4bb903266f87a32c9d98ac28634d76d8e626afe"
   },
   "APSG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "aa6bdcbdc44071cd5768bf92848e0c184704a450"
   },
   "APflG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "0935b97a8b88facbdd8f94a7fba6f9823cf796b5"
   },
   "ARFKMV": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "bebe86aaaaf281003ddd217ace26e5398b251876"
   },
   "ARG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "94a1995883cd2b4f9eb777eb2ba5558561c8d3c3"
   },
   "ARG-VO": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "bcc6ee4e19e8844fff0640ab91ea8b2d574d97b6"
   },
   "ARHG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "36d07eeb3b57214b7f3220b5c8ba6713e2a52e4d"
   },
   "ARHV": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "e9825413ffaf4812892d0920f368482cc96602c3"
   },
   "ARPTV": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "86021ce13e1724b6897eb2041096beb063d9524b"
   },
   "ARÜG": {
    "action": "flag",
@@ -388,39 +458,48 @@
    "evidence": "ris_listing",
    "missing_dates": [
     "1956-01-01"
-   ]
+   ],
+   "head": "bf0b4d372c65ca2a20300d778cb22f05956d73f1"
   },
   "ASFErmG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "93d613712912fab09a9226c5c9f5f5c1790b7620"
   },
   "ASG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "e2496c4f07e84f24764b819523d48a377c2f408b"
   },
   "ASGG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "56fb3828bffa1d4379ca1472962633046672a003"
   },
   "ASR": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "1db78e4c6c9dc338e35864c25a0eea9e07464e8a"
   },
   "ASV": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "12ea1e4ee6d554605461fbecbca3a0786d663944"
   },
   "ASV 1996": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "eb2ed935e9437e61f466af71b297c1b6f1bd895f"
   },
   "ASV 2008": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "2b3a105c897908c7773f10be628f3825cbbafbeb"
   },
   "ASV 2015": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "180bc50d3c9375d2f4d40ffd60a89c1baca3729a"
   },
   "ASVG": {
    "action": "flag",
@@ -633,43 +712,53 @@
     "2025-05-31",
     "2025-06-01",
     "2025-12-30"
-   ]
+   ],
+   "head": "ca885c72994d04b41977482f65094736bbbbd85b"
   },
   "ASchG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "35d0770245fb639a285b79e55dd5c501eb375e51"
   },
   "AStG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "706bcb6052102c1a9b83c39c828564ee2a1745c8"
   },
   "AStV": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "39a7522edc7ec87fb02745ff965befade4ff451b"
   },
   "AUG 2014": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "079cfb6ec8c5786c53b3b7810fb934f6401a7ea2"
   },
   "AUG-AU": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "72dad4fe3c37f614382a5608d53b5b66024cd6e0"
   },
   "AV-AB": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "45de9c38a1894d28222ad2ba65ca3e8655dda32b"
   },
   "AV-HA": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "3f47ca56b5c6a60c819629544c13751ffa11abf8"
   },
   "AV-PV": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "79793b1f70d334c2869cb4110cf4adcec8dd5add"
   },
   "AV-RG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "0724830d8df8c90af7860e16a38d38a1a51b7644"
   },
   "AVG": {
    "action": "flag",
@@ -677,27 +766,33 @@
    "evidence": "ris_listing",
    "missing_dates": [
     "1998-10-01"
-   ]
+   ],
+   "head": "8ec85694fb934ddfd9fd14b878e7776294ea6123"
   },
   "AVG 1950": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "4af2f612b025efde3fb5921524767615636be4a9"
   },
   "AVG-ÜR 1991": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "8efdf77f50455f81805e5f9c1d7cc09a8ec9b12b"
   },
   "AVO 2014": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "db2f5b8a44230a99cefc1dd2b38efaffc7d511f8"
   },
   "AVO Verkehr 2017": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "c9257bdb8f40f22d58738325498ee860cd3dc00d"
   },
   "AVOG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "1c257bfcc733a5c9cffcba62a391c4674546d386"
   },
   "AVOG 2010": {
    "action": "flag",
@@ -705,27 +800,33 @@
    "evidence": "ris_listing",
    "missing_dates": [
     "2010-06-16"
-   ]
+   ],
+   "head": "0f188fcab2a9d60a0488084d5850cac34a60aafd"
   },
   "AVRAG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "7be1968a0655ddb8f6bc4a4cdc45b232c1294d2d"
   },
   "AVV": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "b966802f72a5e291b8dfb70fed9eb881d14e5a8a"
   },
   "AVV 2024": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "090f583f29d40547bcf1fc2253bf5a303ac424b8"
   },
   "AWEG 2010": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "fa28264c1d83ee0932fd0854caff13e7a96c6b67"
   },
   "AWFVO": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "ad7c30bb7db4832e83e668c13dc5290b05c4d7a0"
   },
   "AWG": {
    "action": "flag",
@@ -733,31 +834,38 @@
    "evidence": "ris_listing",
    "missing_dates": [
     "1988-01-01"
-   ]
+   ],
+   "head": "7364480bc7f8b8916e6d0e97aa7b8dbe203f120b"
   },
   "AWG 2002": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "bc727e2d2126b620d52681dcd552fd8b251da228"
   },
   "AWSG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "a4479159a187b3699ba19e696ff5d288f8e9c876"
   },
   "AWU-V": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "61b5200f297dc0bcfc0d27bbc678b6ec7ef536d1"
   },
   "AZG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "8cb099097e0aedccde08a74b75d61ef39e4b26b3"
   },
   "AZHG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "1847fd7ad4ae381d17cf74771b74ad7c53eed50f"
   },
   "AZV": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "b6b29b7710271ae2ca6ed28d5d3ccab565ef13ea"
   },
   "AbgEO": {
    "action": "flag",
@@ -766,59 +874,73 @@
    "missing_dates": [
     "2010-01-01",
     "2010-12-31"
-   ]
+   ],
+   "head": "0e30766ea9e2ef5e51e23ce227b6b138dcc56172"
   },
   "AbgUEG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "5b64fe07fb69bdb359309eca944f402173945d79"
   },
   "AbglufBG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "ee62f4e52f6d523abb74f6d0ab3fa16244ea895a"
   },
   "AbnVO": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "c6da752fcbdaf5988aab85bd851cb78199ffdebd"
   },
   "AbpVO": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "4b39dc5a2d603c67094147a1e8ac0b21b9a066dc"
   },
   "AbstVpAVa": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "7dde0b7c9581e9cce2528104e2fcdd41812e714a"
   },
   "AdrRegV": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "a1fe0052560025b75323f760c63cb80eec4cf5ea"
   },
   "AeroPVO": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "e6a403dc09bc54947a52ed686f335803d35dda12"
   },
   "AfEF": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "cbfec1265238c6485d352e78cded8e476eda76ac"
   },
   "AgrVG 1950": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "cfec1f1c72ab711bea81f0a9f838823e976c5a88"
   },
   "AkkG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "f955263c9b2adf458a9f4fe0606b9199532090ac"
   },
   "AkkG 2012": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "55ed72a47b1cbf26b595db18ed9c0645e9c72d49"
   },
   "AkkGebV": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "d2334a2d5c56ce0f0bdd3758ede5f733705238d3"
   },
   "AkkZV 2013": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "392ebf6e9bbfa8b20b09ceb69be2261e7f749c55"
   },
   "AktG": {
    "action": "flag",
@@ -832,19 +954,23 @@
     "2016-06-17",
     "2016-12-06",
     "2017-01-18"
-   ]
+   ],
+   "head": "d325de3b975367cf193275078195c0a658359f1d"
   },
   "AlVG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "3c138bfd603644f735dba5f9d1debb929392b973"
   },
   "AliqVO": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "9b71cd5157bf40d20111c0b11c45a37d38f9bc66"
   },
   "AlkAbgG 1973": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "89b5a92dc1f9d1c87d07b04a892a76d5c75c9fff"
   },
   "AlkStG 2022": {
    "action": "exclude",
@@ -889,155 +1015,193 @@
     "2022-01-01",
     "2023-07-22",
     "2025-12-24"
-   ]
+   ],
+   "head": "57f6f97e8b8f24f0eeee117649273f9a75711788"
   },
   "AlkangVO": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "f204eed3364bd5acdaad7c27127d6c3ca5ff830d"
   },
   "AlkomVO": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "aa9c53c7c8bcbb43df6956ced8ee3c9661e1d3e0"
   },
   "AlkvtgVO": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "d03f3151e6c0ac083961d58abcc669dfe516cde5"
   },
   "Allg GAG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "1df87d445416d583d48f3172a8db1399fc1a3bba"
   },
   "Allg GAV": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "5bc153989c53cf1af1a31d3f3e929a97d631460a"
   },
   "AllgLAPO": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "8deee33c9f38246e3f50bed2b63a3de41288ca40"
   },
   "AllgStrSchV": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "0c0f9af21454cbf81fde5c1296c219f2fb66d9a5"
   },
   "AltFG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "3fead633cd216fdd269985f32203769af04da6d2"
   },
   "AltfVO": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "7cb486bba9770de891e4746c55070327a95a1619"
   },
   "AnerbenG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "5529ac8791df9a7e2aaad33cb926a79affb3efd6"
   },
   "AnfO": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "11c16cf0964fe5538828d9d156a4d0efa65aab4a"
   },
   "AngG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "dc3edb79661d7842ed87ace59509c5715f7015ca"
   },
   "AnhO": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "eec8e420c761fcf59e8e702ba6bcc93490f8a0f2"
   },
   "AnmG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "8ab8b9ce4e94f9519474d49b4228c148fe142c64"
   },
   "ApoG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "9251ec2b0beb993fcf7d6067fde0c91c6c932eb9"
   },
   "Apok-Wo": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "d851639933bc0cf85968eec9d883f16fd020bf25"
   },
   "ApokG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "f0eeacc4799ce66bca488e9b0008f6aac3e21879"
   },
   "ApostG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "93f9f7ecb1cc946e410b02fc27041430c1cfb5cc"
   },
   "ArbIG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "91ba4471ee4539f507e77f497e740774a098e5fd"
   },
   "ArbVG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "241ea24cd4538dd59807822fe81fc46b52e10883"
   },
   "ArsenalG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "629a8079122cee59e4c9fb4d331d4c2e80bfd8aa"
   },
   "ArtHEV": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "00bdf3b4c87fb822ca0a0f92fa339258c4981a0b"
   },
   "ArtHG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "1bc40977aa193a95f06a624d28e351b6364f85fc"
   },
   "ArtHG 2009": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "b01e57f2ead366fd24d033f358026efa089a2dcc"
   },
   "ArtHUV": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "2671fc925cfe0c3eecfbf5cd3a8ff33f8a893831"
   },
   "ArtKV": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "03da1f38ffb59d07dac6d393fbc51a24045d676e"
   },
   "ArznbVO": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "ae228a15f69960859f0b09e78879f314b2e5a37b"
   },
   "AsEB-5": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "9d97b4466ce2fc1655744851fe9360287efc1e6c"
   },
   "AsylG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "a49a7126dde73a49b023acc4bb2895401ea99e76"
   },
   "AsylG 2005": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "0ada270921ae2a558fee09ab03e08b685bcd3b87"
   },
   "AsylGHG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "7203ab1a0ce9464a9ddb22e5d16955d960736818"
   },
   "AtomHG 1999": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "a0bf6ab080ea7400cc4e5029ef5e27044d24da37"
   },
   "AuBG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "55fa63c2f9cfb4780d7274431d32df3a903c6271"
   },
   "AufEiPVO": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "dd3906fe7f6458fcdb829ffc576b4020707c54a7"
   },
   "AufEinG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "ac4016dc472735fa30eb34500413d1bebc043900"
   },
   "AufG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "f1398912a352f92e3aeb1549fb7e72c4cb5bb17f"
   },
   "AufnVVO": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "235b495172d1e2f1914d430c2d63418a3e8545f6"
   },
   "AusG": {
    "action": "flag",
@@ -1045,31 +1209,38 @@
    "evidence": "ris_listing",
    "missing_dates": [
     "2018-12-23"
-   ]
+   ],
+   "head": "92471718c3088f237d3eec68ec62eba05280be6c"
   },
   "AusV": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "d25d43b0a3b7d24af90b8616753c92e691e569f7"
   },
   "AusbPO": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "433d71a63f7422bfd1b69f9365bb0f22d04d2316"
   },
   "AusfFG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "ef389da4b384398ab499a507fb6d47e25075cb82"
   },
   "AuslAlG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "a8ead25c95676bdd651ec91fe1cb7a58e056006c"
   },
   "AuslBG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "2f8013b305a8106ec0608520ec05910d512eb4d3"
   },
   "AuslBVO": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "dfe61283ad08a8d84c18f8b60b3cdc3b1abba0f1"
   },
   "AuslEG": {
    "action": "exclude",
@@ -1079,79 +1250,98 @@
    "missing_dates": [
     "1965-08-04",
     "2002-01-01"
-   ]
+   ],
+   "head": "6c3bc69defdfc038f3f8e9fe89dbfa93fab42884"
   },
   "AuslEG 2001": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "e7f8e0281ef06cbd711f70fd8dc791ea9c1256ca"
   },
   "AußHG 1995": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "cf907b4d41ee11c7a511c1ee5477b57ce55d48c5"
   },
   "AußHG 2005": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "e68bcfb55162eeba86089f8cc03652dd27a7ad4a"
   },
   "AußHV": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "43071ff4497c7da6ee81345c734d6132fec67a6f"
   },
   "AußHV 2005": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "5eb93653850953d1ebdab0a3ce85724ed4b94021"
   },
   "AußStrG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "2c3548f4564bb1afea8d51505730ccf5957e2a55"
   },
   "AußWG 2011": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "3cae2a8f833f2f73b461e8ac2810275d0e5983ca"
   },
   "AÖF-G": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "cc535b8b4b5aaea4491071a8dec2884fc58442eb"
   },
   "AÜG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "f8846c375f34f07262709c7e598c378af14433b0"
   },
   "B-A-V": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "e0e45fe47163392255f72015c2fe2501119e9e5e"
   },
   "B-BSG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "647ba84fc9e3cacb89cc9e30fcd9465fed872686"
   },
   "B-GAG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "27bc981af65254fcd28024078d3c3bf525b0760a"
   },
   "B-GKV": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "54c37803809f12cf52e45c55ba4e5e46d163efd7"
   },
   "B-GlBG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "ba1e5cad69a82ad2f82a705b31a2017e29e74f30"
   },
   "B-JFG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "8cff8ac9e182fd78d1b2b75e99e7ec2a3251ba25"
   },
   "B-JVG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "ca53bfd93398f64e3a5cfcfe1a616bb0c462a10b"
   },
   "B-KJHG 2013": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "4d3e0aa225ea3198c70dbb6448e5d8222238f803"
   },
   "B-KSG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "cb3dd1e442999d695940a7bef086d2378c249924"
   },
   "B-KUVG": {
    "action": "flag",
@@ -1161,19 +1351,23 @@
     "2010-12-31",
     "2011-01-01",
     "2011-07-01"
-   ]
+   ],
+   "head": "a1f1e8abfa2af980591f0e469a11112047845487"
   },
   "B-SVP-VO": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "959a242808220b2a0385df9753c896a16087e62f"
   },
   "B-SprLV": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "13fa8838db9ca4426d77524520156f99dbd31e17"
   },
   "B-UHG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "b49a14b38c591dac22d86b64c77c163cff19584f"
   },
   "B-VG": {
    "action": "flag",
@@ -1191,19 +1385,23 @@
     "1997-08-01",
     "1997-08-14",
     "1997-09-01"
-   ]
+   ],
+   "head": "29865375e200b3a866659e0d6db352972aa44ad5"
   },
   "B-ÜG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "2110eda29a97391fe0132b3417af41cb76c7bbfd"
   },
   "BAG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "45fc43acc42ac1fce041cee4c9325cc7eb8c4625"
   },
   "BAK-G": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "1b1738587485a51be8f95a9f8251e187be433fc5"
   },
   "BAO": {
    "action": "flag",
@@ -1211,91 +1409,113 @@
    "evidence": "ris_listing",
    "missing_dates": [
     "1981-04-19"
-   ]
+   ],
+   "head": "0f40a8f21414bb8a7000101eb7d6b1ab2444b0f2"
   },
   "BARV": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "87d91e0fbedb07c79fe09aac65f134b01973f7f9"
   },
   "BB-GmbH-Gesetz": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "4a6f9ef1a6f473cc4ddf8e393c59a7f5ed3b34a6"
   },
   "BB-PG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "66a11b88db18d5e692ccb4de1258a719f5d899fa"
   },
   "BB-SozPG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "92967974c84beaa0ac7f36e3fcf881e35c350f9f"
   },
   "BB-V": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "4c634065d82cd501d7b2bbc62e32220e2f61c0dd"
   },
   "BBG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "36b50e3df47f7ecc2be49e0493e4dc40052a3565"
   },
   "BBKG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "c095fe433990d9183c14ffa8f1d1d3307efed445"
   },
   "BBT AG – Gesetz": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "14c80abc15230b7bc69135de6f5e33f16b05d077"
   },
   "BBU-G": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "8fc036376c640d9632631f88feecaef234dc86e3"
   },
   "BBVG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "5d6b59b3ba5203434c8bcd36a25e1812c45a27d7"
   },
   "BBezG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "ca834817f7f21b8a3e2776961faaf37b893c322d"
   },
   "BC-V": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "a4fec959d5033a2a11cae644aa5dc3545e89cc65"
   },
   "BD-EG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "4bb8ecdf5e7158778227bebfe6938855dfcdbc8a"
   },
   "BFRG 2009 bis 2012": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "4adb7579771ffec9656abea85b2a2b25f82a3f6b"
   },
   "BFRG 2010 bis 2013": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "196a6adc7b3bccab8cdccda7a26a8502220ab57e"
   },
   "BFRG 2014 - 2017": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "14821c7c0d4472aa632857aba392060cffa61e10"
   },
   "BFRG 2015 - 2018": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "bad3846acca920dfdc292e33ba1562743baf4f27"
   },
   "BFRG 2017 – 2020": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "ecac1e0bc398c10cfbab42147e98f0b49af66ddc"
   },
   "BFRG 2018 – 2021": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "d5624cb7470767d20ab54c7203f160bdb25482d4"
   },
   "BFRG 2019 – 2022": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "c1ef579414f9831adf045ff1c89f2cc309396daf"
   },
   "BLVG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "ccc3467f1d818a8dd86a6fb8d061553e7f4e8ce8"
   },
   "BSVG": {
    "action": "flag",
@@ -1306,7 +1526,8 @@
     "2015-01-14",
     "2015-07-01",
     "2022-03-21"
-   ]
+   ],
+   "head": "73edfdb86c6b288c067b0a509f16bd9ee1fa980b"
   },
   "BSchEG": {
    "action": "flag",
@@ -1314,11 +1535,13 @@
    "evidence": "ris_listing",
    "missing_dates": [
     "1957-06-27"
-   ]
+   ],
+   "head": "d076cc8f9d6e500369bea54da5b9d981e18c5bb5"
   },
   "BVwG PauschGebV Vergabe 2018": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "584a3687e530662f1bff2d441f514c2551fed36c"
   },
   "BatVO": {
    "action": "flag",
@@ -1326,11 +1549,13 @@
    "evidence": "second_harvest",
    "missing_dates": [
     "2005-09-26"
-   ]
+   ],
+   "head": "fcf89b5742824bb371cd64d7c1e4640283738ad7"
   },
   "BeFG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "6a5aee97331ba5ef88ffb0e6784d4c08b6791843"
   },
   "BstatG": {
    "action": "exclude",
@@ -1339,11 +1564,13 @@
    "detail": "Jüngste enthaltene Fassung: 2025-09-01; ein zweiter Abzug derselben Vorschrift enthält Fassungen bis 2026-01-01.",
    "missing_dates": [
     "2026-01-01"
-   ]
+   ],
+   "head": "02e6cda69714db0f8fcb03de12ddd3dd4641c717"
   },
   "C-HG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "c25920423ebc36cdbf2ca1f0c757f71e474a93dc"
   },
   "DKV": {
    "action": "exclude",
@@ -1357,7 +1584,8 @@
     "1991-09-12",
     "1991-10-19",
     "1994-01-01"
-   ]
+   ],
+   "head": "01a84a3fecb4e69fefe09e780db2a518e42b6414"
   },
   "DMSG": {
    "action": "flag",
@@ -1365,15 +1593,18 @@
    "evidence": "second_harvest",
    "missing_dates": [
     "1978-04-14"
-   ]
+   ],
+   "head": "492539c5d94b7297b26db64945bf831e86db1b07"
   },
   "DSG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "c980134ee8d9ff0190de3bea495b50027251a18e"
   },
   "DVPV BMLV 2023": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "dab321e4aec3ed7f258dee95a99a5fe9703d2900"
   },
   "EG-UStG 1972": {
    "action": "flag",
@@ -1381,11 +1612,13 @@
    "evidence": "second_harvest",
    "missing_dates": [
     "1972-07-01"
-   ]
+   ],
+   "head": "2a396a7582fde351719c2b6f91d3b17a52244480"
   },
   "EKEG (GIRÄG 2003)": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "68dab3abc131412b63ec4ee62a0ff78c3136607c"
   },
   "EO": {
    "action": "flag",
@@ -1393,15 +1626,18 @@
    "evidence": "second_harvest",
    "missing_dates": [
     "1925-07-03"
-   ]
+   ],
+   "head": "72991d388f44cb5453d3e27b0c7b324fb95b3ee7"
   },
   "ESchV": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "7b95734f74aa2937373899c3910d10e7788f7066"
   },
   "EZA-G": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "e1c2acd534798e1e52bb9885e852e731bf8fddcd"
   },
   "ElWG": {
    "action": "flag",
@@ -1409,7 +1645,8 @@
    "evidence": "second_harvest",
    "missing_dates": [
     "2025-12-23"
-   ]
+   ],
+   "head": "0af67a6cfc42737743abb3769b6b5e5227b1b63f"
   },
   "ElWOG": {
    "action": "flag",
@@ -1417,11 +1654,13 @@
    "evidence": "second_harvest",
    "missing_dates": [
     "1998-02-19"
-   ]
+   ],
+   "head": "32f73ae24217a8e7250cfe961b30fde3d85d18b9"
   },
   "FAG 1985": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "df976a72b823f7acee3574280e9e6f3f36b63872"
   },
   "FAG 1997": {
    "action": "flag",
@@ -1429,7 +1668,8 @@
    "evidence": "second_harvest",
    "missing_dates": [
     "1989-01-01"
-   ]
+   ],
+   "head": "a98bcda6a59d014333c859bfda91324edf0af926"
   },
   "FLAG": {
    "action": "flag",
@@ -1439,7 +1679,8 @@
     "1997-01-11",
     "1997-08-01",
     "1998-01-09"
-   ]
+   ],
+   "head": "f4630ff2545bc061c6b131e9645ef520715a1a96"
   },
   "FMABG": {
    "action": "flag",
@@ -1447,11 +1688,13 @@
    "evidence": "second_harvest",
    "missing_dates": [
     "2001-07-16"
-   ]
+   ],
+   "head": "fdd07cceb61d35d5ccdcda5283601f895129d50e"
   },
   "FSVG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "58c5267af986ee785f096fc0b25260841fc7ea4a"
   },
   "GGBG": {
    "action": "flag",
@@ -1459,7 +1702,8 @@
    "evidence": "second_harvest",
    "missing_dates": [
     "1998-08-21"
-   ]
+   ],
+   "head": "44442998b6fcdead51f5602e8aea70fc32e61c4e"
   },
   "Gasöl-StBG": {
    "action": "flag",
@@ -1467,11 +1711,13 @@
    "evidence": "second_harvest",
    "missing_dates": [
     "1966-12-01"
-   ]
+   ],
+   "head": "c37c33fafb6bd49a8d38ae756dca04b6b5dd9445"
   },
   "GeV der VA 2025": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "95181de5b3ce0b6f2a021f617b68243a9dafc1bc"
   },
   "GebG": {
    "action": "flag",
@@ -1479,7 +1725,8 @@
    "evidence": "second_harvest",
    "missing_dates": [
     "1954-12-22"
-   ]
+   ],
+   "head": "64d2fc629edafadd6466c01992ba6995e0ac8d8d"
   },
   "GehG": {
    "action": "flag",
@@ -1496,7 +1743,8 @@
     "2008-09-01",
     "2009-12-31",
     "2012-12-29"
-   ]
+   ],
+   "head": "d176217ccea7ee9037ebe5eeb8ac0400b92168ff"
   },
   "GenG": {
    "action": "flag",
@@ -1505,7 +1753,8 @@
    "missing_dates": [
     "2023-12-31",
     "2024-01-01"
-   ]
+   ],
+   "head": "86f76b9c9da5a812afe4e94b0d400b1a7957a153"
   },
   "GewO 1973": {
    "action": "exclude",
@@ -1515,15 +1764,18 @@
    "missing_dates": [
     "1994-07-01",
     "1996-02-01"
-   ]
+   ],
+   "head": "c8506b531f03c408dd730c43c9c353a9c446ee29"
   },
   "HDG 1994": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "b28f1be4dfa8c95f8a9701a9020df0d465e5d0cd"
   },
   "HG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "79342079e074dd0b9d97f155968d02072fb36d19"
   },
   "HKG": {
    "action": "exclude",
@@ -1535,7 +1787,8 @@
     "1994-01-01",
     "1994-08-24",
     "1995-01-01"
-   ]
+   ],
+   "head": "2675199aeb6c08093c5dc2f0f572410fee1dd12c"
   },
   "HSG": {
    "action": "flag",
@@ -1543,11 +1796,13 @@
    "evidence": "second_harvest",
    "missing_dates": [
     "1973-06-30"
-   ]
+   ],
+   "head": "4506e02b55d1fc747453e9f5f3bba91f72e23ab8"
   },
   "IFG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "64baf7a1fbfa4f842402a1e42bd913fc8b7bf0ff"
   },
   "InvFG 1993": {
    "action": "flag",
@@ -1555,7 +1810,8 @@
    "evidence": "second_harvest",
    "missing_dates": [
     "1993-12-01"
-   ]
+   ],
+   "head": "675ac8bcc568498d294360b3164f3d45be12738e"
   },
   "InvFG 2011": {
    "action": "flag",
@@ -1564,15 +1820,18 @@
    "missing_dates": [
     "2011-09-01",
     "2011-12-08"
-   ]
+   ],
+   "head": "8c0e439cc52b54bcca8b6c439e9c0103dd39778d"
   },
   "JBA-G": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "27f192ee4d5ed23cd2c92d0802c386dfa2ccb501"
   },
   "KatFG 1996": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "520bc4365cf5fecaa651d5fe41cb5469dd1baf36"
   },
   "MSTVG": {
    "action": "flag",
@@ -1580,15 +1839,18 @@
    "evidence": "second_harvest",
    "missing_dates": [
     "1981-05-01"
-   ]
+   ],
+   "head": "88b34372785b2e23ecff7d0d94e1aabfe2fa46b5"
   },
   "MSVAG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "8376a43a05afc85268bcd1d1324108c7394b8515"
   },
   "MilBFG 2004": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "d0ee8392090e92242fa8bf2600fdedd2975f1090"
   },
   "MinStG 2022": {
    "action": "exclude",
@@ -1645,19 +1907,23 @@
     "2022-07-20",
     "2024-07-06",
     "2026-04-01"
-   ]
+   ],
+   "head": "29bce0813ce3429e5b791daf97acb28258c1ada5"
   },
   "PMG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "d91834ec9b9c3a623d695a4b91c5b69e66c3c654"
   },
   "PRIKRAF-G": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "463f946612842ca5416b6e22856efd3348f655ad"
   },
   "Patent-ÜG. 1950": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "ab601b88426a8cf531a0eb9bc7653cb4164680da"
   },
   "RAO": {
    "action": "flag",
@@ -1665,11 +1931,13 @@
    "evidence": "second_harvest",
    "missing_dates": [
     "1869-01-01"
-   ]
+   ],
+   "head": "e43bc91dd4223f27bd4785817d6f1c26b779e9b7"
   },
   "RKG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "59ffdd1ce21fd1c64d3c3ae4af784b76bcb11d29"
   },
   "RStDG": {
    "action": "flag",
@@ -1679,7 +1947,8 @@
     "1991-01-01",
     "1991-07-01",
     "1992-01-01"
-   ]
+   ],
+   "head": "5cab666b452d84c38ecf84f9ba84e2358b68b631"
   },
   "SPG": {
    "action": "flag",
@@ -1687,11 +1956,13 @@
    "evidence": "second_harvest",
    "missing_dates": [
     "1996-07-01"
-   ]
+   ],
+   "head": "e311dd5030624adad3540ede9a13da4470ab86b8"
   },
   "SaatG 1997": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "777fb9d3f2ecbd42ccdfa40f0a5346859997806c"
   },
   "SchUG": {
    "action": "flag",
@@ -1699,23 +1970,28 @@
    "evidence": "second_harvest",
    "missing_dates": [
     "1999-05-01"
-   ]
+   ],
+   "head": "d5b2c0ed7aee3d5682abce3c1988fe540aaf2b93"
   },
   "StGB": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "2d5bdc4fae1573972d7522ab3e9d31c978e96838"
   },
   "StVO 1960": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "2d3d17d24b0516bd95c6a840f1af66f5c323d871"
   },
   "UEZG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "940a335d36d3c32841a15c34ab258a8bc4ce6a12"
   },
   "UHG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "b3a14a8c099bf95f702e4e5dbda3e83ed5c5c5f7"
   },
   "UStG 1972": {
    "action": "exclude",
@@ -1724,7 +2000,13 @@
    "detail": "Jüngste enthaltene Fassung: 1994-08-27; RIS dokumentiert zum Datenstand Fassungen bis 1995-01-01.",
    "missing_dates": [
     "1995-01-01"
-   ]
+   ],
+   "head": "c0424340c3f74fb8bebdaf79fd205063361d8637"
+  },
+  "UniStG": {
+   "completeness": "complete",
+   "evidence": "ris_listing",
+   "head": "056658b403107d814540df5784ab794bae495d23"
   },
   "VBG": {
    "action": "flag",
@@ -1732,7 +2014,8 @@
    "evidence": "second_harvest",
    "missing_dates": [
     "2019-01-01"
-   ]
+   ],
+   "head": "84d9238ba85940a02e51b9ff4d7cff58a11a0e7b"
   },
   "VOEG": {
    "action": "flag",
@@ -1740,7 +2023,8 @@
    "evidence": "second_harvest",
    "missing_dates": [
     "2007-06-30"
-   ]
+   ],
+   "head": "259f6ca9a5ba425644c6b2bee01cf1645ff697ff"
   },
   "VStG": {
    "action": "exclude",
@@ -1756,7 +2040,8 @@
     "2024-04-18",
     "2025-07-25",
     "2025-09-01"
-   ]
+   ],
+   "head": "ee368525727ab40a9648bcf04190a12f31ae1b05"
   },
   "VerwGesG 2006": {
    "action": "flag",
@@ -1764,7 +2049,8 @@
    "evidence": "second_harvest",
    "missing_dates": [
     "2006-06-22"
-   ]
+   ],
+   "head": "50fb8650058ad6418933a10c89c2e865ce715595"
   },
   "VfGG": {
    "action": "flag",
@@ -1772,15 +2058,18 @@
    "evidence": "second_harvest",
    "missing_dates": [
     "1981-01-01"
-   ]
+   ],
+   "head": "b35cc2db93232eee6a43e84f6e7644710d06ebe4"
   },
   "W. Sch. G.": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "f95f47a4e8d093e0f3705d0377a9ee2ee6783dde"
   },
   "WucherG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "6c2857f880397a91da7881272808c5967bc3ab49"
   },
   "ZDG": {
    "action": "exclude",
@@ -1813,7 +2102,8 @@
     "2024-07-19",
     "2025-07-25",
     "2025-09-01"
-   ]
+   ],
+   "head": "57dbb8cbc75a849dba3794e3ca9b9021b5b3bb75"
   },
   "ZÄG": {
    "action": "exclude",
@@ -1824,11 +2114,13 @@
     "2023-09-01",
     "2024-01-01",
     "2026-07-01"
-   ]
+   ],
+   "head": "22091c4f74a2072e355107ac60a7610dc4090d9b"
   },
   "ÖAWG": {
    "completeness": "complete",
-   "evidence": "ris_listing"
+   "evidence": "ris_listing",
+   "head": "31bd81751f97ef7c159db38c8dd5c3c998824698"
   }
  }
 }

@@ -29,20 +29,20 @@ import random
 import re
 import subprocess
 import sys
-import time
 from html.parser import HTMLParser
 from pathlib import Path
-
-import requests
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from git_for_law_austria.nor_xml import _derive_section_id  # noqa: E402
+from git_for_law_austria.ris_client import RisClient, require_permitted_hours  # noqa: E402
 
 API_URL = "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht"
 DOC_URL = "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/{nor}/{nor}.html"
-USER_AGENT = "git-for-law-audit/0.2 (verification of a personal research corpus)"
+USER_AGENT = "git-for-law-audit/0.3 (+https://github.com/jirn073-76/git-for-law; d.ramadani@ieee.org)"
+ANNOUNCE_HELP = ("confirm that the download was announced by e-mail to ris.it@bka.gv.at "
+                 "(https://www.ris.bka.gv.at/UI/Ogd.aspx); required unless --offline")
 SENTINEL_YEAR = "9000"
 COMMIT_SUBJECT = re.compile(r"^(.+?)\s+\[(\d{4}-\d{2}-\d{2})\]:\s*(.*)")
 
@@ -51,55 +51,55 @@ WORDING_MATCH = 0.99
 WORDING_MINOR = 0.90
 
 
-class RisClient:
-    def __init__(self, cache_dir: Path, delay: float = 2.0, offline: bool = False):
+class CachedRis:
+    """RIS responses with a file cache in front of the rate-limited client.
+
+    Requests go through `git_for_law_austria.ris_client.RisClient`: one at a time,
+    two seconds apart, and only in the hours RIS permits unless that is overridden.
+    """
+
+    def __init__(self, cache_dir: Path, offline: bool = False, allow_office_hours: bool = False):
         self.cache_dir = cache_dir
         self.cache_dir.mkdir(parents=True, exist_ok=True)
-        # RIS OGD terms: at most 0.5 requests per second, no parallel connections.
-        self.delay = max(delay, 2.0)
         self.offline = offline
-        self.session = requests.Session()
-        self.session.headers["User-Agent"] = USER_AGENT
-        self.requests_made = 0
+        self.http = RisClient(USER_AGENT, guard=None if allow_office_hours else require_permitted_hours)
+        self.oldest_response: float | None = None
+        self.newest_response: float | None = None
+
+    @property
+    def requests_made(self) -> int:
+        return self.http.requests_made
 
     def _cached(self, key: str, fetch) -> str:
         path = self.cache_dir / key
-        if path.exists():
-            return path.read_text(encoding="utf-8")
-        if self.offline:
-            raise RuntimeError(f"not in cache (offline): {key}")
-        time.sleep(self.delay)
-        last_error = None
-        for attempt in range(4):
+        if not path.exists():
+            if self.offline:
+                raise RuntimeError(f"not in cache (offline): {key}")
             try:
-                text = fetch()
-                self.requests_made += 1
-                path.write_text(text, encoding="utf-8")
-                return text
-            except requests.RequestException as exc:
-                last_error = exc
-                time.sleep(2 ** attempt)
-        raise RuntimeError(f"RIS request failed for {key}: {last_error}")
+                path.write_text(fetch(), encoding="utf-8")
+            except OSError as exc:  # requests exceptions derive from OSError
+                raise RuntimeError(f"RIS request failed for {key}: {exc}") from exc
+        retrieved = path.stat().st_mtime
+        self.oldest_response = min(self.oldest_response or retrieved, retrieved)
+        self.newest_response = max(self.newest_response or retrieved, retrieved)
+        return path.read_text(encoding="utf-8")
+
+    def retrieved_between(self) -> list[str] | None:
+        """Days of the oldest and the newest RIS response used, cached ones included."""
+        if self.oldest_response is None:
+            return None
+        return [dt.date.fromtimestamp(t).isoformat() for t in (self.oldest_response, self.newest_response)]
 
     def documents(self, gsn: str) -> list[dict]:
         """All provision documents RIS lists for a Gesetzesnummer (every page)."""
         docs = []
         page = 1
         while True:
-            body = (
-                f"Applikation=BrKons&Gesetzesnummer={gsn}"
-                f"&Seitennummer={page}&DokumenteProSeite=OneHundred"
-            )
+            fields = {"Applikation": "BrKons", "Gesetzesnummer": gsn,
+                      "Seitennummer": str(page), "DokumenteProSeite": "OneHundred"}
 
-            def fetch(body=body):
-                resp = self.session.post(
-                    API_URL,
-                    data=body.encode("utf-8"),
-                    headers={"Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"},
-                    timeout=(15, 90),
-                )
-                resp.raise_for_status()
-                return resp.text
+            def fetch(fields=fields):
+                return self.http.post_form(API_URL, fields).text
 
             data = json.loads(self._cached(f"list_{gsn}_p{page}.json", fetch))
             results = data.get("OgdSearchResult", {}).get("OgdDocumentResults", {})
@@ -128,8 +128,7 @@ class RisClient:
 
     def document_html(self, nor: str) -> str:
         def fetch():
-            resp = self.session.get(DOC_URL.format(nor=nor), timeout=(15, 90))
-            resp.raise_for_status()
+            resp = self.http.get(DOC_URL.format(nor=nor))
             resp.encoding = "utf-8"
             return resp.text
 
@@ -261,7 +260,7 @@ def next_day(date: str) -> str:
     return (dt.date.fromisoformat(date) + dt.timedelta(days=1)).isoformat()
 
 
-def audit_law(abbrev: str, gsn: str | None, repo: Path, ris: RisClient,
+def audit_law(abbrev: str, gsn: str | None, repo: Path, ris: CachedRis,
               snapshot: str, seed: str) -> dict:
     out: dict = {"abbrev": abbrev, "gsn": gsn}
     versions = stored_versions(repo)
@@ -435,7 +434,14 @@ def main() -> int:
     ap.add_argument("--cache", type=Path, default=REPO_ROOT / ".cache" / "ris_audit")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--only", nargs="*", help="audit only these abbreviations (must be in the sample)")
+    ap.add_argument("--offline", action="store_true", help="use cached RIS responses only")
+    ap.add_argument("--announced", action="store_true", help=ANNOUNCE_HELP)
+    ap.add_argument("--allow-office-hours", action="store_true",
+                    help="send requests outside the hours RIS permits; only with the agreement of the RIS operators")
     args = ap.parse_args()
+    if not args.offline and not args.announced:
+        print("Refusing to contact RIS: the audit sends several hundred requests. " + ANNOUNCE_HELP, file=sys.stderr)
+        return 2
 
     sample = json.loads(args.sample.read_text(encoding="utf-8"))
     laws = [law for stratum in sample["strata"].values() for law in stratum["laws"]]
@@ -448,7 +454,7 @@ def main() -> int:
     seed = sample["strata"]["random"]["seed"]
     abbrev_to_gsn = {v: k for k, v in json.loads(args.gsn_map.read_text(encoding="utf-8")).items()}
 
-    ris = RisClient(args.cache)
+    ris = CachedRis(args.cache, offline=args.offline, allow_office_hours=args.allow_office_hours)
     results = []
     for abbrev in laws:
         res = audit_law(abbrev, abbrev_to_gsn.get(abbrev), args.laws_dir / abbrev, ris, args.snapshot, seed)
@@ -461,7 +467,7 @@ def main() -> int:
     report = {
         "audited_laws_dir": str(args.laws_dir),
         "snapshot": args.snapshot,
-        "ris_queried_on": dt.date.today().isoformat(),
+        "ris_responses_retrieved_between": ris.retrieved_between(),
         "sample_sha256": hashlib.sha256(args.sample.read_bytes()).hexdigest(),
         "thresholds": {"wording_match": WORDING_MATCH, "wording_minor": WORDING_MINOR},
         "ris_requests_made": ris.requests_made,

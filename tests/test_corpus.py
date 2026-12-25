@@ -2,6 +2,8 @@
 
 import json
 
+import pytest
+
 from git_for_law_austria import corpus
 from tests.conftest import SNAPSHOT
 
@@ -99,7 +101,7 @@ def test_labels_and_headings():
     assert corpus.label_text("Section-848") == "Ohne Bezeichnung"
     assert corpus.display_heading("§_19", "Vollziehung") == "§ 19. Vollziehung"
     assert corpus.display_heading("§_19", "") == "§ 19."
-    assert corpus.display_body("§ 19. (1) Mit der Vollziehung") == "(1) Mit der Vollziehung"
+    assert corpus.display_body("§_19", "§ 19. (1) Mit der Vollziehung") == "(1) Mit der Vollziehung"
 
 
 def test_names_are_cleaned(sample_data):
@@ -152,13 +154,96 @@ def test_later_version_with_fewer_sections_is_not_padded_from_earlier_ones(sampl
     assert versions[0]["changed_count"] == 11
 
 
-def test_work_directories_of_a_running_harvest_are_not_indexed(data_copy):
+def _builder():
     import importlib.util
     from pathlib import Path
 
-    (data_copy / "laws" / ".ABGB.building").mkdir()
-    spec = importlib.util.spec_from_file_location("build_index", Path(__file__).resolve().parent.parent / "scripts" / "build_index.py")
+    spec = importlib.util.spec_from_file_location(
+        "build_index", Path(__file__).resolve().parent.parent / "scripts" / "build_index.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    manifest = module.build(data_dir=data_copy, snapshot=SNAPSHOT, quiet=True)
-    assert ".ABGB.building" not in {e["abbrev"] for e in manifest["excluded"]}
+    return module
+
+
+def test_index_is_not_built_while_a_harvest_has_work_directories(data_copy):
+    # '.X.previous' without 'X' means the law would silently vanish from the index.
+    (data_copy / "laws" / ".ABGB.previous").mkdir()
+    with pytest.raises(RuntimeError, match="interrupted harvest"):
+        _builder().build(data_dir=data_copy, snapshot=SNAPSHOT, quiet=True)
+
+
+def test_snapshot_must_be_a_real_date(data_copy):
+    with pytest.raises(ValueError, match="snapshot"):
+        _builder().build(data_dir=data_copy, snapshot="2026-13-45", quiet=True)
+
+
+def test_known_issues_of_another_snapshot_are_refused(data_copy):
+    path = data_copy / "known_issues.json"
+    issues = json.loads(path.read_text())
+    issues["snapshot"] = "2020-01-01"
+    path.write_text(json.dumps(issues))
+    with pytest.raises(ValueError, match="2020-01-01"):
+        _builder().build(data_dir=data_copy, snapshot=SNAPSHOT, quiet=True)
+
+
+def test_known_issue_is_ignored_once_the_repository_changed(data_copy):
+    path = data_copy / "known_issues.json"
+    issues = json.loads(path.read_text())
+    issues["laws"]["AAV"]["head"] = "0" * 40                                   # evidence for an older state
+    issues["laws"]["ASVG"]["head"] = corpus.head_commit(data_copy / "laws" / "ASVG")   # still current
+    path.write_text(json.dumps(issues))
+    manifest = _builder().build(data_dir=data_copy, snapshot=SNAPSHOT, quiet=True)
+    laws = {law["abbrev"]: law for law in json.loads((data_copy / "laws_index.json").read_text())}
+    assert "AAV" in laws and laws["AAV"]["completeness"] == "unchecked"
+    assert laws["ASVG"]["completeness"] == "incomplete"
+    assert manifest["completeness_check"]["stale_entries_ignored"] == ["AAV"]
+
+
+# --- findings of the independent review (2026-12-25) -------------------------
+
+
+def test_body_keeps_a_sentence_that_starts_with_a_reference_to_another_provision():
+    # MinStG 1981 Art. II and AHG Art. 2 on the real corpus lost their first words.
+    assert corpus.display_body("Art_II", "Art. I ist auf Flüssiggas anzuwenden, das") == \
+        "Art. I ist auf Flüssiggas anzuwenden, das"
+    assert corpus.display_body("Art_2", "§ 7. des Amtshaftungsgesetzes in der Fassung dieses Bundesgesetzes findet") == \
+        "§ 7. des Amtshaftungsgesetzes in der Fassung dieses Bundesgesetzes findet"
+    assert corpus.display_body("Section-12", "Artikel I ist erstmals anzuwenden") == "Artikel I ist erstmals anzuwenden"
+    assert corpus.display_body("§_8", "§ 7. Abs. 2 gilt sinngemäß.") == "§ 7. Abs. 2 gilt sinngemäß."
+
+
+def test_body_drops_only_its_own_label():
+    assert corpus.display_body("§_19", "§\xa019. (1) Mit der Vollziehung") == "(1) Mit der Vollziehung"
+    assert corpus.display_body("§_5a", "§ 5a. Text") == "Text"
+    assert corpus.display_body("Art_2_§_35b", "§ 35b. (1) Text") == "(1) Text"
+    assert corpus.display_body("§_19_2", "§ 19. Zweites Dokument") == "Zweites Dokument"
+
+
+def test_same_text_under_a_different_key_is_not_a_change():
+    # B-VG 1975/1976: a placeholder section takes over a label that another document held before.
+    older = {
+        "Art_66": {"body": "Artikel 66. Alte Fassung eines anderen Dokuments."},
+        "Section-2246": {"body": "Artikel 66. (1) Der Bundespräsident kann das Recht übertragen."},
+        "Art_67": {"body": "Artikel 67. Unverändert."},
+    }
+    newer = {
+        "Section-2246": {"body": "Artikel 66. (1) Der Bundespräsident kann das Recht übertragen."},
+        "Art_67": {"body": "Artikel 67. Unverändert."},
+    }
+    changes = corpus.compare(older, newer)
+    assert [(c.key, c.change) for c in changes if c.change != "unchanged"] == [("Art_66", "removed")]
+    assert corpus.changed_keys(older, newer) == ["Art_66"]
+
+
+def test_compare_reports_added_removed_modified():
+    older = {"§_1": {"body": "a"}, "§_2": {"body": "b"}, "§_3": {"body": "c"}}
+    newer = {"§_1": {"body": "a"}, "§_2": {"body": "B"}, "§_4": {"body": "d"}}
+    assert [(c.key, c.change) for c in corpus.compare(older, newer)] == [
+        ("§_1", "unchanged"), ("§_2", "modified"), ("§_3", "removed"), ("§_4", "added")]
+
+
+def test_ids_of_the_harvest_code_sort_and_read_like_their_neighbours():
+    keys = ["Anlage_1", "§_366", "§_365m1", "§_365", "§_27A", "§_27", "§_28"]
+    assert sorted(keys, key=corpus.section_sort_key) == ["§_27", "§_27A", "§_28", "§_365", "§_365m1", "§_366", "Anlage_1"]
+    assert corpus.label_text("§_365m1") == "§ 365m1."
+    assert corpus.label_text("§_27A") == "§ 27A."

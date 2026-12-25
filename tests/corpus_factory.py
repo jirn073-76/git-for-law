@@ -16,8 +16,10 @@ def make_law(laws_dir: Path, abbrev: str, versions: list[tuple[str, str, dict]])
     """Create data/laws/<abbrev> with one commit per (date, note, sections) in the given order."""
     repo = laws_dir / abbrev
     repo.mkdir(parents=True)
+    # The developer's git configuration (signing, hooks) must not reach the test repositories.
     env = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.org",
-           "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@example.org"}
+           "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@example.org",
+           "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"}
 
     def git(*args: str) -> None:
         subprocess.run(["git", "-C", str(repo), *args], check=True, env=env,

@@ -262,3 +262,25 @@ class TestClosingText:
         body = nor_xml.parse_nor_xml(xml, "NOR12006171", "§ 3")["body"]
         assert "umgesiedelt worden ist, weil sie in ihrer Heimat" in body
         assert body.count("umgesiedelt worden ist, weil sie in ihrer Heimat") == 1
+
+
+class TestUnrecognisedRisLabel:
+    """A RIS label the grammar does not know must not be replaced by a guess from the text."""
+
+    @pytest.mark.parametrize("apa,heading,body,expected", [
+        ("Anh. 1", "§ 1. Geltungsbereich", "§ 1. Text", "Anh_1"),
+        ("Anhang", "", "§ 5 Abs. 2 des XY-Gesetzes lautet:", "Anhang"),
+        ("Anl. 1/1", "", "Anlage 1", "Anl_1_1"),
+        ("Anl. 1/2", "", "Anlage 1", "Anl_1_2"),
+        ("Art. IIa", "", "Artikel IIa", "Art_IIa"),
+    ])
+    def test_id_comes_from_the_label_alone(self, apa, heading, body, expected):
+        assert nor_xml._derive_section_id(heading, body, "", apa, nor_id="NOR1") == expected
+
+    def test_known_labels_are_unchanged(self):
+        for apa, expected in (("Art. 8a", "Art_8a"), ("Art.\xa02 §\xa035b", "Art_2_§_35b"), ("Anl. 4a", "Anlage_4a"),
+                              ("§ 365m1", "§_365m1"), ("Art. II", "Art_II")):
+            assert nor_xml._derive_section_id("", "", "", apa) == expected
+
+    def test_without_label_the_text_is_still_consulted(self):
+        assert nor_xml._derive_section_id("", "Artikel\xa08a. (1) Text", "", "") == "Art_8a"

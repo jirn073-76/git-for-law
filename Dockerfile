@@ -19,11 +19,12 @@ COPY pyproject.toml README.md LICENSE ./
 COPY src/ src/
 RUN pip install --no-cache-dir ".[web]"
 
+# The corpus first: it is large and changes least often.
+COPY --chown=app:app data/laws/ data/laws/
+COPY --chown=app:app data/gsn_to_abbrev.json data/law_catalog_merged.json data/synthetic_abbrevs.json data/known_issues.json data/
 COPY --chown=app:app bff/ bff/
 COPY --chown=app:app frontend/ frontend/
 COPY --chown=app:app scripts/build_index.py scripts/build_index.py
-COPY --chown=app:app data/gsn_to_abbrev.json data/law_catalog_merged.json data/synthetic_abbrevs.json data/known_issues.json data/
-COPY --chown=app:app data/laws/ data/laws/
 
 USER app
 

@@ -18,8 +18,8 @@ Policy (docs/DATA.md):
 
 Usage:
     python scripts/make_known_issues.py --laws-dir data/laws --snapshot 2026-05-15 \
-        --census verification/results/ris_date_census.json \
-        --second-harvest verification/evidence/second_harvest_dates.json
+        --census verification/results/ris_date_census_partial_2026-12-25.json \
+        --second-harvest verification/evidence/second_harvest_dates_2026-05-23.json
 """
 
 from __future__ import annotations
@@ -86,7 +86,8 @@ def main() -> int:
             continue  # the index builder excludes these on its own
         decision = decide(stored, args.snapshot, census["laws"].get(repo.name), second_dates.get(repo.name))
         if decision:
-            laws[repo.name] = decision
+            # The index builder ignores an entry once the repository has changed.
+            laws[repo.name] = {**decision, "head": corpus.head_commit(repo)}
 
     def count(pred):
         return sum(1 for d in laws.values() if pred(d))
@@ -95,7 +96,7 @@ def main() -> int:
         "generated_by": "scripts/make_known_issues.py",
         "snapshot": args.snapshot,
         "ris_listing": {
-            "queried_on": census.get("ris_queried_on"),
+            "responses_retrieved_between": census.get("ris_responses_retrieved_between"),
             "published_by": census.get("snapshot"),
             "laws_checked": sum(1 for v in census["laws"].values() if v.get("status") != "unchecked"),
         },

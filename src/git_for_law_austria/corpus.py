@@ -1,9 +1,9 @@
 """Read law repositories.
 
-This module is the only place that knows how a law is stored: one git
-repository per law, one commit per Fassung (version), the complete wording of
-that version in `fassung.json`. The index builder and the web API both read the
-corpus through it, so the list of laws and the detail pages cannot disagree.
+A law is stored as one git repository, one commit per Fassung (version), the
+complete wording of that version in `fassung.json`. The index builder and the
+web API both read the corpus through this module, so the list of laws and the
+detail pages cannot disagree.
 
 Storage facts the functions below rely on:
 
@@ -219,9 +219,13 @@ def _roman(text: str) -> int | None:
     return total or None
 
 
+# Paragraph and article numbers as RIS writes them: 12, 12a, 27A, 365m1.
+_NUM = r"\d+[0-9A-Za-z]*"
+
+
 def _number(text: str) -> tuple[int, int, str]:
-    """Sort value of '12', '12a' or 'IV': (arabic before roman, number, letter suffix)."""
-    m = re.fullmatch(r"(\d+)([a-z]*)", text)
+    """Sort value of '12', '12a', '365m1' or 'IV': (arabic before roman, number, suffix)."""
+    m = re.fullmatch(r"(\d+)([0-9A-Za-z]*)", text)
     if m:
         return (0, int(m.group(1)), m.group(2))
     value = _roman(text)
@@ -232,10 +236,10 @@ def _number(text: str) -> tuple[int, int, str]:
 
 def section_sort_key(key: str) -> tuple:
     """Reading order: paragraphs, then articles (with their paragraphs), annexes, the rest."""
-    m = re.fullmatch(r"Art_([^_]+)_§_(\d+[a-z]*)(?:_(\d+))?", key)
+    m = re.fullmatch(rf"Art_([^_]+)_§_({_NUM})(?:_(\d+))?", key)
     if m:
         return (1, _number(m.group(1)), 1, _number(m.group(2)), int(m.group(3) or 0), key)
-    m = re.fullmatch(r"§_(\d+[a-z]*)(?:_(\d+))?", key)
+    m = re.fullmatch(rf"§_({_NUM})(?:_(\d+))?", key)
     if m:
         return (0, _number(m.group(1)), 0, (0, 0, ""), int(m.group(2) or 0), key)
     m = re.fullmatch(r"Art_([^_]+)(?:_(\d+))?", key)
@@ -249,10 +253,10 @@ def section_sort_key(key: str) -> tuple:
 
 def label_text(key: str) -> str:
     """Human-readable label of a section key: '§_5a' -> '§ 5a.', 'Art_I_§_2' -> 'Art. I § 2.'."""
-    m = re.fullmatch(r"Art_([^_]+)_§_(\d+[a-z]*)(?:_\d+)?", key)
+    m = re.fullmatch(rf"Art_([^_]+)_§_({_NUM})(?:_\d+)?", key)
     if m:
         return f"Art. {m.group(1)} § {m.group(2)}."
-    m = re.fullmatch(r"§_(\d+[a-z]*)(?:_\d+)?", key)
+    m = re.fullmatch(rf"§_({_NUM})(?:_\d+)?", key)
     if m:
         return f"§ {m.group(1)}."
     m = re.fullmatch(r"Art_([^_]+)(?:_\d+)?", key)
@@ -281,26 +285,68 @@ def display_heading(key: str, heading: str) -> str:
     return f"{label} {heading}"
 
 
-_BODY_PREFIX = (
-    re.compile(r"^(?:Art(?:ikel)?\.?\s*(?:[IVXLCDM]+|\d+)\s*)?§\s*\d+[a-z]?\.\s+"),
-    re.compile(r"^Art(?:ikel)?\.?\s*[IVXLCDM]+\s+"),
-)
+def display_body(key: str, body: str) -> str:
+    """Body without its own leading label ('§ 5.'), which the heading already shows.
+
+    Only the label of this very section is removed. A sentence that starts with a
+    reference to another provision ('§ 7. des Amtshaftungsgesetzes ...', 'Art. I ist ...')
+    stays as it is, and article labels are never removed.
+    """
+    m = re.fullmatch(rf"(?:Art_[^_]+_)?§_({_NUM})(?:_\d+)?", key)
+    if not m:
+        return body
+    own = re.match(rf"§[\s\xa0]*{re.escape(m.group(1))}\.[\s\xa0]+", body)
+    return body[own.end():] if own else body
 
 
-def display_body(body: str) -> str:
-    """Body without the leading '§ 5.' that the heading already shows."""
-    for pattern in _BODY_PREFIX:
-        m = pattern.match(body)
-        if m:
-            return body[m.end():]
-    return body
+@dataclass(frozen=True)
+class Change:
+    key: str
+    change: str  # "unchanged", "modified", "added" or "removed"
+    old: dict | None
+    new: dict | None
+
+
+def compare(older: dict[str, dict], newer: dict[str, dict]) -> list[Change]:
+    """Section-by-section comparison of two versions, in reading order.
+
+    Sections are paired by key. A section whose key differs between the versions
+    but whose text is identical (a placeholder id that took over a label, or the
+    second of two equally labelled documents after the first was repealed) is
+    paired by its text, so it is not reported as removed and added.
+    """
+    a, b = keyed_sections(older), keyed_sections(newer)
+    result: list[Change] = []
+    only_old: dict[str, dict] = {}
+    only_new: dict[str, dict] = {}
+    for key in set(a) | set(b):
+        old, new = a.get(key), b.get(key)
+        if old is not None and new is not None and old.get("body") == new.get("body"):
+            result.append(Change(key, "unchanged", old, new))
+        else:
+            if old is not None:
+                only_old[key] = old
+            if new is not None:
+                only_new[key] = new
+    by_text: dict[str, list[str]] = {}
+    for key in sorted(only_old, key=section_sort_key):
+        by_text.setdefault(only_old[key].get("body", ""), []).append(key)
+    for key in sorted(only_new, key=section_sort_key):
+        text = only_new[key].get("body", "")
+        candidates = by_text.get(text) if text else None
+        if candidates:
+            old_key = candidates.pop(0)
+            result.append(Change(key, "unchanged", only_old.pop(old_key), only_new.pop(key)))
+    for key in set(only_old) | set(only_new):
+        old, new = only_old.get(key), only_new.get(key)
+        change = "modified" if old is not None and new is not None else "removed" if new is None else "added"
+        result.append(Change(key, change, old, new))
+    return sorted(result, key=lambda c: (section_sort_key(c.key), c.change))
 
 
 def changed_keys(older: dict[str, dict], newer: dict[str, dict]) -> list[str]:
     """Keys of sections added, removed or reworded between two versions, in reading order."""
-    a, b = keyed_sections(older), keyed_sections(newer)
-    changed = [k for k in set(a) | set(b) if a.get(k, {}).get("body") != b.get(k, {}).get("body")]
-    return sorted(changed, key=section_sort_key)
+    return [c.key for c in compare(older, newer) if c.change != "unchanged"]
 
 
 # --- names -------------------------------------------------------------------

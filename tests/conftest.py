@@ -100,6 +100,7 @@ def build_sample_corpus(data):
     })
     (data / "known_issues.json").write_text(json.dumps({
         "checked_against": "RIS document listing",
+        "snapshot": SNAPSHOT,
         "laws": {
             "AAV": {"action": "exclude", "reason": "truncated", "evidence": "ris_listing",
                     "detail": "Die jüngste enthaltene Fassung ist von 1995; RIS dokumentiert Fassungen bis 2024."},

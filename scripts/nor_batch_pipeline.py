@@ -77,6 +77,10 @@ _KNOWN_TAGS = {
 _unknown_tags: set[str] = set()
 
 
+# A single law up to this size counts as a single retrieval; anything larger must be announced.
+UNANNOUNCED_DOCUMENT_LIMIT = 300
+
+
 @dataclass(frozen=True)
 class Paths:
     laws_dir: Path = LAWS_DIR
@@ -177,14 +181,22 @@ def _replace(building: Path, target: Path) -> None:
         _recover(target)
 
 
-def _build_law(gsn: str, abbrev: str, client: RisClient, paths: Paths, entry: dict) -> None:
+def _build_law(gsn: str, abbrev: str, client: RisClient, paths: Paths, entry: dict,
+               unannounced_limit: int | None = None) -> None:
     """Fetch and build one law, filling `entry` on the way. Raises on the first problem."""
     target = paths.laws_dir / abbrev
+    if target.exists() and not target.is_dir():
+        raise ValueError(f"{target} exists and is not a directory")
     _recover(target)
 
     items = fetch_ogd_metadata(gsn, client)
     notes = _notes_by_date(items)
     entry["ris_documents"] = len(items)
+    if unannounced_limit is not None and len(items) > unannounced_limit:
+        raise ValueError(
+            f"{len(items)} documents is more than a single retrieval. {ANNOUNCE_RULE} "
+            "Confirm with --announced."
+        )
     entry["dates_expected"] = list(notes)
     if not notes:
         raise ValueError("RIS lists no document with a date of entry into force")
@@ -236,7 +248,8 @@ def _build_law(gsn: str, abbrev: str, client: RisClient, paths: Paths, entry: di
     entry["sections_newest"] = len(newest)
 
 
-def process_law(gsn: str, abbrev: str, client: RisClient, paths: Paths = Paths()) -> dict:
+def process_law(gsn: str, abbrev: str, client: RisClient, paths: Paths = Paths(),
+                unannounced_limit: int | None = None) -> dict:
     """Build the repository of one law and return its entry for the harvest report.
 
     On any error the status is 'failed' and an existing repository is left untouched.
@@ -248,7 +261,7 @@ def process_law(gsn: str, abbrev: str, client: RisClient, paths: Paths = Paths()
         "harvested_at": "",
     }
     try:
-        _build_law(gsn, abbrev, client, paths, entry)
+        _build_law(gsn, abbrev, client, paths, entry, unannounced_limit)
         entry["status"] = "ok"
     except OutsidePermittedHours:
         raise
@@ -304,7 +317,8 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
                         help="confirm that this mass download was announced beforehand by e-mail "
                              "to ris.it@bka.gv.at (subject 'Ankündigung eines geplanten "
                              "Massendownloads (OGD):') with purpose, applications and the "
-                             "User-Agent; required unless --only is given")
+                             "User-Agent; required unless --only names a law of at most "
+                             f"{UNANNOUNCED_DOCUMENT_LIMIT} documents")
     parser.add_argument("--allow-office-hours", action="store_true",
                         help="send requests outside the hours RIS permits; only with the "
                              "agreement of the RIS operators")
@@ -365,7 +379,8 @@ def main(
     failed = []
     for position, (gsn, abbrev) in enumerate(pending):
         try:
-            entry = process_law(gsn, abbrev, client, paths)
+            entry = process_law(gsn, abbrev, client, paths,
+                                None if args.announced else UNANNOUNCED_DOCUMENT_LIMIT)
         except OutsidePermittedHours:
             print(f"Stopped at {abbrev}, {len(pending) - position} laws pending. {HOURS_RULE} "
                   "Run the same command again to continue.", file=sys.stderr)

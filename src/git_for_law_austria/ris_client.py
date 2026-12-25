@@ -43,6 +43,19 @@ def allowed_now(now: datetime) -> bool:
     return local.hour >= 20 or local.hour < 5
 
 
+class NotPermittedNow(RuntimeError):
+    """RIS does not permit automated requests at this time of day."""
+
+
+def require_permitted_hours() -> None:
+    """Guard for `RisClient`: stop before a request outside the hours RIS permits."""
+    if not allowed_now(datetime.now(VIENNA)):
+        raise NotPermittedNow(
+            "RIS permits automated requests only between 20:00 and 05:00 Vienna time, on weekends "
+            "and on public holidays (https://www.ris.bka.gv.at/UI/Ogd.aspx)."
+        )
+
+
 class RisClient:
     """One session, one request at a time, a pause after each request.
 

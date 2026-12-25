@@ -110,7 +110,8 @@ def fetch_nor_index(gsn: str, fassung_vom: str, cache: NORCache, client: RisClie
 
     Returns list of {nor_id, apa, typ, inkrafttretensdatum, titel}.
     """
-    cache_key = f"{gsn}_{fassung_vom}.json"
+    # "index2": listings cached by earlier versions of this code could be incomplete.
+    cache_key = f"index2_{gsn}_{fassung_vom}.json"
     cached = cache.get_json(cache_key)
     if cached is not None:
         return cached
@@ -448,7 +449,16 @@ def _derive_section_id(
     Without a readable label the id is 'Section-' plus the document number, or plus a
     hash of the body if the document number is not known.
     """
-    for source in (apa, gldsym_text, heading, body):
+    label = " ".join((apa or "").replace("\xa0", " ").split())
+    if label:
+        # RIS labels the document. If the label is of an unknown kind, keep it as it is
+        # instead of guessing from the text, where the first words may cite another provision.
+        for pattern, template in _LABELS:
+            m = pattern.fullmatch(label)
+            if m:
+                return template.format(*m.groups())
+        return re.sub(r"[^0-9A-Za-zÄÖÜäöüß§]+", "_", label).strip("_")
+    for source in (gldsym_text, heading, body):
         for pattern, template in _LABELS:
             m = pattern.match(source or "")
             if m:

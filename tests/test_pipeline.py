@@ -626,3 +626,30 @@ class TestCommandLine:
         text = " ".join(capsys.readouterr().out.split())
         assert "confirm that this mass download was announced" in text
         assert "--workers" not in text
+
+
+class TestReviewFindings:
+    def test_large_law_needs_the_announcement_even_with_only(self, paths, monkeypatch, capsys):
+        monkeypatch.setattr(pipeline, "UNANNOUNCED_DOCUMENT_LIMIT", 1)
+        assert run(paths, FakeClient(BVG), "--only", "B-VG") == 1
+        law = report_of(paths)["laws"]["B-VG"]
+        assert law["status"] == "failed" and "--announced" in law["errors"][0]
+        assert not (paths.laws_dir / "B-VG").exists()
+        assert run(paths, FakeClient(BVG), "--only", "B-VG", "--announced") == 0
+        assert (paths.laws_dir / "B-VG" / ".git").is_dir()
+
+    def test_target_that_is_a_file_fails_cleanly_and_stays(self, paths):
+        paths.laws_dir.mkdir(parents=True)
+        (paths.laws_dir / "B-VG").write_text("not a repository")
+        entry = pipeline.process_law(GSN, "B-VG", FakeClient(BVG), paths)
+        assert entry["status"] == "failed" and "not a directory" in entry["errors"][0]
+        assert (paths.laws_dir / "B-VG").read_text() == "not a repository"
+        assert sorted(p.name for p in paths.laws_dir.iterdir()) == ["B-VG"]
+
+    def test_listings_cached_by_older_code_are_not_reused(self, paths):
+        paths.cache_dir.mkdir(parents=True)
+        dates = sorted({d["start"] for d in BVG})
+        for date in dates:
+            (paths.cache_dir / f"{GSN}_{date}.json").write_text("[]")      # a partial listing of the old format
+        entry = pipeline.process_law(GSN, "B-VG", FakeClient(BVG), paths)
+        assert entry["status"] == "ok" and entry["dates_built"] == dates

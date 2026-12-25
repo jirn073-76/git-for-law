@@ -37,8 +37,9 @@ docker rm -f gfl-check
 or if the totals do not add up. With `--all-versions` it opens every version of every law
 (about five minutes for 23,483 versions).
 
-The server itself refuses to start when the index does not match the repositories. The container
-then exits with a message naming the cause.
+The server itself refuses to start when the index does not match the directories in `data/laws/`
+or when the three index files do not come from one build. The container then exits with a message
+naming the cause.
 
 ## 4. Ship and run
 
@@ -55,7 +56,8 @@ ssh -p <port> <user>@<server> \
 ```
 
 The public site answers through a Caddy reverse proxy (response header `via: 1.1 Caddy`); its
-configuration is not part of this repository.
+configuration is not part of this repository. If Caddy runs on the same host, publish the port on
+the loopback interface only (`-p 127.0.0.1:8081:8081`).
 
 ## 5. Check the public site
 
