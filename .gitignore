@@ -17,3 +17,9 @@ data/qa_*.json
 data/abbrev_*.json
 data/backfill_*.json
 data/comprehensive_audit.json
+.pytest_tmp/
+.cache/
+data/nor_cache/
+data/nor_checkpoint.json
+data/harvest_report.json
+data/versions_index.json

@@ -1,0 +1,1834 @@
+{
+ "generated_by": "scripts/make_known_issues.py",
+ "snapshot": "2026-05-15",
+ "ris_listing": {
+  "queried_on": "2026-12-25",
+  "published_by": "2026-05-24",
+  "laws_checked": 252
+ },
+ "second_harvest": {
+  "description": "Version dates per law in the harvest of 14 to 23 May 2026 (~/git-for-law-deploy/data/laws), the corpus the public index of 23 May was built from. Read with git log; no texts.",
+  "laws_compared": 1357
+ },
+ "summary": {
+  "complete": 221,
+  "flagged_ris_listing": 20,
+  "flagged_second_harvest": 26,
+  "excluded_ris_listing": 10,
+  "excluded_second_harvest": 7
+ },
+ "laws": {
+  "A-QSG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "A-RG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AAV": {
+   "action": "exclude",
+   "reason": "truncated",
+   "evidence": "ris_listing",
+   "detail": "Jüngste enthaltene Fassung: 1995-01-01; RIS dokumentiert zum Datenstand Fassungen bis 2024-12-03.",
+   "missing_dates": [
+    "1995-10-26",
+    "1997-01-01",
+    "1999-01-01",
+    "2002-10-01",
+    "2002-11-01",
+    "2004-08-01",
+    "2005-07-01",
+    "2006-03-01",
+    "2007-03-31",
+    "2011-09-02",
+    "2014-01-01",
+    "2016-04-27",
+    "2017-05-10",
+    "2024-12-03"
+   ]
+  },
+  "ABAG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ABBAG-Gesetz": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ABBG": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "ris_listing",
+   "missing_dates": [
+    "2020-07-01"
+   ]
+  },
+  "ABD-V": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ABG 2012": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ABGB": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "ris_listing",
+   "missing_dates": [
+    "1983-01-01"
+   ]
+  },
+  "ABO 2005": {
+   "action": "exclude",
+   "reason": "truncated",
+   "evidence": "ris_listing",
+   "detail": "Jüngste enthaltene Fassung: 2024-02-02; RIS dokumentiert zum Datenstand Fassungen bis 2025-01-04.",
+   "missing_dates": [
+    "2025-01-04"
+   ]
+  },
+  "ABV": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ABVO": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ABlVO": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ADAG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ADBG 2007": {
+   "action": "exclude",
+   "reason": "truncated",
+   "evidence": "ris_listing",
+   "detail": "Jüngste enthaltene Fassung: 2015-01-01; RIS dokumentiert zum Datenstand Fassungen bis 2020-12-24.",
+   "missing_dates": [
+    "2015-04-01",
+    "2016-01-01",
+    "2017-07-27",
+    "2018-01-01",
+    "2018-05-25",
+    "2018-06-15",
+    "2020-12-24"
+   ]
+  },
+  "ADBG 2021": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ADFG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ADG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ADGMV 2010": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ADGMV 2015": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ADNVO": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ADV": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AE-GG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AEG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AEV": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AEZG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AFFG": {
+   "action": "exclude",
+   "reason": "truncated",
+   "evidence": "ris_listing",
+   "detail": "Jüngste enthaltene Fassung: 2005-08-12; RIS dokumentiert zum Datenstand Fassungen bis 2022-12-07.",
+   "missing_dates": [
+    "2007-08-01",
+    "2008-12-24",
+    "2012-12-29",
+    "2014-06-13",
+    "2015-01-01",
+    "2017-04-25",
+    "2022-12-07"
+   ]
+  },
+  "AFG": {
+   "action": "exclude",
+   "reason": "truncated",
+   "evidence": "ris_listing",
+   "detail": "Jüngste enthaltene Fassung: 1999-02-01; RIS dokumentiert zum Datenstand Fassungen bis 2018-06-15.",
+   "missing_dates": [
+    "2002-01-01",
+    "2002-01-19",
+    "2013-06-19",
+    "2014-01-01",
+    "2018-05-25",
+    "2018-06-15"
+   ]
+  },
+  "AFGV": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AFV": {
+   "action": "exclude",
+   "reason": "truncated",
+   "evidence": "ris_listing",
+   "detail": "Jüngste enthaltene Fassung: 1999-04-23; RIS dokumentiert zum Datenstand Fassungen bis 2020-01-01.",
+   "missing_dates": [
+    "2002-02-13",
+    "2003-10-01",
+    "2004-02-26",
+    "2006-02-03",
+    "2008-11-13",
+    "2012-01-01",
+    "2019-12-13",
+    "2020-01-01"
+   ]
+  },
+  "AFV 2002": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AGG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AGVG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AGesVG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AHG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AHStG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AIFMG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AIV 2010": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AKG": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "ris_listing",
+   "missing_dates": [
+    "2025-07-25"
+   ]
+  },
+  "AKV": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AKWO": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ALSAG": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "ris_listing",
+   "missing_dates": [
+    "2002-10-05"
+   ]
+  },
+  "AM-VO": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AMD-G": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AMEA": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AMFG": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "ris_listing",
+   "missing_dates": [
+    "2022-07-20"
+   ]
+  },
+  "AMG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AMGSV": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "ris_listing",
+   "missing_dates": [
+    "1988-01-01",
+    "1990-01-01"
+   ]
+  },
+  "AMPFG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AMSAnwVO": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AMSG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AMSprV": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ANV 2012": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AO": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "ris_listing",
+   "missing_dates": [
+    "2002-01-01"
+   ]
+  },
+  "AOCV": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AOG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "APAB-QPBV": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "APAG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "APG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "APSG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "APflG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ARFKMV": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ARG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ARG-VO": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ARHG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ARHV": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ARPTV": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ARÜG": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "ris_listing",
+   "missing_dates": [
+    "1956-01-01"
+   ]
+  },
+  "ASFErmG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ASG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ASGG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ASR": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ASV": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ASV 1996": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ASV 2008": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ASV 2015": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ASVG": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "ris_listing",
+   "missing_dates": [
+    "1957-01-01",
+    "1958-02-08",
+    "1958-07-01",
+    "1959-01-01",
+    "1959-04-01",
+    "1960-05-01",
+    "1960-11-01",
+    "1963-05-01",
+    "1963-08-01",
+    "1963-09-01",
+    "1964-01-01",
+    "1965-05-01",
+    "1965-09-01",
+    "1966-01-01",
+    "1966-07-01",
+    "1967-06-01",
+    "1968-07-01",
+    "1969-03-01",
+    "1970-01-01",
+    "1971-01-01",
+    "1972-01-01",
+    "1975-01-01",
+    "1976-12-01",
+    "1978-12-01",
+    "1982-11-20",
+    "1983-03-01",
+    "1983-05-01",
+    "1986-09-01",
+    "1989-01-01",
+    "1989-12-30",
+    "1991-05-11",
+    "1991-12-28",
+    "1992-08-05",
+    "1992-09-01",
+    "1992-12-30",
+    "1993-01-13",
+    "1993-07-30",
+    "1994-01-12",
+    "1994-04-29",
+    "1994-06-18",
+    "1994-08-24",
+    "1994-09-01",
+    "1995-02-23",
+    "1995-07-01",
+    "1995-12-22",
+    "1996-03-30",
+    "1996-08-21",
+    "1996-12-31",
+    "1997-04-25",
+    "1997-07-04",
+    "1997-07-15",
+    "1998-01-10",
+    "1998-01-15",
+    "1998-08-19",
+    "1999-01-09",
+    "1999-01-13",
+    "1999-01-14",
+    "1999-05-01",
+    "1999-07-15",
+    "2000-01-12",
+    "2000-05-20",
+    "2000-07-08",
+    "2000-08-01",
+    "2000-09-08",
+    "2000-12-30",
+    "2001-03-31",
+    "2001-06-01",
+    "2001-07-11",
+    "2001-08-01",
+    "2001-08-08",
+    "2001-11-28",
+    "2002-01-05",
+    "2002-03-01",
+    "2002-03-09",
+    "2002-05-01",
+    "2002-05-25",
+    "2002-07-11",
+    "2002-08-14",
+    "2002-08-21",
+    "2002-12-24",
+    "2003-02-15",
+    "2003-05-31",
+    "2004-03-24",
+    "2004-07-15",
+    "2004-08-10",
+    "2004-12-01",
+    "2004-12-31",
+    "2005-06-10",
+    "2005-07-06",
+    "2005-11-19",
+    "2005-12-29",
+    "2006-06-27",
+    "2006-07-28",
+    "2006-10-01",
+    "2006-12-23",
+    "2006-12-29",
+    "2007-06-30",
+    "2007-11-14",
+    "2007-12-29",
+    "2008-07-03",
+    "2008-10-21",
+    "2008-12-30",
+    "2009-03-26",
+    "2009-04-07",
+    "2009-07-01",
+    "2009-10-01",
+    "2009-11-18",
+    "2010-03-01",
+    "2010-07-28",
+    "2010-08-19",
+    "2010-11-18",
+    "2010-12-31",
+    "2011-02-01",
+    "2011-04-29",
+    "2011-07-28",
+    "2011-08-01",
+    "2011-12-28",
+    "2012-03-28",
+    "2012-04-25",
+    "2012-08-03",
+    "2012-09-26",
+    "2012-12-29",
+    "2013-01-11",
+    "2013-04-18",
+    "2013-05-24",
+    "2013-05-29",
+    "2013-06-15",
+    "2013-08-09",
+    "2014-06-13",
+    "2014-07-10",
+    "2014-08-02",
+    "2014-08-12",
+    "2014-11-22",
+    "2015-07-10",
+    "2015-08-14",
+    "2015-08-15",
+    "2015-12-15",
+    "2015-12-29",
+    "2016-02-01",
+    "2016-04-14",
+    "2016-07-01",
+    "2016-07-09",
+    "2016-08-02",
+    "2017-01-18",
+    "2017-02-03",
+    "2017-03-30",
+    "2017-04-25",
+    "2017-05-01",
+    "2017-05-23",
+    "2017-11-11",
+    "2018-06-15",
+    "2019-04-01",
+    "2019-07-24",
+    "2019-08-01",
+    "2019-09-01",
+    "2019-10-30",
+    "2020-03-23",
+    "2020-05-06",
+    "2020-06-01",
+    "2020-06-18",
+    "2020-07-25",
+    "2020-08-07",
+    "2020-09-01",
+    "2020-09-11",
+    "2020-10-01",
+    "2020-11-01",
+    "2020-12-16",
+    "2021-01-21",
+    "2021-01-29",
+    "2021-02-08",
+    "2021-02-15",
+    "2021-04-14",
+    "2021-04-16",
+    "2021-05-15",
+    "2021-05-19",
+    "2021-05-29",
+    "2021-06-01",
+    "2021-06-08",
+    "2021-09-01",
+    "2021-10-13",
+    "2021-12-03",
+    "2021-12-14",
+    "2022-02-05",
+    "2022-03-01",
+    "2022-03-19",
+    "2022-03-21",
+    "2022-04-01",
+    "2022-04-09",
+    "2022-04-15",
+    "2022-06-11",
+    "2022-07-20",
+    "2022-12-31",
+    "2023-02-25",
+    "2023-05-05",
+    "2023-07-01",
+    "2023-07-20",
+    "2023-07-22",
+    "2023-08-01",
+    "2023-10-14",
+    "2024-07-05",
+    "2024-10-10",
+    "2024-11-01",
+    "2025-04-01",
+    "2025-05-31",
+    "2025-06-01",
+    "2025-12-30"
+   ]
+  },
+  "ASchG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AStG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AStV": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AUG 2014": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AUG-AU": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AV-AB": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AV-HA": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AV-PV": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AV-RG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AVG": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "ris_listing",
+   "missing_dates": [
+    "1998-10-01"
+   ]
+  },
+  "AVG 1950": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AVG-ÜR 1991": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AVO 2014": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AVO Verkehr 2017": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AVOG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AVOG 2010": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "ris_listing",
+   "missing_dates": [
+    "2010-06-16"
+   ]
+  },
+  "AVRAG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AVV": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AVV 2024": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AWEG 2010": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AWFVO": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AWG": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "ris_listing",
+   "missing_dates": [
+    "1988-01-01"
+   ]
+  },
+  "AWG 2002": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AWSG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AWU-V": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AZG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AZHG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AZV": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AbgEO": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "ris_listing",
+   "missing_dates": [
+    "2010-01-01",
+    "2010-12-31"
+   ]
+  },
+  "AbgUEG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AbglufBG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AbnVO": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AbpVO": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AbstVpAVa": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AdrRegV": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AeroPVO": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AfEF": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AgrVG 1950": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AkkG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AkkG 2012": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AkkGebV": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AkkZV 2013": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AktG": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "ris_listing",
+   "missing_dates": [
+    "2015-06-19",
+    "2015-07-20",
+    "2015-08-14",
+    "2016-06-14",
+    "2016-06-17",
+    "2016-12-06",
+    "2017-01-18"
+   ]
+  },
+  "AlVG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AliqVO": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AlkAbgG 1973": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AlkStG 2022": {
+   "action": "exclude",
+   "reason": "truncated",
+   "evidence": "ris_listing",
+   "detail": "Jüngste enthaltene Fassung: 1995-01-01; RIS dokumentiert zum Datenstand Fassungen bis 2025-12-24.",
+   "missing_dates": [
+    "1996-05-01",
+    "1996-08-21",
+    "1996-09-01",
+    "1997-01-01",
+    "2000-06-01",
+    "2000-12-30",
+    "2001-01-01",
+    "2002-01-01",
+    "2002-05-25",
+    "2002-07-01",
+    "2002-07-17",
+    "2003-12-20",
+    "2004-05-01",
+    "2005-04-01",
+    "2005-12-31",
+    "2006-04-01",
+    "2008-08-12",
+    "2009-06-01",
+    "2009-12-31",
+    "2010-01-01",
+    "2012-12-15",
+    "2014-03-01",
+    "2015-12-29",
+    "2016-05-01",
+    "2019-10-30",
+    "2020-01-01",
+    "2020-03-01",
+    "2020-04-05",
+    "2020-07-01",
+    "2020-08-07",
+    "2021-01-01",
+    "2021-01-08",
+    "2021-03-26",
+    "2021-07-01",
+    "2022-01-01",
+    "2023-07-22",
+    "2025-12-24"
+   ]
+  },
+  "AlkangVO": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AlkomVO": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AlkvtgVO": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "Allg GAG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "Allg GAV": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AllgLAPO": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AllgStrSchV": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AltFG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AltfVO": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AnerbenG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AnfO": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AngG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AnhO": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AnmG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ApoG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "Apok-Wo": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ApokG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ApostG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ArbIG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ArbVG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ArsenalG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ArtHEV": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ArtHG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ArtHG 2009": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ArtHUV": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ArtKV": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ArznbVO": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AsEB-5": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AsylG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AsylG 2005": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AsylGHG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AtomHG 1999": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AuBG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AufEiPVO": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AufEinG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AufG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AufnVVO": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AusG": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "ris_listing",
+   "missing_dates": [
+    "2018-12-23"
+   ]
+  },
+  "AusV": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AusbPO": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AusfFG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AuslAlG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AuslBG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AuslBVO": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AuslEG": {
+   "action": "exclude",
+   "reason": "truncated",
+   "evidence": "ris_listing",
+   "detail": "Jüngste enthaltene Fassung: 2000-08-11; RIS dokumentiert zum Datenstand Fassungen bis 2002-01-01.",
+   "missing_dates": [
+    "1965-08-04",
+    "2002-01-01"
+   ]
+  },
+  "AuslEG 2001": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AußHG 1995": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AußHG 2005": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AußHV": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AußHV 2005": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AußStrG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AußWG 2011": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AÖF-G": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "AÜG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "B-A-V": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "B-BSG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "B-GAG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "B-GKV": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "B-GlBG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "B-JFG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "B-JVG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "B-KJHG 2013": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "B-KSG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "B-KUVG": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "ris_listing",
+   "missing_dates": [
+    "2010-12-31",
+    "2011-01-01",
+    "2011-07-01"
+   ]
+  },
+  "B-SVP-VO": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "B-SprLV": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "B-UHG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "B-VG": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "ris_listing",
+   "missing_dates": [
+    "1996-08-01",
+    "1996-08-21",
+    "1996-09-15",
+    "1996-11-30",
+    "1997-01-01",
+    "1997-01-11",
+    "1997-07-04",
+    "1997-07-25",
+    "1997-08-01",
+    "1997-08-14",
+    "1997-09-01"
+   ]
+  },
+  "B-ÜG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "BAG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "BAK-G": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "BAO": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "ris_listing",
+   "missing_dates": [
+    "1981-04-19"
+   ]
+  },
+  "BARV": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "BB-GmbH-Gesetz": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "BB-PG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "BB-SozPG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "BB-V": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "BBG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "BBKG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "BBT AG – Gesetz": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "BBU-G": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "BBVG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "BBezG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "BC-V": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "BD-EG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "BFRG 2009 bis 2012": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "BFRG 2010 bis 2013": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "BFRG 2014 - 2017": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "BFRG 2015 - 2018": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "BFRG 2017 – 2020": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "BFRG 2018 – 2021": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "BFRG 2019 – 2022": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "BLVG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "BSVG": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "second_harvest",
+   "missing_dates": [
+    "2000-01-01",
+    "2015-01-14",
+    "2015-07-01",
+    "2022-03-21"
+   ]
+  },
+  "BSchEG": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "ris_listing",
+   "missing_dates": [
+    "1957-06-27"
+   ]
+  },
+  "BVwG PauschGebV Vergabe 2018": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "BatVO": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "second_harvest",
+   "missing_dates": [
+    "2005-09-26"
+   ]
+  },
+  "BeFG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "BstatG": {
+   "action": "exclude",
+   "reason": "truncated",
+   "evidence": "second_harvest",
+   "detail": "Jüngste enthaltene Fassung: 2025-09-01; ein zweiter Abzug derselben Vorschrift enthält Fassungen bis 2026-01-01.",
+   "missing_dates": [
+    "2026-01-01"
+   ]
+  },
+  "C-HG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "DKV": {
+   "action": "exclude",
+   "reason": "truncated",
+   "evidence": "second_harvest",
+   "detail": "Jüngste enthaltene Fassung: 1986-09-26; ein zweiter Abzug derselben Vorschrift enthält Fassungen bis 1994-01-01.",
+   "missing_dates": [
+    "1988-09-10",
+    "1989-01-01",
+    "1990-08-01",
+    "1991-09-12",
+    "1991-10-19",
+    "1994-01-01"
+   ]
+  },
+  "DMSG": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "second_harvest",
+   "missing_dates": [
+    "1978-04-14"
+   ]
+  },
+  "DSG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "DVPV BMLV 2023": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "EG-UStG 1972": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "second_harvest",
+   "missing_dates": [
+    "1972-07-01"
+   ]
+  },
+  "EKEG (GIRÄG 2003)": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "EO": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "second_harvest",
+   "missing_dates": [
+    "1925-07-03"
+   ]
+  },
+  "ESchV": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "EZA-G": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ElWG": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "second_harvest",
+   "missing_dates": [
+    "2025-12-23"
+   ]
+  },
+  "ElWOG": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "second_harvest",
+   "missing_dates": [
+    "1998-02-19"
+   ]
+  },
+  "FAG 1985": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "FAG 1997": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "second_harvest",
+   "missing_dates": [
+    "1989-01-01"
+   ]
+  },
+  "FLAG": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "ris_listing",
+   "missing_dates": [
+    "1997-01-11",
+    "1997-08-01",
+    "1998-01-09"
+   ]
+  },
+  "FMABG": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "second_harvest",
+   "missing_dates": [
+    "2001-07-16"
+   ]
+  },
+  "FSVG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "GGBG": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "second_harvest",
+   "missing_dates": [
+    "1998-08-21"
+   ]
+  },
+  "Gasöl-StBG": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "second_harvest",
+   "missing_dates": [
+    "1966-12-01"
+   ]
+  },
+  "GeV der VA 2025": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "GebG": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "second_harvest",
+   "missing_dates": [
+    "1954-12-22"
+   ]
+  },
+  "GehG": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "second_harvest",
+   "missing_dates": [
+    "2002-05-29",
+    "2002-07-01",
+    "2004-08-02",
+    "2004-09-01",
+    "2004-12-16",
+    "2008-01-01",
+    "2008-06-01",
+    "2008-09-01",
+    "2009-12-31",
+    "2012-12-29"
+   ]
+  },
+  "GenG": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "second_harvest",
+   "missing_dates": [
+    "2023-12-31",
+    "2024-01-01"
+   ]
+  },
+  "GewO 1973": {
+   "action": "exclude",
+   "reason": "truncated",
+   "evidence": "ris_listing",
+   "detail": "Jüngste enthaltene Fassung: 1994-03-05; RIS dokumentiert zum Datenstand Fassungen bis 1996-02-01.",
+   "missing_dates": [
+    "1994-07-01",
+    "1996-02-01"
+   ]
+  },
+  "HDG 1994": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "HG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "HKG": {
+   "action": "exclude",
+   "reason": "truncated",
+   "evidence": "second_harvest",
+   "detail": "Jüngste enthaltene Fassung: 1993-01-01; ein zweiter Abzug derselben Vorschrift enthält Fassungen bis 1995-01-01.",
+   "missing_dates": [
+    "1993-01-15",
+    "1994-01-01",
+    "1994-08-24",
+    "1995-01-01"
+   ]
+  },
+  "HSG": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "second_harvest",
+   "missing_dates": [
+    "1973-06-30"
+   ]
+  },
+  "IFG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "InvFG 1993": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "second_harvest",
+   "missing_dates": [
+    "1993-12-01"
+   ]
+  },
+  "InvFG 2011": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "second_harvest",
+   "missing_dates": [
+    "2011-09-01",
+    "2011-12-08"
+   ]
+  },
+  "JBA-G": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "KatFG 1996": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "MSTVG": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "second_harvest",
+   "missing_dates": [
+    "1981-05-01"
+   ]
+  },
+  "MSVAG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "MilBFG 2004": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "MinStG 2022": {
+   "action": "exclude",
+   "reason": "truncated",
+   "evidence": "second_harvest",
+   "detail": "Jüngste enthaltene Fassung: 2004-12-31; ein zweiter Abzug derselben Vorschrift enthält Fassungen bis 2026-04-01.",
+   "missing_dates": [
+    "1995-01-01",
+    "1995-05-01",
+    "1995-05-05",
+    "1995-09-01",
+    "1996-05-01",
+    "1996-06-01",
+    "1996-08-21",
+    "1996-09-01",
+    "1999-07-15",
+    "2000-01-01",
+    "2000-12-30",
+    "2001-01-01",
+    "2002-01-01",
+    "2003-08-21",
+    "2003-12-20",
+    "2004-01-01",
+    "2004-05-01",
+    "2004-06-05",
+    "2005-01-01",
+    "2005-10-01",
+    "2007-05-24",
+    "2007-07-01",
+    "2007-10-01",
+    "2008-03-01",
+    "2008-07-01",
+    "2008-08-12",
+    "2009-06-01",
+    "2009-12-31",
+    "2010-12-31",
+    "2011-01-01",
+    "2012-04-01",
+    "2012-12-15",
+    "2013-01-01",
+    "2014-12-30",
+    "2015-01-01",
+    "2015-08-15",
+    "2015-12-29",
+    "2016-01-01",
+    "2016-05-01",
+    "2016-12-31",
+    "2017-10-01",
+    "2019-09-01",
+    "2019-10-30",
+    "2020-07-01",
+    "2022-01-01",
+    "2022-05-14",
+    "2022-07-20",
+    "2024-07-06",
+    "2026-04-01"
+   ]
+  },
+  "PMG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "PRIKRAF-G": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "Patent-ÜG. 1950": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "RAO": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "second_harvest",
+   "missing_dates": [
+    "1869-01-01"
+   ]
+  },
+  "RKG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "RStDG": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "second_harvest",
+   "missing_dates": [
+    "1991-01-01",
+    "1991-07-01",
+    "1992-01-01"
+   ]
+  },
+  "SPG": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "second_harvest",
+   "missing_dates": [
+    "1996-07-01"
+   ]
+  },
+  "SaatG 1997": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "SchUG": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "second_harvest",
+   "missing_dates": [
+    "1999-05-01"
+   ]
+  },
+  "StGB": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "StVO 1960": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "UEZG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "UHG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "UStG 1972": {
+   "action": "exclude",
+   "reason": "truncated",
+   "evidence": "ris_listing",
+   "detail": "Jüngste enthaltene Fassung: 1994-08-27; RIS dokumentiert zum Datenstand Fassungen bis 1995-01-01.",
+   "missing_dates": [
+    "1995-01-01"
+   ]
+  },
+  "VBG": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "second_harvest",
+   "missing_dates": [
+    "2019-01-01"
+   ]
+  },
+  "VOEG": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "second_harvest",
+   "missing_dates": [
+    "2007-06-30"
+   ]
+  },
+  "VStG": {
+   "action": "exclude",
+   "reason": "truncated",
+   "evidence": "second_harvest",
+   "detail": "Jüngste enthaltene Fassung: 2014-01-01; ein zweiter Abzug derselben Vorschrift enthält Fassungen bis 2025-09-01.",
+   "missing_dates": [
+    "2017-04-01",
+    "2018-08-01",
+    "2018-08-15",
+    "2019-01-01",
+    "2023-07-21",
+    "2024-04-18",
+    "2025-07-25",
+    "2025-09-01"
+   ]
+  },
+  "VerwGesG 2006": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "second_harvest",
+   "missing_dates": [
+    "2006-06-22"
+   ]
+  },
+  "VfGG": {
+   "action": "flag",
+   "reason": "missing_versions",
+   "evidence": "second_harvest",
+   "missing_dates": [
+    "1981-01-01"
+   ]
+  },
+  "W. Sch. G.": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "WucherG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  },
+  "ZDG": {
+   "action": "exclude",
+   "reason": "truncated",
+   "evidence": "second_harvest",
+   "detail": "Jüngste enthaltene Fassung: 2013-10-01; ein zweiter Abzug derselben Vorschrift enthält Fassungen bis 2025-09-01.",
+   "missing_dates": [
+    "1990-07-01",
+    "2009-01-01",
+    "2009-02-12",
+    "2014-01-01",
+    "2015-12-29",
+    "2016-01-01",
+    "2018-05-18",
+    "2018-05-25",
+    "2018-07-01",
+    "2018-08-15",
+    "2018-12-29",
+    "2019-01-01",
+    "2019-07-01",
+    "2020-01-01",
+    "2020-03-22",
+    "2020-04-05",
+    "2021-01-01",
+    "2021-07-07",
+    "2021-09-01",
+    "2022-12-30",
+    "2023-01-01",
+    "2023-07-01",
+    "2024-07-19",
+    "2025-07-25",
+    "2025-09-01"
+   ]
+  },
+  "ZÄG": {
+   "action": "exclude",
+   "reason": "truncated",
+   "evidence": "second_harvest",
+   "detail": "Jüngste enthaltene Fassung: 2023-02-28; ein zweiter Abzug derselben Vorschrift enthält Fassungen bis 2024-01-01.",
+   "missing_dates": [
+    "2023-09-01",
+    "2024-01-01",
+    "2026-07-01"
+   ]
+  },
+  "ÖAWG": {
+   "completeness": "complete",
+   "evidence": "ris_listing"
+  }
+ }
+}

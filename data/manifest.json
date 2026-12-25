@@ -1,0 +1,177 @@
+{
+ "schema": 1,
+ "generated_at": "2026-12-25T02:07:55Z",
+ "snapshot_date": "2026-05-15",
+ "source": {
+  "name": "Rechtsinformationssystem des Bundes (RIS), Bundesrecht konsolidiert",
+  "publisher": "Bundeskanzleramt der Republik Österreich",
+  "url": "https://www.ris.bka.gv.at/",
+  "access": "RIS OGD API v2.6 (https://data.bka.gv.at/ris/api/v2.6/Bundesrecht) and NOR-XML documents",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/deed.de",
+  "terms_url": "https://www.ris.bka.gv.at/UI/Ogd.aspx",
+  "attribution": "Datenquelle: RIS – Rechtsinformationssystem des Bundes, Bundeskanzleramt, CC BY 4.0",
+  "modifications": "Texte maschinell aus den RIS-Dokumenten extrahiert, in Abschnitte zerlegt und je Fassung als Git-Commit gespeichert."
+ },
+ "counts": {
+  "laws": 1339,
+  "versions": 23483,
+  "sections": 58435,
+  "future_versions": 133,
+  "undetermined_versions": 29,
+  "excluded": 18,
+  "completeness": {
+   "complete": 221,
+   "incomplete": 46,
+   "unchecked": 1072
+  }
+ },
+ "completeness_check": {
+  "generated_by": "scripts/make_known_issues.py",
+  "snapshot": "2026-05-15",
+  "ris_listing": {
+   "queried_on": "2026-12-25",
+   "published_by": "2026-05-24",
+   "laws_checked": 252
+  },
+  "second_harvest": {
+   "description": "Version dates per law in the harvest of 14 to 23 May 2026 (~/git-for-law-deploy/data/laws), the corpus the public index of 23 May was built from. Read with git log; no texts.",
+   "laws_compared": 1357
+  },
+  "summary": {
+   "complete": 221,
+   "flagged_ris_listing": 20,
+   "flagged_second_harvest": 26,
+   "excluded_ris_listing": 10,
+   "excluded_second_harvest": 7
+  }
+ },
+ "excluded": [
+  {
+   "abbrev": "AAV",
+   "name": "Allgemeine Arbeitnehmerschutzverordnung",
+   "reason": "truncated",
+   "detail": "Jüngste enthaltene Fassung: 1995-01-01; RIS dokumentiert zum Datenstand Fassungen bis 2024-12-03.",
+   "evidence": "ris_listing"
+  },
+  {
+   "abbrev": "ABO 2005",
+   "name": "Apothekenbetriebsordnung 2005",
+   "reason": "truncated",
+   "detail": "Jüngste enthaltene Fassung: 2024-02-02; RIS dokumentiert zum Datenstand Fassungen bis 2025-01-04.",
+   "evidence": "ris_listing"
+  },
+  {
+   "abbrev": "ADBG 2007",
+   "name": "Anti-Doping-Bundesgesetz 2007",
+   "reason": "truncated",
+   "detail": "Jüngste enthaltene Fassung: 2015-01-01; RIS dokumentiert zum Datenstand Fassungen bis 2020-12-24.",
+   "evidence": "ris_listing"
+  },
+  {
+   "abbrev": "AFFG",
+   "name": "Ausfuhrfinanzierungsförderungsgesetz",
+   "reason": "truncated",
+   "detail": "Jüngste enthaltene Fassung: 2005-08-12; RIS dokumentiert zum Datenstand Fassungen bis 2022-12-07.",
+   "evidence": "ris_listing"
+  },
+  {
+   "abbrev": "AFG",
+   "name": "Amateurfunkgesetz 1998",
+   "reason": "truncated",
+   "detail": "Jüngste enthaltene Fassung: 1999-02-01; RIS dokumentiert zum Datenstand Fassungen bis 2018-06-15.",
+   "evidence": "ris_listing"
+  },
+  {
+   "abbrev": "AFV",
+   "name": "Amateurfunkverordnung",
+   "reason": "truncated",
+   "detail": "Jüngste enthaltene Fassung: 1999-04-23; RIS dokumentiert zum Datenstand Fassungen bis 2020-01-01.",
+   "evidence": "ris_listing"
+  },
+  {
+   "abbrev": "AlkStG 2022",
+   "name": "Alkoholsteuergesetz 2022",
+   "reason": "truncated",
+   "detail": "Jüngste enthaltene Fassung: 1995-01-01; RIS dokumentiert zum Datenstand Fassungen bis 2025-12-24.",
+   "evidence": "ris_listing"
+  },
+  {
+   "abbrev": "AuslEG",
+   "name": "Auslandseinsatzgesetz",
+   "reason": "truncated",
+   "detail": "Jüngste enthaltene Fassung: 2000-08-11; RIS dokumentiert zum Datenstand Fassungen bis 2002-01-01.",
+   "evidence": "ris_listing"
+  },
+  {
+   "abbrev": "BstatG",
+   "name": "Bundesstatistikgesetz 2000",
+   "reason": "truncated",
+   "detail": "Jüngste enthaltene Fassung: 2025-09-01; ein zweiter Abzug derselben Vorschrift enthält Fassungen bis 2026-01-01.",
+   "evidence": "second_harvest"
+  },
+  {
+   "abbrev": "DKV",
+   "name": "Dampfkesselverordnung",
+   "reason": "truncated",
+   "detail": "Jüngste enthaltene Fassung: 1986-09-26; ein zweiter Abzug derselben Vorschrift enthält Fassungen bis 1994-01-01.",
+   "evidence": "second_harvest"
+  },
+  {
+   "abbrev": "GewO 1973",
+   "name": "Gewerbeordnung 1973",
+   "reason": "truncated",
+   "detail": "Jüngste enthaltene Fassung: 1994-03-05; RIS dokumentiert zum Datenstand Fassungen bis 1996-02-01.",
+   "evidence": "ris_listing"
+  },
+  {
+   "abbrev": "HKG",
+   "name": "Handelskammergesetz",
+   "reason": "truncated",
+   "detail": "Jüngste enthaltene Fassung: 1993-01-01; ein zweiter Abzug derselben Vorschrift enthält Fassungen bis 1995-01-01.",
+   "evidence": "second_harvest"
+  },
+  {
+   "abbrev": "MinStG 2022",
+   "name": "Mineralölsteuergesetz 2022",
+   "reason": "truncated",
+   "detail": "Jüngste enthaltene Fassung: 2004-12-31; ein zweiter Abzug derselben Vorschrift enthält Fassungen bis 2026-04-01.",
+   "evidence": "second_harvest"
+  },
+  {
+   "abbrev": "UStG 1972",
+   "name": "Umsatzsteuergesetz 1972",
+   "reason": "truncated",
+   "detail": "Jüngste enthaltene Fassung: 1994-08-27; RIS dokumentiert zum Datenstand Fassungen bis 1995-01-01.",
+   "evidence": "ris_listing"
+  },
+  {
+   "abbrev": "VStG",
+   "name": "Verwaltungsstrafgesetz 1991",
+   "reason": "truncated",
+   "detail": "Jüngste enthaltene Fassung: 2014-01-01; ein zweiter Abzug derselben Vorschrift enthält Fassungen bis 2025-09-01.",
+   "evidence": "second_harvest"
+  },
+  {
+   "abbrev": "VStG 1950",
+   "name": "Verwaltungsstrafgesetz",
+   "reason": "no_repository",
+   "detail": "Verzeichnis enthält kein lesbares Git-Repository."
+  },
+  {
+   "abbrev": "ZDG",
+   "name": "Zivildienstgesetz 1986",
+   "reason": "truncated",
+   "detail": "Jüngste enthaltene Fassung: 2013-10-01; ein zweiter Abzug derselben Vorschrift enthält Fassungen bis 2025-09-01.",
+   "evidence": "second_harvest"
+  },
+  {
+   "abbrev": "ZÄG",
+   "name": "Zahnärztegesetz",
+   "reason": "truncated",
+   "detail": "Jüngste enthaltene Fassung: 2023-02-28; ein zweiter Abzug derselben Vorschrift enthält Fassungen bis 2024-01-01.",
+   "evidence": "second_harvest"
+  }
+ ],
+ "corpus_fingerprint": "sha256:ec5c4d48a28525b4c42d34d2ad9136ac346c28739de41ab6a66b47dfe4d04306"
+}
