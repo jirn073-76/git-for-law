@@ -1,289 +1,346 @@
-const App = {
-  content: document.getElementById('content'),
-  search: document.getElementById('search'),
-  themeToggle: document.getElementById('theme-toggle'),
-  _sort: 'alpha',
+import { api, ApiError } from './api.js';
+import * as render from './render.js';
 
-  async init() {
-    this._initTheme();
-    this.content.addEventListener('click', e => this._delegate(e));
-    this.content.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        const node = e.target.closest('.change-node');
-        if (node) { e.preventDefault(); this._selectVersion(node); }
-      }
-    });
-    this.search.addEventListener('input', this._debounce(e => this._onSearch(e), 150));
-    this.themeToggle.addEventListener('click', () => this._toggleTheme());
-    window.addEventListener('popstate', () => this._route());
-    await this._route();
-  },
+const SITE_TITLE = 'Git for Law | Austria';
+const SEARCH_DELAY_MS = 150;
 
-  _initTheme() {
-    const saved = localStorage.getItem('theme');
-    if (saved) {
-      document.documentElement.setAttribute('data-theme', saved);
-    } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
-      document.documentElement.setAttribute('data-theme', 'light');
-    }
-    this._updateThemeIcon();
-  },
+const content = document.getElementById('content');
+const search = document.getElementById('search');
+const themeToggle = document.getElementById('theme-toggle');
 
-  _toggleTheme() {
-    const current = document.documentElement.getAttribute('data-theme');
-    const next = current === 'light' ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
-    this._updateThemeIcon();
-  },
+/* Theme */
 
-  _updateThemeIcon() {
-    const theme = document.documentElement.getAttribute('data-theme') || 'dark';
-    this.themeToggle.textContent = theme === 'light' ? '◐' : '◑';
-  },
-
-  async _route() {
-    const path = window.location.pathname;
-    const params = new URLSearchParams(window.location.search);
-    const match = path.match(/^\/law\/([^/]+)\/?$/);
-    if (match) {
-      this.search.removeAttribute('autofocus');
-      await this._showDetail(decodeURIComponent(match[1]), params.get('from'), params.get('to'));
-    } else if (path === '/impressum') {
-      this.search.removeAttribute('autofocus');
-      await this._showImpressum();
-    } else {
-      this.search.setAttribute('autofocus', '');
-      await this._showHome();
-    }
-  },
-
-  _navigate(url) {
-    history.pushState(null, '', url);
-    this._route();
-  },
-
-  _updateUrl(from, to) {
-    const abbrev = decodeURIComponent(window.location.pathname.split('/')[2]);
-    let url = `/law/${abbrev}`;
-    const params = new URLSearchParams();
-    if (from) params.set('from', from);
-    if (to) params.set('to', to);
-    const qs = params.toString();
-    if (qs) url += '?' + qs;
-    history.replaceState(null, '', url);
-  },
-
-  _selectVersion(node) {
-    const date = node.dataset.date;
-    const from = document.getElementById('diff-from');
-    const to = document.getElementById('diff-to');
-    const abbrev = decodeURIComponent(window.location.pathname.split('/')[2]);
-    if (from && to) {
-      const today = new Date().toISOString().slice(0, 10);
-      const shift = window.event && window.event.shiftKey;
-      if (shift) {
-        // shift reverses the default
-        if (date > today) { from.value = date; } else { to.value = date; }
-      } else {
-        if (date > today) { to.value = date; } else { from.value = date; }
-      }
-      document.querySelectorAll('.change-node.selected').forEach(el => el.classList.remove('selected'));
-      if (from.value) {
-        document.querySelector(`.change-node[data-date="${from.value}"]`)?.classList.add('selected');
-      }
-      if (to.value) {
-        document.querySelector(`.change-node[data-date="${to.value}"]`)?.classList.add('selected');
-      }
-      if (from.value && to.value && from.value !== to.value) {
-        this._updateUrl(from.value, to.value);
-        this._doDiff();
-      } else if (from.value) {
-        this._updateUrl(from.value, null);
-        this._showStammfassung(abbrev, from.value);
-      }
-    }
-  },
-
-  async _delegate(e) {
-    const node = e.target.closest('.change-node');
-    if (node) {
-      this._selectVersion(node);
-      return;
-    }
-
-    const card = e.target.closest('.law-card');
-    if (card) {
-      const abbrev = card.dataset.abbrev;
-      this._navigate(`/law/${abbrev}`);
-      return;
-    }
-
-    if (e.target.matches('[data-link]')) {
-      e.preventDefault();
-      this._navigate(e.target.getAttribute('href'));
-      return;
-    }
-
-    if (e.target.id === 'diff-btn') {
-      const from = document.getElementById('diff-from');
-      const to = document.getElementById('diff-to');
-      if (from && to) {
-        this._updateUrl(from.value, to.value);
-        document.querySelectorAll('.change-node.selected').forEach(el => el.classList.remove('selected'));
-        if (from.value) {
-          document.querySelector(`.change-node[data-date="${from.value}"]`)?.classList.add('selected');
-        }
-        if (to.value) {
-          document.querySelector(`.change-node[data-date="${to.value}"]`)?.classList.add('selected');
-        }
-      }
-      await this._doDiff();
-      return;
-    }
-
-    const sortBtn = e.target.closest('.sort-opt');
-    if (sortBtn) {
-      const newSort = sortBtn.dataset.sort;
-      if (newSort && newSort !== this._sort) {
-        this._sort = newSort;
-        await this._showHome();
-      }
-      return;
-    }
-  },
-
-  async _showHome() {
-    this.content.innerHTML = Render.loading();
-    try {
-      const laws = await API.listLaws();
-      this._sortLaws(laws);
-      document.title = 'Git for Law | Austria';
-      this.content.innerHTML = Render.home(laws);
-      const q = this.search.value;
-      if (q) this._filterCards(q);
-    } catch (err) {
-      this.content.innerHTML = Render.error(`Fehler beim Laden: ${err.message}`);
-    }
-  },
-
-  _sortLaws(laws) {
-    switch (this._sort) {
-      case 'fassungen':
-        laws.sort((a, b) => (b.versions || 0) - (a.versions || 0) || a.abbrev.localeCompare(b.abbrev));
-        break;
-      case 'paragraphen':
-        laws.sort((a, b) => (b.sections || 0) - (a.sections || 0) || a.abbrev.localeCompare(b.abbrev));
-        break;
-      default:
-        laws.sort((a, b) => a.abbrev.localeCompare(b.abbrev));
-        break;
-    }
-  },
-
-  async _showDetail(abbrev, fromDate, toDate) {
-    document.getElementById('header-stats').innerHTML = '';
-    this.content.innerHTML = Render.loading();
-    try {
-      const law = await API.getLaw(abbrev);
-      document.title = `${abbrev} — Git for Law | Austria`;
-      this.content.innerHTML = Render.detail(law);
-      const versions = law.versions_list || [];
-
-      if (fromDate && toDate && fromDate !== toDate) {
-        document.getElementById('diff-from').value = fromDate;
-        document.getElementById('diff-to').value = toDate;
-        document.querySelector(`.change-node[data-date="${fromDate}"]`)?.classList.add('selected');
-        document.querySelector(`.change-node[data-date="${toDate}"]`)?.classList.add('selected');
-        await this._doDiff();
-        return;
-      }
-
-      if (fromDate) {
-        document.getElementById('diff-from').value = fromDate;
-        document.querySelector(`.change-node[data-date="${fromDate}"]`)?.classList.add('selected');
-        await this._showStammfassung(abbrev, fromDate);
-        return;
-      }
-
-      if (versions.length) {
-        const today = new Date().toISOString().slice(0, 10);
-        const newestEffective = versions.find(v => v.fassung_vom <= today) || versions[0];
-        if (newestEffective && newestEffective.fassung_vom) {
-          const toSelect = document.getElementById('diff-to');
-          if (toSelect) toSelect.value = newestEffective.fassung_vom;
-          document.querySelector(`.change-node[data-date="${newestEffective.fassung_vom}"]`)?.classList.add('selected');
-          await this._showStammfassung(abbrev, newestEffective.fassung_vom);
-        }
-      }
-    } catch (err) {
-      this.content.innerHTML = Render.error(`Fehler beim Laden von ${Render.esc(abbrev)}: ${err.message}`);
-    }
-  },
-
-  async _doDiff() {
-    const from = document.getElementById('diff-from').value;
-    const to = document.getElementById('diff-to').value;
-    const abbrev = decodeURIComponent(window.location.pathname.split('/')[2]);
-    const resultDiv = document.getElementById('diff-result');
-    if (!from || !to || from === to) {
-      resultDiv.innerHTML = Render.diffError('Zwei unterschiedliche Daten auswählen.');
-      return;
-    }
-    resultDiv.innerHTML = Render.diffLoading();
-    try {
-      const diff = await API.diff(abbrev, from, to);
-      resultDiv.innerHTML = Render.diffResult(diff);
-    } catch (err) {
-      resultDiv.innerHTML = Render.diffError(err.message);
-    }
-  },
-
-  async _showStammfassung(abbrev, date) {
-    const resultDiv = document.getElementById('diff-result');
-    resultDiv.innerHTML = Render.loading();
-    try {
-      const sections = await API.getSections(abbrev, date);
-      resultDiv.innerHTML = Render.stammfassung(sections, date, abbrev);
-    } catch (err) {
-      resultDiv.innerHTML = Render.diffError(err.message);
-    }
-  },
-
-  async _showImpressum() {
-    document.getElementById('header-stats').innerHTML = '';
-    document.title = 'Impressum — Git for Law | Austria';
-    this.content.innerHTML = Render.impressum();
-  },
-
-  _onSearch(e) {
-    const q = e.target.value.toLowerCase();
-    const onHome = !window.location.pathname.startsWith('/law/') && window.location.pathname !== '/impressum';
-    if (!onHome) {
-      this._navigate('/');
-      setTimeout(() => {
-        this.search.value = q;
-        this._filterCards(q);
-      }, 50);
-      return;
-    }
-    this._filterCards(q);
-  },
-
-  _filterCards(q) {
-    document.querySelectorAll('.law-card').forEach(card => {
-      const text = card.textContent.toLowerCase();
-      card.style.display = text.includes(q) ? '' : 'none';
-    });
-  },
-
-  _debounce(fn, ms) {
-    let timer;
-    return (...args) => {
-      clearTimeout(timer);
-      timer = setTimeout(() => fn(...args), ms);
-    };
+function initTheme() {
+  let theme;
+  try {
+    theme = localStorage.getItem('theme');
+  } catch {
+    // Storage can be blocked; the theme then follows the system setting.
   }
-};
+  if (theme !== 'light' && theme !== 'dark') {
+    theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  }
+  applyTheme(theme);
+}
 
-document.addEventListener('DOMContentLoaded', () => App.init());
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeToggle.textContent = theme === 'light' ? '◐' : '◑';
+  const label = theme === 'light' ? 'Zum dunklen Farbschema wechseln' : 'Zum hellen Farbschema wechseln';
+  themeToggle.setAttribute('aria-label', label);
+  themeToggle.title = label;
+}
+
+function toggleTheme() {
+  const theme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  applyTheme(theme);
+  try {
+    localStorage.setItem('theme', theme);
+  } catch {
+    // Not remembered, but applied for this page.
+  }
+}
+
+/* Data that does not change while the page is open */
+
+let metaRequest = null;
+let laws = null;
+
+/** Load /api/meta once and show the totals and the snapshot date in header and footer. */
+function loadMeta() {
+  metaRequest ??= api.getMeta().then((meta) => {
+    document.getElementById('header-stats').innerHTML = render.headerStats(meta);
+    document.getElementById('footer-snapshot').textContent = `· Datenstand ${render.formatDate(meta.snapshot_date)}`;
+    return meta;
+  }).catch((err) => {
+    metaRequest = null;
+    throw err;
+  });
+  return metaRequest;
+}
+
+/* Routing */
+
+let shownUrl = null;
+let viewToken = 0;
+let searchTimer = 0;
+
+const currentUrl = () => location.pathname + location.search;
+
+function matchRoute() {
+  if (location.pathname === '/') return { show: showList };
+  if (location.pathname === '/impressum') return { show: showImpressum };
+  const law = location.pathname.match(/^\/law\/([^/]+)\/?$/);
+  if (law) {
+    try {
+      return { show: showDetail, abbrev: decodeURIComponent(law[1]) };
+    } catch {
+      // Malformed percent-encoding: no such page.
+    }
+  }
+  return { show: showNotFound };
+}
+
+/**
+ * Show the view for the current address. A view calls `present(html)` to replace
+ * the page; the call returns false once the reader has moved on to another view.
+ */
+async function route({ focus = false } = {}) {
+  clearTimeout(searchTimer);
+  const token = ++viewToken;
+  shownUrl = currentUrl();
+  const { show, abbrev } = matchRoute();
+
+  const present = (html, { final = true } = {}) => {
+    if (token !== viewToken) return false;
+    content.innerHTML = html;
+    if (final && focus) focusHeading();
+    return true;
+  };
+  await show(present, abbrev);
+}
+
+function navigate(url, options = { focus: true }) {
+  if (url !== currentUrl()) history.pushState(null, '', url);
+  window.scrollTo(0, 0);
+  return route(options);
+}
+
+function focusHeading() {
+  content.querySelector('h1')?.focus({ preventScroll: true });
+}
+
+/** Errors that are not a failed request are bugs: show the failure, but let them reach the console. */
+function rethrowUnlessApiError(err) {
+  if (!(err instanceof ApiError)) throw err;
+}
+
+/* Views */
+
+async function showList(present) {
+  document.title = SITE_TITLE;
+  try {
+    if (!laws) present(render.loadingPage(render.LIST_TITLE), { final: false });
+    const [, list] = await Promise.all([loadMeta(), laws ?? api.listLaws()]);
+    laws = list;
+    if (present(render.listPage(sort))) updateList();
+  } catch (err) {
+    present(render.loadErrorPage(render.LIST_TITLE));
+    rethrowUnlessApiError(err);
+  }
+}
+
+async function showDetail(present, abbrev) {
+  document.title = `${abbrev} | ${SITE_TITLE}`;
+  present(render.loadingPage(abbrev), { final: false });
+  try {
+    const [meta, law] = await Promise.all([loadMeta(), api.getLaw(abbrev)]);
+    if (!present(render.detailPage(law, meta.snapshot_date)) || !law.versions_list?.length) return;
+    openLaw(law);
+  } catch (err) {
+    if (err.code === 'not_found') {
+      present(render.lawMissingPage(abbrev, 'Diese Vorschrift ist im Datenbestand nicht enthalten.'));
+    } else if (err.code === 'unavailable') {
+      present(render.lawMissingPage(abbrev, 'Diese Vorschrift ist im Datenbestand nicht verfügbar.', err.detail));
+    } else {
+      present(render.loadErrorPage(abbrev));
+    }
+    rethrowUnlessApiError(err);
+  }
+}
+
+async function showImpressum(present) {
+  document.title = `Impressum | ${SITE_TITLE}`;
+  present(render.impressumPage());
+  // The legal notice stays readable when the data cannot be loaded.
+  const status = document.getElementById('data-status');
+  try {
+    status.innerHTML = render.dataStatus(await loadMeta());
+  } catch (err) {
+    status.innerHTML = render.loadError('page');
+    rethrowUnlessApiError(err);
+  }
+}
+
+async function showNotFound(present) {
+  document.title = `Seite nicht gefunden | ${SITE_TITLE}`;
+  present(render.notFoundPage());
+  try {
+    await loadMeta();
+  } catch (err) {
+    rethrowUnlessApiError(err);
+  }
+}
+
+/* List: search and sorting */
+
+const collator = new Intl.Collator('de');
+const byName = (a, b) => collator.compare(a.abbrev, b.abbrev);
+const COMPARE = {
+  name: byName,
+  versions: (a, b) => b.versions - a.versions || byName(a, b),
+  sections: (a, b) => b.sections - a.sections || byName(a, b),
+};
+let sort = 'name';
+
+function updateList() {
+  const query = search.value.trim();
+  const needle = query.toLowerCase();
+  const hits = laws
+    .filter((law) => `${law.abbrev}\n${law.name}`.toLowerCase().includes(needle))
+    .sort(COMPARE[sort]);
+  document.getElementById('hit-count').textContent = render.hitCount(hits.length, laws.length, query);
+  document.getElementById('law-list').innerHTML = render.lawList(hits, query);
+}
+
+function onSearch() {
+  if (location.pathname !== '/') {
+    // Clearing the field on another page is no search.
+    if (search.value.trim()) navigate('/', { focus: false });
+  } else if (document.getElementById('law-list')) {
+    updateList();
+  }
+}
+
+function setSort(key) {
+  sort = key;
+  content.querySelectorAll('.sort-opt').forEach((button) => {
+    button.setAttribute('aria-pressed', String(button.dataset.sort === key));
+  });
+  updateList();
+}
+
+/* Detail: selected versions */
+
+let currentLaw = null;
+/** Version dates chosen in the two selects; one date shows its text, two different dates their diff. */
+let selection = { from: '', to: '' };
+/** The version a shift-click is compared with. */
+let anchor = '';
+let resultToken = 0;
+
+const findVersion = (date) => currentLaw.versions_list.find((version) => version.fassung_vom === date);
+
+function openLaw(law) {
+  currentLaw = law;
+  const params = new URLSearchParams(location.search);
+  selection = { from: params.get('from') ?? '', to: params.get('to') ?? '' };
+  if (!selection.from && !selection.to) {
+    selection.to = law.shown_fassung_vom ?? law.versions_list[0].fassung_vom;
+  }
+  anchor = selection.to || selection.from;
+  return showSelection();
+}
+
+function select(from, to) {
+  selection = { from, to };
+  const query = new URLSearchParams(Object.entries(selection).filter(([, date]) => date)).toString();
+  history.replaceState(null, '', render.lawUrl(currentLaw.abbrev) + (query && `?${query}`));
+  shownUrl = currentUrl();
+  return showSelection();
+}
+
+function onVersionClick(date, compare) {
+  if (compare && date !== anchor) {
+    const [older, newer] = [anchor, date].sort();
+    return select(older, newer);
+  }
+  anchor = date;
+  return select('', date);
+}
+
+function onVersionSelect() {
+  const from = document.getElementById('diff-from').value;
+  const to = document.getElementById('diff-to').value;
+  anchor = to || from;
+  return select(from, to);
+}
+
+/** Load and show the text or the diff for the current selection. */
+async function showSelection() {
+  const token = ++resultToken;
+  const law = currentLaw;
+  const { from, to } = selection;
+  const result = document.getElementById('result');
+
+  document.getElementById('diff-from').value = from;
+  document.getElementById('diff-to').value = to;
+  content.querySelectorAll('.change-node').forEach((node) => {
+    node.setAttribute('aria-pressed', String(node.dataset.date === from || node.dataset.date === to));
+  });
+
+  const date = to || from;
+  if (!date) {
+    result.innerHTML = render.nothingSelected();
+    return;
+  }
+  result.innerHTML = render.loading();
+  let html;
+  let failure;
+  try {
+    if (from && to && from !== to) {
+      const { changed_sections: changed } = await api.getDiff(law.abbrev, from, to);
+      if (token === resultToken) html = render.diff(law, findVersion(from), findVersion(to), changed);
+    } else {
+      const sections = await api.getSections(law.abbrev, date);
+      if (token === resultToken) html = render.fassung(law, findVersion(date), sections);
+    }
+  } catch (err) {
+    failure = err;
+    html = ['version_not_found', 'invalid_date'].includes(err.code)
+      ? render.errorMessage(err.message)
+      : render.loadError('result');
+  }
+  if (token === resultToken) result.innerHTML = html;
+  if (failure) rethrowUnlessApiError(failure);
+}
+
+/* Events */
+
+const isPlainClick = (event) => event.button === 0
+  && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
+
+function onClick(event) {
+  const link = event.target.closest('a[href^="/"]');
+  if (link) {
+    if (isPlainClick(event)) {
+      event.preventDefault();
+      navigate(link.getAttribute('href'));
+    }
+    return;
+  }
+  const button = event.target.closest('button');
+  if (!button) return;
+  if (button.dataset.date) {
+    onVersionClick(button.dataset.date, event.shiftKey);
+  } else if (button.dataset.sort) {
+    setSort(button.dataset.sort);
+  } else if (button.dataset.retry === 'page') {
+    route({ focus: true });
+  } else if (button.dataset.retry === 'result') {
+    document.getElementById('result').focus({ preventScroll: true });
+    showSelection();
+  }
+}
+
+function onChange(event) {
+  if (event.target.id === 'diff-from' || event.target.id === 'diff-to') {
+    onVersionSelect();
+  } else if (event.target.id === 'jump-select') {
+    document.getElementById(event.target.value)?.scrollIntoView({ block: 'start' });
+  }
+}
+
+initTheme();
+themeToggle.addEventListener('click', toggleTheme);
+search.addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(onSearch, SEARCH_DELAY_MS);
+});
+document.addEventListener('click', onClick);
+content.addEventListener('change', onChange);
+window.addEventListener('popstate', () => {
+  // Following the skip link changes only the fragment.
+  if (currentUrl() !== shownUrl) route({ focus: true });
+});
+route();

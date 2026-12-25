@@ -188,12 +188,12 @@ def main():
     print(f"\nSaved match results to {out_path}")
 
     if unmatched:
-        print(f"\nFirst 30 unmatched:")
+        print("\nFirst 30 unmatched:")
         for e in unmatched[:30]:
             print(f"  {e['abbrev']}: {e['name'][:80]}")
 
     if ambiguous:
-        print(f"\nAmbiguous matches:")
+        print("\nAmbiguous matches:")
         for key, matches in list(ambiguous.items())[:10]:
             print(f"  {key}:")
             for gsn, info, score in matches:

@@ -9,21 +9,29 @@ Caching: NOR XML cached to nor_cache/<nor_id>.xml, index cached to
 nor_cache/<gsn>_<fassung_vom>.json.
 """
 
+import hashlib
 import json
 import re
-import threading
-import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Optional
 
-import requests
+from .ris_client import RisClient
 
 API_URL = "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht"
 XML_URL = "https://www.ris.bka.gv.at/Dokumente/Bundesnormen"
 NAMESPACE = "http://www.bka.gv.at"
 
-_API_SEMAPHORE = threading.Semaphore(5)
+LIST_TAGS = {
+    "aufzaehlung", "ziffernliste", "literaliste", "subliteraliste",
+    "betragliste", "strichliste", "erlliste", "betraglistetgue",
+}
+
+# Elements that separate words inside a table cell although RIS puts no space there.
+CELL_BREAKS = {
+    "absatz", "abstand", "br", "listelem", "nbsp", "schlussteil", "symbol", "tab",
+    "table", "td", "th", "tr", "ueberschrift",
+}
 
 METADATA_CT = {
     "kurztitel", "kundmachungsorgan", "typ", "artikel_anlage",
@@ -31,6 +39,10 @@ METADATA_CT = {
     "doktyp", "erl", "stammnorm", "uebergangsrecht",
     "index", "langtitel", "umsetzungshinweis",
 }
+
+
+class RisDataError(RuntimeError):
+    """RIS answered, but not with a complete listing or a readable document."""
 
 
 class NORCache:
@@ -50,7 +62,10 @@ class NORCache:
         return None
 
     def put(self, filename: str, content: str) -> None:
-        self._path(filename).write_text(content, encoding="utf-8")
+        # An interrupted write must not leave a truncated file that later counts as cached.
+        tmp = self._path(filename + ".part")
+        tmp.write_text(content, encoding="utf-8")
+        tmp.replace(self._path(filename))
 
     def get_json(self, filename: str) -> Optional[dict]:
         raw = self.get(filename)
@@ -60,24 +75,37 @@ class NORCache:
         self.put(filename, json.dumps(data, ensure_ascii=False, indent=2))
 
 
-def _rate_limited_request(session: requests.Session, method: str, url: str, **kwargs) -> requests.Response:
-    """Rate-limit to 200ms between requests with retry on DNS/connection errors."""
-    time.sleep(0.2)
-    delay = 1.0
-    for attempt in range(4):
+def fetch_listing(client: RisClient, fields: dict) -> list[dict]:
+    """All document references RIS lists for a query, from every result page.
+
+    Raises RisDataError if the answer is not a listing or if the number of
+    documents read differs from the number of hits RIS reports.
+    """
+    refs: list[dict] = []
+    page = 1
+    while True:
+        query = {**fields, "Seitennummer": page, "DokumenteProSeite": "OneHundred"}
+        data = client.post_form(API_URL, query).json()
         try:
-            with _API_SEMAPHORE:
-                resp = session.request(method, url, timeout=(15, 60), **kwargs)
-            resp.raise_for_status()
-            return resp
-        except (requests.ConnectionError, requests.Timeout):
-            if attempt == 3:
-                raise
-            time.sleep(delay * (2 ** attempt))
-    raise RuntimeError("unreachable")
+            results = data["OgdSearchResult"]["OgdDocumentResults"]
+            total = int(results["Hits"]["#text"])
+        except (KeyError, TypeError, ValueError) as exc:
+            raise RisDataError(f"page {page} is not a result listing: {str(data)[:200]}") from exc
+        page_refs = results.get("OgdDocumentReference") or []
+        if isinstance(page_refs, dict):  # a single hit is not wrapped in a list
+            page_refs = [page_refs]
+        refs.extend(page_refs)
+        if len(refs) >= total or not page_refs:
+            break
+        page += 1
+
+    distinct = len({ref["Data"]["Metadaten"]["Technisch"]["ID"] for ref in refs})
+    if distinct != total:
+        raise RisDataError(f"RIS reports {total} documents, the listing contains {distinct}")
+    return refs
 
 
-def fetch_nor_index(gsn: str, fassung_vom: str, cache: NORCache, session: requests.Session) -> list[dict]:
+def fetch_nor_index(gsn: str, fassung_vom: str, cache: NORCache, client: RisClient) -> list[dict]:
     """Fetch all NOR references for a law at a given Fassung date.
 
     Returns list of {nor_id, apa, typ, inkrafttretensdatum, titel}.
@@ -87,59 +115,47 @@ def fetch_nor_index(gsn: str, fassung_vom: str, cache: NORCache, session: reques
     if cached is not None:
         return cached
 
+    refs = fetch_listing(client, {
+        "Applikation": "BrKons",
+        "Gesetzesnummer": gsn,
+        "Fassung.FassungVom": fassung_vom,
+    })
     results = []
-    page = 1
-    while True:
-        body = (
-            f"Applikation=BrKons"
-            f"&Gesetzesnummer={gsn}"
-            f"&Fassung.FassungVom={fassung_vom}"
-            f"&Seitennummer={page}"
-            f"&DokumenteProSeite=OneHundred"
-        )
-        resp = _rate_limited_request(
-            session, "POST", API_URL,
-            data=body.encode("utf-8"),
-            headers={"Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"},
-        )
-        data = resp.json()
-        try:
-            refs = data["OgdSearchResult"]["OgdDocumentResults"]["OgdDocumentReference"]
-        except KeyError:
-            break
-
-        for ref in refs:
-            meta = ref["Data"]["Metadaten"]
-            br = meta.get("Bundesrecht", {}).get("BrKons", {})
-            results.append({
-                "nor_id": meta["Technisch"]["ID"],
-                "apa": br.get("ArtikelParagraphAnlage", ""),
-                "typ": br.get("Typ", ""),
-                "inkrafttretensdatum": br.get("Inkrafttretensdatum", ""),
-                "titel": br.get("Titel", ""),
-            })
-
-        hits = data["OgdSearchResult"]["OgdDocumentResults"]["Hits"]
-        total = int(hits.get("#text", 0))
-        page_size = int(hits.get("@pageSize", 100))
-        if page * page_size >= total:
-            break
-        page += 1
+    for ref in refs:
+        meta = ref["Data"]["Metadaten"]
+        br = meta.get("Bundesrecht", {}).get("BrKons", {})
+        results.append({
+            "nor_id": meta["Technisch"]["ID"],
+            "apa": br.get("ArtikelParagraphAnlage") or "",
+            "typ": br.get("Typ", ""),
+            "inkrafttretensdatum": br.get("Inkrafttretensdatum", ""),
+            "titel": br.get("Titel", ""),
+        })
 
     cache.put_json(cache_key, results)
     return results
 
 
-def fetch_nor_xml(nor_id: str, cache: NORCache, session: requests.Session) -> str:
-    """Fetch NOR XML content, with caching."""
+def _is_well_formed(xml_text: str) -> bool:
+    try:
+        ET.fromstring(xml_text)
+    except ET.ParseError:
+        return False
+    return True
+
+
+def fetch_nor_xml(nor_id: str, cache: NORCache, client: RisClient) -> str:
+    """Fetch NOR XML content, with caching. Raises RisDataError if RIS sends no XML."""
     cache_key = f"{nor_id}.xml"
     cached = cache.get(cache_key)
-    if cached is not None:
+    if cached is not None and _is_well_formed(cached):
         return cached
 
-    url = f"{XML_URL}/{nor_id}/{nor_id}.xml"
-    resp = _rate_limited_request(session, "GET", url)
+    resp = client.get(f"{XML_URL}/{nor_id}/{nor_id}.xml")
+    resp.encoding = "utf-8"
     text = resp.text
+    if not _is_well_formed(text):
+        raise RisDataError(f"{nor_id}: the response is not well-formed XML")
     cache.put(cache_key, text)
     return text
 
@@ -151,12 +167,19 @@ def strip_ns(tag: str) -> str:
     return tag
 
 
+def is_header_label(apa: str) -> bool:
+    """True for '§ 0' and 'Art. 0', the RIS document with title and promulgation clause."""
+    return re.fullmatch(r"\s*(?:§|Art\.?)\s*0\s*", apa) is not None
+
+
 def parse_nor_xml(xml_text: str, nor_id: str, apa: str = "") -> dict:
     """Parse a single NOR XML document into a section dict.
 
-    Returns {"section_id": ..., "heading": ..., "body": ..., "body_blocks": ..., "section_type": ...}
-    or {} if parsing fails.
+    Returns {"section_id", "heading", "body", "body_blocks", "section_type", "nor_id"},
+    or {} for a header document, a document without provision text or unreadable XML.
     """
+    if is_header_label(apa):
+        return {}
     try:
         root = ET.fromstring(xml_text)
     except ET.ParseError:
@@ -170,87 +193,43 @@ def parse_nor_xml(xml_text: str, nor_id: str, apa: str = "") -> dict:
     blocks = []
     gldsym_text = ""
 
-    def _text(elem) -> str:
-        return "".join(elem.itertext()).strip()
-
     def _process_children(parent):
         nonlocal gldsym_text
         for child in parent:
             tag = strip_ns(child.tag)
             ct = child.get("ct", "")
-            typ = child.get("typ", "")
 
             if tag == "ueberschrift":
-                if typ == "titel":
-                    continue
-                if ct == "text":
-                    t = _text(child)
+                if child.get("typ", "") != "titel" and ct == "text":
+                    t = "".join(child.itertext()).strip()
                     if t:
                         heading_parts.append(t)
 
-            elif tag == "absatz":
-                if ct in METADATA_CT:
+            elif tag in ("absatz", "listelem", "schlussteil", "beschr"):
+                if ct != "text":
                     continue
-                if ct == "text":
-                    t = _text(child)
-                    if t:
-                        blocks.append({"type": "text", "text": t})
-                        if not gldsym_text:
-                            gld = child.find(f"{{{NAMESPACE}}}gldsym")
-                            if gld is not None:
-                                gldsym_text = "".join(gld.itertext()).strip()
+                pieces = _split_at_tables(child)
+                blocks.extend(
+                    {"type": "text", "text": p} if isinstance(p, str) else p for p in pieces
+                )
+                if tag == "absatz" and pieces and not gldsym_text:
+                    gld = child.find(f"{{{NAMESPACE}}}gldsym")
+                    if gld is not None:
+                        gldsym_text = "".join(gld.itertext()).strip()
 
-            elif tag == "listelem":
-                if ct == "text":
-                    t = _text(child)
-                    if t:
-                        blocks.append({"type": "text", "text": t})
-
-            elif tag == "schlussteil":
-                if ct == "text":
-                    t = _text(child)
-                    if t:
-                        blocks.append({"type": "text", "text": t})
-
-            elif tag == "beschr":
-                if ct == "text":
-                    t = _text(child)
-                    if t:
-                        blocks.append({"type": "text", "text": t})
-
-            elif tag in ("aufzaehlung", "ziffernliste", "literaliste",
-                         "subliteraliste", "betragliste", "strichliste",
-                         "erlliste", "betraglistetgue"):
-                style = _list_style(tag, child)
-                items = []
-                for li in child:
-                    if strip_ns(li.tag) == "listelem" and li.get("ct") == "text":
-                        sym = li.find(f"{{{NAMESPACE}}}symbol")
-                        if sym is not None:
-                            sym_text = "".join(sym.itertext())
-                            full = _text(li)
-                            item_text = full.removeprefix(sym_text).strip()
-                        else:
-                            sym_text = ""
-                            item_text = _text(li)
-                        items.append({"symbol": sym_text, "text": item_text})
-                if items:
-                    blocks.append({"type": "list", "style": style, "items": items})
+            elif tag in LIST_TAGS:
+                _process_items(tag, child, blocks)
 
             elif tag == "liste":
                 _process_list(child, blocks)
 
+            elif tag == "table":
+                block = _table_block(child)
+                if block:
+                    blocks.append(block)
+
             elif tag == "abschnitt":
                 _process_children(child)
-
-            elif tag in ("kzinhalt", "fzinhalt", "abstand", "gldsym",
-                         "symbol", "tab", "feld", "span",
-                         "i", "b", "u", "sub", "link", "br", "gdash", "gs", "n",
-                         "nbsp", "schluss", "super", "table", "td", "tr",
-                         "binary", "src", "inhaltsvz", "bdash", "amp", "lt", "gt",
-                         "pdeinst", "pdvorlage",
-                         "aw", "en", "s"):
-                pass
 
     _process_children(nutzdaten)
 
@@ -260,16 +239,79 @@ def parse_nor_xml(xml_text: str, nor_id: str, apa: str = "") -> dict:
     heading = " ".join(heading_parts)
     body = "\n".join(_render_block(b) for b in blocks)
 
-    section_id = _derive_section_id(heading, body, gldsym_text, apa)
-    section_type = _derive_section_type(heading, apa)
-
     return {
-        "section_id": section_id,
+        "section_id": _derive_section_id(heading, body, gldsym_text, apa, nor_id=nor_id),
         "heading": heading,
         "body": body,
         "body_blocks": blocks,
-        "section_type": section_type,
+        "section_type": _derive_section_type(heading, apa),
+        "nor_id": nor_id,
     }
+
+
+def _table_rows(table):
+    for child in table:
+        tag = strip_ns(child.tag)
+        if tag == "tr":
+            yield child
+        elif tag in ("thead", "tbody", "tfoot"):
+            yield from _table_rows(child)
+
+
+def _cell_text(cell) -> str:
+    parts = []
+
+    def walk(elem):
+        parts.append(elem.text or "")
+        for child in elem:
+            gap = " " if strip_ns(child.tag) in CELL_BREAKS else ""
+            parts.append(gap)
+            walk(child)
+            parts.append(gap + (child.tail or ""))
+
+    walk(cell)
+    return " ".join("".join(parts).split())
+
+
+def _table_block(table) -> Optional[dict]:
+    """Block for a <table>, or None if it is empty or belongs to the metadata of the document."""
+    content_types = {elem.get("ct") for elem in table.iter() if elem.get("ct")}
+    if content_types and "text" not in content_types:
+        return None
+    rows = []
+    for tr in _table_rows(table):
+        cells = [_cell_text(cell) for cell in tr if strip_ns(cell.tag) in ("td", "th")]
+        if any(cells):
+            rows.append(cells)
+    return {"type": "table", "rows": rows} if rows else None
+
+
+def _split_at_tables(elem) -> list:
+    """Content of an element in document order: strings, and table blocks between them."""
+    pieces = []
+    buffer = []
+
+    def flush():
+        text = "".join(buffer).strip()
+        buffer.clear()
+        if text:
+            pieces.append(text)
+
+    def walk(node):
+        buffer.append(node.text or "")
+        for child in node:
+            if strip_ns(child.tag) == "table":
+                flush()
+                block = _table_block(child)
+                if block:
+                    pieces.append(block)
+            else:
+                walk(child)
+            buffer.append(child.tail or "")
+
+    walk(elem)
+    flush()
+    return pieces
 
 
 def _list_style(tag: str, list_elem) -> str:
@@ -297,40 +339,72 @@ def _list_style(tag: str, list_elem) -> str:
     return "ordered"
 
 
+def _process_items(tag: str, list_elem, blocks: list) -> None:
+    """Append the items of a list; a table inside an item splits the list at that point."""
+    style = _list_style(tag, list_elem)
+    items = []
+
+    def flush():
+        nonlocal items
+        if items:
+            blocks.append({"type": "list", "style": style, "items": items})
+            items = []
+
+    for li in list_elem:
+        li_tag = strip_ns(li.tag)
+        if li_tag == "table":
+            pieces, symbol = [_table_block(li)], ""
+        elif li_tag == "listelem" and li.get("ct") == "text":
+            pieces = _split_at_tables(li)
+            sym = li.find(f"{{{NAMESPACE}}}symbol")
+            symbol = "".join(sym.itertext()) if sym is not None else ""
+            if pieces and isinstance(pieces[0], str):
+                pieces[0] = pieces[0].removeprefix(symbol.strip()).strip()
+            else:
+                pieces.insert(0, "")
+        else:
+            continue
+        for piece in pieces:
+            if isinstance(piece, str):
+                items.append({"symbol": symbol, "text": piece})
+                symbol = ""
+            elif piece:
+                flush()
+                blocks.append(piece)
+    flush()
+
+
 def _process_list(list_elem, blocks):
     """Process a <liste> element into structured list blocks."""
     schluss_items = []
+
+    def flush():
+        nonlocal schluss_items
+        if schluss_items:
+            blocks.append({"type": "list", "style": "schluss", "items": schluss_items})
+            schluss_items = []
+
     for child in list_elem:
         tag = strip_ns(child.tag)
         if tag == "schlussteil" and child.get("ct") == "text":
-            t = "".join(child.itertext()).strip()
-            if t:
-                schluss_items.append({"text": t})
-        elif tag in ("aufzaehlung", "ziffernliste", "literaliste",
-                     "subliteraliste", "betragliste", "strichliste",
-                     "betraglistetgue"):
-            if schluss_items:
-                blocks.append({"type": "list", "style": "schluss", "items": schluss_items})
-                schluss_items = []
-            style = _list_style(tag, child)
-            items = []
-            for li in child:
-                if strip_ns(li.tag) == "listelem" and li.get("ct") == "text":
-                    sym = li.find(f"{{{NAMESPACE}}}symbol")
-                    if sym is not None:
-                        sym_text = "".join(sym.itertext())
-                        full = "".join(li.itertext())
-                        item_text = full.removeprefix(sym_text).strip()
-                    else:
-                        sym_text = ""
-                        item_text = "".join(li.itertext()).strip()
-                    items.append({"symbol": sym_text, "text": item_text})
-            if items:
-                blocks.append({"type": "list", "style": style, "items": items})
+            for piece in _split_at_tables(child):
+                if isinstance(piece, str):
+                    schluss_items.append({"text": piece})
+                else:
+                    flush()
+                    blocks.append(piece)
+        elif tag in LIST_TAGS:
+            flush()
+            _process_items(tag, child, blocks)
         elif tag == "liste":
+            flush()
             _process_list(child, blocks)
-    if schluss_items:
-        blocks.append({"type": "list", "style": "schluss", "items": schluss_items})
+        elif tag == "table":
+            block = _table_block(child)
+            if block:
+                flush()
+                blocks.append(block)
+    flush()
 
 
 def _render_block(block: dict) -> str:
@@ -347,46 +421,39 @@ def _render_block(block: dict) -> str:
             else:
                 lines.append(text)
         return "\n".join(lines)
+    if block["type"] == "table":
+        return "\n".join(" | ".join(row) for row in block["rows"])
     return ""
 
 
-def _derive_section_id(heading: str, body: str, gldsym_text: str = "", apa: str = "") -> str:
-    """Derive §_N, Art_N, Anlage_N from APA, gldsym, heading, or body text."""
-    if apa:
-        m = re.match(r'Art(?:ikel)?\.?\s*([IVXLCDM\d]+)\s*§\.?\s*(\d+[a-z]?)', apa, re.IGNORECASE)
-        if m:
-            return f"Art_{m.group(1)}_§_{m.group(2)}"
-        m = re.match(r'Art(?:ikel)?\.?\s*([IVXLCDM\d]+)', apa, re.IGNORECASE)
-        if m:
-            return f"Art_{m.group(1)}"
-        m = re.match(r'§\.?\s*(\d+[a-z]?)', apa, re.IGNORECASE)
-        if m:
-            return f"§_{m.group(1)}"
-    if gldsym_text:
-        m = re.match(r'(?:Art(?:ikel)?\.?\s*)?§\.?\s*(\d+[a-z]?)\b', gldsym_text, re.IGNORECASE)
-        if m:
-            return f"§_{m.group(1)}"
-        m = re.match(r'Art(?:ikel)?\.?\s*([IVXLCDM]+|\d+)\b', gldsym_text, re.IGNORECASE)
-        if m:
-            return f"Art_{m.group(1)}"
-    if heading:
-        m = re.match(r'(?:Art(?:ikel)?\.?\s*)?§\.?\s*(\d+[a-z]?)\b', heading, re.IGNORECASE)
-        if m:
-            return f"§_{m.group(1)}"
-        m = re.match(r'Art(?:ikel)?\.?\s*([IVXLCDM]+|\d+)\b', heading, re.IGNORECASE)
-        if m:
-            return f"Art_{m.group(1)}"
-        m = re.match(r'Anlage\s+(\d+[a-z]?)', heading, re.IGNORECASE)
-        if m:
-            return f"Anlage_{m.group(1)}"
-    if body:
-        m = re.match(r'(?:Art(?:ikel)?\.?\s*)?§\.?\s*(\d+[a-z]?)\.?\s', body, re.IGNORECASE)
-        if m:
-            return f"§_{m.group(1)}"
-        m = re.match(r'Art(?:ikel)?\.?\s*([IVXLCDM]+|\d+)', body, re.IGNORECASE)
-        if m:
-            return f"Art_{m.group(1)}"
-    return f"Section-{hash(body) % 10000}"
+# Numbers as in '5', '5a', '25ab' and '365m1'. Roman numerals only in capitals, and no label
+# may run on into a word, so that 'Art der Leistung' is not read as article 'd'.
+_NUMBER = r"\d+[a-zA-Z]{0,2}\d*"
+_END = r"(?![^\W_])"
+_ARTICLE = rf"(?i:Art(?:ikel)?)\.?\s*({_NUMBER}|[IVXLCDM]+){_END}"
+_PARAGRAPH = rf"§\.?\s*({_NUMBER}){_END}"
+_LABELS = (
+    (re.compile(rf"\s*{_ARTICLE}\.?\s*{_PARAGRAPH}"), "Art_{}_§_{}"),
+    (re.compile(rf"\s*{_ARTICLE}"), "Art_{}"),
+    (re.compile(rf"\s*(?:(?i:Art(?:ikel)?)\.?\s*)?{_PARAGRAPH}"), "§_{}"),
+    (re.compile(rf"\s*(?i:Anl(?:age)?)\.?\s*({_NUMBER}|[IVXLCDM]+|[A-Z]){_END}"), "Anlage_{}"),
+)
+
+
+def _derive_section_id(
+    heading: str, body: str, gldsym_text: str = "", apa: str = "", *, nor_id: str = ""
+) -> str:
+    """Derive §_N, Art_N, Art_N_§_N or Anlage_N from APA, gldsym, heading or body text.
+
+    Without a readable label the id is 'Section-' plus the document number, or plus a
+    hash of the body if the document number is not known.
+    """
+    for source in (apa, gldsym_text, heading, body):
+        for pattern, template in _LABELS:
+            m = pattern.match(source or "")
+            if m:
+                return template.format(*m.groups())
+    return f"Section-{nor_id or hashlib.sha256(body.encode('utf-8')).hexdigest()[:12]}"
 
 
 def _derive_section_type(heading: str, apa: str = "") -> str:
@@ -395,7 +462,7 @@ def _derive_section_type(heading: str, apa: str = "") -> str:
             return "Paragraf"
         if re.match(r'Art(?:ikel)?', apa, re.IGNORECASE):
             return "Artikel"
-        if "Anlage" in apa:
+        if re.match(r'\s*Anl(?:age)?\b', apa, re.IGNORECASE):
             return "Anlage"
     if re.match(r'Art(?:ikel)?\.?\s*[IVXLCDM\d]', heading, re.IGNORECASE):
         return "Artikel"
@@ -406,30 +473,38 @@ def _derive_section_type(heading: str, apa: str = "") -> str:
     return "Paragraf"
 
 
-def build_fassung(gsn: str, fassung_vom: str, cache: NORCache, session: requests.Session) -> dict:
-    """Build a complete fassung.json dict for a law at a given date from NOR XML."""
-    nor_refs = fetch_nor_index(gsn, fassung_vom, cache, session)
+def assemble_fassung(parsed_sections: list[dict], fassung_vom: str = "") -> dict[str, dict]:
+    """Sections of one version, section id -> section, in ascending order of document number.
 
-    sections = {}
-    for ref in nor_refs:
-        nor_id = ref["nor_id"]
-        try:
-            xml_text = fetch_nor_xml(nor_id, cache, session)
-        except requests.RequestException:
-            continue
-
-        parsed = parse_nor_xml(xml_text, nor_id, ref.get("apa", ""))
-        if not parsed or not parsed.get("body"):
-            continue
-
-        sid = parsed["section_id"]
-        if sid not in sections or len(parsed["body"]) > len(sections[sid].get("body", "")):
-            sections[sid] = {
-                "section_id": sid,
-                "heading": parsed["heading"],
-                "body": parsed["body"],
-                "body_blocks": parsed.get("body_blocks", []),
-                "section_type": parsed["section_type"],
-            }
-
+    Several documents in force on one date can carry the same label, for example the
+    transitional 'Art. 2' of different amending acts. All are kept: the first has the plain
+    id, later ones get '<id>_2', '<id>_3' and so on. Empty parse results are left out.
+    """
+    sections: dict[str, dict] = {}
+    seen: dict[str, int] = {}
+    for parsed in sorted(filter(None, parsed_sections), key=lambda p: p["nor_id"]):
+        label = parsed["section_id"]
+        seen[label] = seen.get(label, 0) + 1
+        sid = label if seen[label] == 1 else f"{label}_{seen[label]}"
+        sections[sid] = {
+            "section_id": sid,
+            "heading": parsed["heading"],
+            "body": parsed["body"],
+            "body_blocks": parsed["body_blocks"],
+            "section_type": parsed["section_type"],
+            "fassung_vom": fassung_vom,
+            "nor_id": parsed["nor_id"],
+        }
     return sections
+
+
+def build_fassung(gsn: str, fassung_vom: str, cache: NORCache, client: RisClient) -> dict:
+    """Build a complete fassung.json dict for a law at a given date from NOR XML.
+
+    A failed request raises; an incomplete version is never returned.
+    """
+    parsed = [
+        parse_nor_xml(fetch_nor_xml(ref["nor_id"], cache, client), ref["nor_id"], ref["apa"])
+        for ref in fetch_nor_index(gsn, fassung_vom, cache, client)
+    ]
+    return assemble_fassung(parsed, fassung_vom)

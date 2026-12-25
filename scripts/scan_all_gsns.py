@@ -1,7 +1,6 @@
 """Complete OGD API scanner — exhaustively extract all GSNs by type."""
 
 import json
-import sys
 import time
 from pathlib import Path
 

@@ -114,7 +114,8 @@ def build(data_dir: Path, snapshot: str, laws_dir: Path | None = None, out_dir: 
         issues = loaded.get("laws", {})
         issues_meta = {k: v for k, v in loaded.items() if k != "laws"}
 
-    candidates = sorted(p.name for p in laws_dir.iterdir() if p.is_dir())
+    # Names starting with a dot are work directories of a running harvest.
+    candidates = sorted(p.name for p in laws_dir.iterdir() if p.is_dir() and not p.name.startswith("."))
     jobs = [(str(laws_dir / name), snapshot, name) for name in candidates]
     if workers > 1 and len(jobs) > 20:
         with ProcessPoolExecutor(max_workers=workers) as pool:

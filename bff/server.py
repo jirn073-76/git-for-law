@@ -124,7 +124,10 @@ def create_app(data_dir: Path | None = None, laws_dir: Path | None = None) -> Fa
         response = await call_next(request)
         for name, value in SECURITY_HEADERS.items():
             response.headers.setdefault(name, value)
-        if request.url.path.startswith("/api/"):
+        if response.status_code >= 400:
+            # A failure must not be replayed from a cache after the cause is fixed.
+            response.headers["Cache-Control"] = "no-store"
+        elif request.url.path.startswith("/api/"):
             response.headers.setdefault("Cache-Control", "public, max-age=300")
         else:
             # Unversioned file names: let the browser revalidate instead of serving stale code.

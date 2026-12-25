@@ -150,3 +150,15 @@ def test_later_version_with_fewer_sections_is_not_padded_from_earlier_ones(sampl
     versions = json.loads((sample_data / "versions_index.json").read_text())["UniStG"]
     assert [(v["fassung_vom"], v["sections"]) for v in versions] == [("2008-01-01", 1), ("1997-08-01", 12)]
     assert versions[0]["changed_count"] == 11
+
+
+def test_work_directories_of_a_running_harvest_are_not_indexed(data_copy):
+    import importlib.util
+    from pathlib import Path
+
+    (data_copy / "laws" / ".ABGB.building").mkdir()
+    spec = importlib.util.spec_from_file_location("build_index", Path(__file__).resolve().parent.parent / "scripts" / "build_index.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    manifest = module.build(data_dir=data_copy, snapshot=SNAPSHOT, quiet=True)
+    assert ".ABGB.building" not in {e["abbrev"] for e in manifest["excluded"]}

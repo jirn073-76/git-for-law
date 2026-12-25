@@ -155,6 +155,8 @@ def test_security_and_cache_headers(client):
     assert "default-src 'self'" in res.headers["content-security-policy"]
     assert res.headers["cache-control"] == "no-cache"
     assert "max-age" in client.get("/api/laws").headers["cache-control"]
+    assert client.get("/api/laws/Nichtvorhanden").headers["cache-control"] == "no-store"
+    assert client.get("/gibt-es-nicht").headers["cache-control"] == "no-store"
 
 
 def test_health(client):

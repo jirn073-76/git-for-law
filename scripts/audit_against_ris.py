@@ -326,7 +326,6 @@ def audit_law(abbrev: str, gsn: str | None, repo: Path, ris: RisClient,
             else:
                 ris_ids.setdefault(sid, []).append(d)
         stored_ids = set(fassung)
-        mapped_stored = {s for s in stored_ids if s in ris_ids}
         out["sections"].append({
             "date": date,
             "stored_sections": len(fassung),
