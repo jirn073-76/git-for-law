@@ -1,0 +1,149 @@
+# Verification record
+
+What was checked for the release candidate on branch `fix/public-soundness`, with what result, and
+what was not checked. All checks ran on 2026-12-25.
+
+## 1. State of the public site before the changes
+
+| Check | Result |
+|---|---|
+| `GET https://git-for-law.at/api/laws` | 1,357 entries, 23,728 versions in total, 14 entries with `versions: 0` and a non-zero section count, newest date in the list `9000-01-01` |
+| The 14 entries | exactly the abbreviations of three or more words (AVO Verkehr 2017, BBT AG – Gesetz, seven BFRG, BVwG PauschGebV Vergabe 2018, DVPV BMLV 2023, EKEG (GIRÄG 2003), GeV der VA 2025, W. Sch. G.) |
+| Their detail routes | answer with 1 to 7 versions each: the list was wrong, not the repositories |
+| Image `~/git-for-law-deploy/git-for-law-latest.tar.gz` (built 2026-05-24 16:06 UTC) | frontend files and index byte-identical to the public site; `server.py` identical to `main` |
+| Repositories in that image | 1,356, all with the same head commit as the corpus rebuilt on 2026-05-24; `VStG 1950` has no refs |
+| Index in that image | built on 2026-05-23 from an earlier corpus (section counts equal that corpus in 1,356 of 1,357 entries) |
+| List against detail, old server code on the hosted repositories | 595 of 1,357 entries differ (versions 97, sections 563, newest date 36) |
+| Versions padded by the old reconstruction code | 1,482 of 23,753 versions in 235 laws are served with sections that the stored version does not contain (6,522 section instances) |
+| Example against RIS | UniStG on 2008-01-01: RIS has 1 provision in force, the old server shows 98 |
+| Sections merged by the old id normalisation | 15 laws; B-VG 2025-09-01: 221 stored, 197 shown |
+| Browser (Chromium, 1366 and 390 px) | `VStG 1950` page fails with "Cannot read properties of undefined (reading 'fassung_vom')"; cards cannot be reached with the keyboard; horizontal overflow at 390 px; badge "aktuell" set from the browser's date; `9000-01-01` shown as a date |
+
+SSH access to the server was not available during these checks; the statements about the hosted
+image rest on the public responses and on the image archive.
+
+## 2. Sample for the comparison with RIS
+
+`sample.json` was committed before any comparison ran (commit `60cdd08`): the 5 named laws, the
+14 affected entries plus VStG 1950, and 30 laws drawn with a fixed seed from the other 1,337.
+Sample sizes, selection rules for dates and provisions, and the wording thresholds
+(match from 0.99, minor deviation from 0.90) were fixed beforehand. The remaining 1,307 laws are
+untouched.
+
+Changes to the instrument after a pilot on three laws (IFG, DSG, AVO Verkehr 2017) and before the
+full run, none of them to sample or thresholds:
+
+* RIS leaves the publication date of old documents empty; such documents count as known at the
+  snapshot.
+* Wording is compared on letters and digits only, and the stored heading is included, because
+  RIS prints the heading inside the text block.
+* `§ 0` header documents (title, promulgation clause) are excluded: they are not provisions.
+
+After the full run the instrument learned to find a provision by its RIS document number where
+the data carry one. The hosted corpus carries none, so its results are unaffected.
+
+Method (`scripts/audit_against_ris.py`): version dates and the documents in force on a date come
+from the RIS document listing (Inkrafttretensdatum, Außerkrafttretensdatum); wording comes from
+the HTML rendering of the RIS document, parsed independently of the pipeline's XML parser.
+
+## 3. Hosted corpus against RIS
+
+`results/audit_hosted_corpus_2026-05-24.json`. This audits the stored data, not the web output.
+
+| | Named (5) | Affected (15) | Random (30) | All (50) |
+|---|---|---|---|---|
+| Laws with every RIS version date stored | 3 | 14 | 26 | 43 |
+| (law, date) pairs with the same number of sections as RIS | 10 of 14 | 29 of 31 | 72 of 85 | 111 of 130 |
+| ... and the same labels | 7 of 14 | 29 of 31 | 63 of 85 | 99 of 130 |
+| Provisions with matching wording | 40 of 42 | 66 of 93 | 244 of 255 | 350 of 390 |
+| minor deviation / mismatch | 1 / 1 | 5 / 22 | 4 / 7 | 10 / 30 |
+| Version pairs with the same set of changed sections | 4 of 5 | 6 of 9 | 24 of 28 | 34 of 42 |
+
+Named laws:
+
+| Law | Versions stored | Missing dates | Sections stored / RIS on checked dates | Wording | Diff of the two newest versions |
+|---|---|---|---|---|---|
+| ABGB | 144 | 1983-01-01 | 1021/1021, 1377/1379, 1372/1378 | 9 of 9 | 3 changed, same as RIS |
+| B-VG | 183 | 11 between 1996-08-01 and 1997-09-01 | 157/157, 157/157, 221/221 | 8 of 9 | see below |
+| DSG | 25 | none | 64/64, 64/64, 76/76 | 8 of 9, 1 minor | 3 changed, same as RIS |
+| IFG | 2 | none | 20/20, 20/20 | 6 of 6 | 2 changed, same as RIS |
+| StGB | 81 | none | 262/262, 419/428, 428/447 | 9 of 9 | 1 changed, same as RIS |
+
+Causes of the deviations, as far as examined:
+
+* 22 of the 30 wording mismatches are in the Bundesfinanzrahmengesetze: the tables with the
+  expenditure ceilings are not stored.
+* AnmG § 3: closing words after an enumeration are not stored. HDG 1994 § 13, SaatG 1997 § 59,
+  PMG § 6 and DSG § 12 lose text as well; the cause was not examined for each.
+* StGB, ABGB, FSVG, UStG 1972, StVO 1960, FLAG: several documents with the same label are in
+  force together and only one is stored. The three UStG 1972 mismatches come from this.
+* B-VG: 73 of 221 articles have placeholder ids; the one wording mismatch (Art. 8a) and the
+  differing diff are a consequence. Through the new web API the B-VG of 2025-09-01 has 221
+  sections and no placeholder id; the diff 2024-07-19 to 2025-09-01 lists the 8 articles RIS
+  replaced plus Art. 127c.
+* ABGB 2028-07-01 is no longer a RIS date; RIS now has 2029-01-01, in documents changed after the
+  snapshot.
+* C-HG § 6: two documents with the same label; the stored one is not the sampled one.
+
+The same audit on the harvest of 14 to 23 May 2026 (the corpus the public index was built from,
+and the base of the later larger builds) gives 262 of 395 matching provisions and 76 of 133
+pairs with the same labels. That corpus is the weaker of the two.
+
+## 4. Version dates of 252 laws against RIS
+
+`results/ris_date_census_partial_2026-12-25.json`: 221 complete, 20 with older versions missing,
+10 without their newest versions, 1 without repository. The 252 laws are the 50 sampled ones and
+the first 202 in alphabetical order, so the shares do not describe the whole corpus. The census
+was stopped when the RIS terms of use were read (section 8).
+
+## 5. Corrected harvest code on four laws
+
+`results/audit_fixed_pipeline_4_laws_2026-12-25.json`: BFRG 2010 bis 2013, ESchV, C-HG and AnmG
+rebuilt with the code on this branch (70 requests at two seconds apart).
+
+| | Hosted corpus | Rebuilt |
+|---|---|---|
+| (law, date) pairs with the same sections and labels as RIS | 5 of 9 | 9 of 9 |
+| Provisions with matching wording | 22 of 27 | 27 of 27 |
+| Version pairs with the same changed sections | 1 of 3 | 2 of 3 |
+
+The third pair (C-HG) differs only because the instrument does not yet map the suffix of an
+equally labelled document (`§_6_2`) back to its label.
+
+## 6. Release candidate
+
+| Check | Result |
+|---|---|
+| Regression test for sections without versions (`tests/test_index_regression.py`) | fails on the old builder for every abbreviation of three or more words, passes now |
+| `pytest` | 318 passed, 7 skipped, 1 failed. The failure (`test_cli_module_main_exists`) also fails on `main`: it starts `python -m git_for_law_austria.diff` and needs the package installed. With `pip install -e .` see section 7. The 7 skipped tests need `data/laws/` |
+| `ruff check .` | clean (21 findings on `main`) |
+| Index built from the hosted corpus | 1,339 laws, 23,483 versions, 58,435 sections; 18 laws excluded with a reason; no entry with zero versions or sections |
+| `scripts/check_site.py --all-versions` against the candidate serving that corpus | passed: list equals detail for all 1,339 laws, all 23,483 versions open with the listed number of sections, the diff of the two newest versions has the listed number of changes, the 18 excluded laws answer 404 `unavailable` |
+| Browser, real corpus, 1366x850 and 390x844: list, ABGB, B-VG, UniStG, Weingesetz 2009, AVO Verkehr 2017, VStG 1950, ASVG, BFRG 2010 bis 2013, a DSG diff, Impressum, an unknown address | no page error, no horizontal overflow, no "aktuell" badge, no `9000-01-01`; VStG 1950 shows "nicht verfügbar"; screenshots of list, ASVG, DSG diff, Impressum and mobile list and ABGB were looked at |
+| Browser tests on the sample corpus (`tests/test_ui.py`, 81 tests) | failed and empty requests, keyboard access, reduced motion, 360 px width, Content-Security-Policy violations |
+
+## 7. Setup, image and review
+
+See the end of this file; filled in after the container build and the clean-environment run.
+
+## 8. Requests to RIS
+
+About 1,050 requests were sent to RIS on 2026-12-25 between 02:30 and 03:40 (a public holiday,
+night): 956 for the audit and the census, about 90 for fixtures and the four rebuilt laws. The
+first 956 were sent at up to 4 requests per second, before the terms of use on
+https://www.ris.bka.gv.at/UI/Ogd.aspx had been read (at most 0.5 requests per second, announcement
+by e-mail for more than single retrievals). The census was stopped at that point. All scripts now
+wait two seconds between requests. No announcement was sent.
+
+## 9. Not verified
+
+* The 1,105 laws without a RIS listing: completeness of their version dates is unknown, apart
+  from the comparison with the second harvest.
+* Wording, section counts and diffs outside the sample of 50 laws.
+* Whether days on which provisions only cease to be in force matter for a reader of a given law.
+* The meaning of `9000-01-01` against official RIS documentation.
+* The server: running container, Caddy configuration, deployment steps.
+* The harvest code at scale. It was run on four small laws; the unit tests use recorded documents.
+* Other browsers than Chromium; screen readers.
+* The larger corpora (`deploy_merged`, `git-for-law-complete`). Their repositories for these
+  1,357 laws have the head commits of the harvest of 14 to 23 May.

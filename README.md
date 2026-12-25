@@ -1,6 +1,6 @@
 # Git for Law - Austria
 
-Austrian federal law tracked in git. Every Fassung (version) of a Bundesgesetz is a commit. The pipeline fetches structured NOR XML from the RIS, parses it into versioned sections with body blocks, and commits the result - so you get meaningful diffs between any two points in time.
+Austrian federal law tracked in git. Every Fassung (version) of a law is a commit. The pipeline fetches structured NOR XML from the RIS, parses it into sections and commits the result, so that any two points in time can be compared.
 
 It's a personal experiment at the intersection of law and version control. Built by [Dionis Ramadani](mailto:d.ramadani@ieee.org).
 
@@ -8,127 +8,148 @@ It's a personal experiment at the intersection of law and version control. Built
 
 A demo is hosted on https://git-for-law.at.
 
-## What this actually does
+## What this does
 
-The Austrian government publishes federal law through the RIS (Rechtsinformationssystem des Bundes). Each law exists in multiple Fassungen - versions that were in force at different dates. RIS lets you view a single Fassung as HTML. It doesn't give you diffs.
+The Austrian government publishes federal law through the RIS (Rechtsinformationssystem des Bundes). Each law exists in several Fassungen, versions in force at different dates. RIS shows one Fassung at a time. It does not show differences.
 
-This pipeline:
+The pipeline:
 
-1. Pulls metadata from the OGD API v2.6 (`data.bka.gv.at`)
-2. Fetches structured NOR XML for each Fassung (RIS Bundesnormen)
-3. Parses the XML into structured JSON - sections, headings, paragraphs, lists
-4. Commits each Fassung to a git repository under `data/laws/<Abbreviation>/`
+1. reads the list of all provision documents of a law from the RIS OGD API v2.6 (`data.bka.gv.at`),
+2. takes every date on which a provision enters into force as a version date,
+3. fetches the NOR XML documents in force on each of those dates and parses them into sections,
+4. commits each version to a git repository under `data/laws/<abbreviation>/`.
 
-The NOR XML pipeline produces clean section IDs, proper heading/body separation, and structured `body_blocks` that preserve list formatting.
-
-The result: `git log` shows the amendment history. `git diff 2017-01-01..2018-01-01` shows what changed between two dates. Each commit message records the Fassung date and the amendment reference (Bundesgesetzblatt number).
+The web application shows the list of laws, the versions of a law, the text of a version and the difference between two versions.
 
 ## Data
 
-The data is Austrian federal law, fetched from the official OGD endpoint and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de) by the Federal Chancellory.
+Source: RIS, application "Bundesrecht konsolidiert", published by the Bundeskanzleramt, used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de).
+
+The data set is a frozen snapshot of a subset of federal law (instruments with an official abbreviation). It is not an authentic text, it has known gaps, and it does not say whether a law is still in force. [docs/DATA.md](docs/DATA.md) describes source, snapshot date, exclusions and known defects. [verification/README.md](verification/README.md) records what was checked against RIS.
 
 No warranty. No legal claims can be derived from this data.
 
-## Quick start
+## Setup
+
+Python 3.10 or newer and git.
 
 ```bash
-pip install -e .
+python -m venv .venv && . .venv/bin/activate
+pip install -e ".[dev]"
+playwright install chromium      # only for the browser tests
 ```
 
-### Run the pipeline for a single law
+## Tests and lint
+
+```bash
+pytest                 # everything, including browser tests
+pytest -m "not ui"     # without a browser
+ruff check .
+```
+
+The tests build their own small corpus; they need neither `data/laws/` nor network access.
+
+## Run the web application
+
+The server needs the law repositories and an index built from them.
+
+```bash
+python scripts/build_index.py --snapshot 2026-05-15     # reads data/laws/, writes the index files
+python bff/server.py                                    # http://127.0.0.1:8081
+```
+
+With the repositories somewhere else:
+
+```bash
+python scripts/build_index.py --snapshot 2026-05-15 --laws-dir /path/to/laws
+GFL_LAWS_DIR=/path/to/laws python bff/server.py
+```
+
+The server does not start if the index was built from other repositories than the ones it is given. Rebuild the index after any change to `data/laws/`.
+
+Check a running instance (exit status 1 on any inconsistency):
+
+```bash
+python scripts/check_site.py --base http://127.0.0.1:8081
+```
+
+Deployment as a container: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). API: [docs/API.md](docs/API.md).
+
+## Build the data
+
+RIS sets binding rules for automated access: at most one request every two seconds, no parallel connections, only at night, on weekends or on public holidays, and an announcement by e-mail before a mass download (https://www.ris.bka.gv.at/UI/Ogd.aspx). The pipeline keeps to rate and hours. A full harvest takes weeks. Details in [docs/DATA.md](docs/DATA.md).
+
+```bash
+python scripts/nor_batch_pipeline.py --only IFG       # a single law
+python scripts/nor_batch_pipeline.py --announced      # all laws, after announcing the download to RIS
+python scripts/build_index.py --snapshot YYYY-MM-DD
+```
+
+The pipeline is resumable. A law is written only when all of its versions were fetched; `data/harvest_report.json` lists what was built and what failed.
+
+Parse a single law in Python:
 
 ```python
 from git_for_law_austria.nor_xml import NORCache, build_fassung
-import requests
+from git_for_law_austria.ris_client import RisClient
 
-session = requests.Session()
-session.headers.update({"User-Agent": "git-for-law/0.1"})
+client = RisClient("my-tool/0.1 (contact@example.org)")
 cache = NORCache("data/nor_cache")
-fassung = build_fassung("10001622", "2026-01-01", cache, session)  # ABGB
+fassung = build_fassung("10001622", "2026-01-01", cache, client)  # ABGB
 print(f"Built {len(fassung)} sections")
 ```
 
-### Batch process all laws
-
-```bash
-python scripts/nor_batch_pipeline.py --workers 7
-```
-
-The NOR pipeline is resumable - it checkpoints progress to `data/nor_checkpoint.json`.
-Re-run the same command to pick up where it left off.
-
-```bash
-python scripts/nor_batch_pipeline.py --only ABGB     # single law
-python scripts/nor_batch_pipeline.py --reset          # clear checkpoint, start fresh
-python scripts/nor_batch_pipeline.py --workers 5      # custom worker count
-```
-
-### Diff two versions from the command line
+Diff two versions from the command line:
 
 ```bash
 python -m git_for_law_austria.diff ABGB 2017-01-01 2018-01-01
 ```
 
-### Start the web UI
-
-```bash
-pip install fastapi uvicorn
-python bff/server.py
-# → http://localhost:8081
-```
-
 ## Repository structure
 
 ```
-src/git_for_law_austria/   # Python package
-  nor_xml.py               #   OGD API → NOR XML → structured sections (cache, parse, build)
-  diff.py                  #   CLI diff viewer
-scripts/                   # Operational scripts
-  nor_batch_pipeline.py    #   Main entry: NOR XML batch processing (resumable)
-  build_index.py           #   Build the master law index
-  scan_all_gsns.py         #   Scan all GSNs from the catalog
-  match_law_index.py       #   Match scanned GSNs against the index
-  disambiguate_and_finalize.py  #   Finalize the GSN list
-  verify_all_laws.py       #   Verify all processed laws
-  qa_checker.py            #   Quality checks
-bff/server.py              # FastAPI backend (serves the frontend + REST API)
-frontend/                  # Static web UI
-tests/                     # pytest suite
-  test_diff.py             #   CLI diff viewer tests
-  test_data_quality.py     #   Data quality checks on law repos
-data/                      # Config files and input data
-  gsn_to_abbrev.json       #   Maps GSN numbers to abbreviations
-  final_gsn_list.json      #   List of laws to process
-  law_catalog_merged.json  #   Full law name catalog
-  synthetic_abbrevs.json   #   Synthetic abbreviations for uncatalogued laws
-  laws_index.json          #   Pre-built law index (used by the BFF)
+src/git_for_law_austria/
+  corpus.py                #   reads law repositories (versions, dates, sections); used by index and server
+  nor_xml.py               #   RIS listing and NOR XML -> sections
+  ris_client.py            #   HTTP access within the RIS terms of use
+  diff.py                  #   command-line diff
+scripts/
+  nor_batch_pipeline.py    #   harvest: build the law repositories from RIS
+  build_index.py           #   build laws_index.json, versions_index.json, manifest.json
+  check_site.py            #   acceptance check of a running instance
+  audit_against_ris.py     #   compare a sample of stored laws with RIS (dates, sections, wording, diff)
+  ris_date_census.py       #   compare the version dates of all laws with RIS
+  make_known_issues.py     #   turn census results into data/known_issues.json
+  scan_all_gsns.py, match_law_index.py, disambiguate_and_finalize.py   # build the catalogue
+  qa_checker.py, verify_all_laws.py                                    # older checks on law repositories
+bff/server.py              # FastAPI application: API and static files
+frontend/                  # web UI, plain ES modules, no build step
+tests/                     # pytest suite (corpus, index, API, pipeline, browser)
+verification/              # frozen sample, audit results, record of what was checked
+data/
+  gsn_to_abbrev.json       #   Gesetzesnummer -> abbreviation: the laws to process
+  law_catalog_merged.json  #   titles
+  synthetic_abbrevs.json   #   abbreviations that are not official
+  known_issues.json        #   exclusions and completeness flags applied by build_index.py
+  laws_index.json          #   list of laws (generated)
+  manifest.json            #   snapshot date, counts, exclusions, corpus fingerprint (generated)
+  laws/                    #   the law repositories (not in git)
 ```
 
 ## How the NOR XML parser works
 
-The RIS publishes each legal provision as a NOR (Norm) XML document. The parser (`nor_xml.py`) handles:
+RIS publishes each provision as one NOR document. The parser (`nor_xml.py`) handles:
 
-- **Sections (§)**: Standard paragraphs - `§ 1.` through `§ N.`
-- **Articles (Art.)**: Compound structures - `Art. I § 1.`, standalone `Art. X.`
-- **Anlagen**: Annexes and appendices
-- **Lists**: Ordered lists (`ziffernliste`), lettered lists (`literaliste`), Roman numeral lists (`aufzaehlung`), dash lists (`strichliste`)
-- **Nested structures**: Lists within lists, `schlussteil` closing elements
+- Sections (§), articles (Art.), compound labels (`Art. I § 1`) and annexes (Anlage)
+- Lists: `ziffernliste`, `literaliste`, `aufzaehlung`, `strichliste`, with nesting and closing text
+- Tables, stored row by row
 
-Section IDs are derived from APA metadata, `gldsym` text, or heading/body patterns and normalized to: `§_1`, `Art_I_§_2`, `Anlage_3`.
-
-Each section stores `body_blocks` - a structured representation preserving list nesting - alongside the plain-text `body`.
-
-## Dependencies
-
-- Python >= 3.10
-- `requests` - HTTP client for OGD API and RIS
-- `gitpython` - git repository management
-- Optional: `fastapi`, `uvicorn` - for the web UI
+Section ids come from the RIS label of the document and look like `§_1`, `Art_8a`, `Art_I_§_2`, `Anlage_3`. Documents with the same label in force on the same day get `_2`, `_3`. A document without a readable label gets `Section-<document number>`. Each section stores the plain text (`body`), the structure (`body_blocks`) and the RIS document number (`nor_id`).
 
 ## License
 
 This project is licensed under the GNU Affero General Public License v3.0 - see [LICENSE](LICENSE).
 
-The legal data served by this software is from the Austrian RIS/OGD and is separately licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de) by the Federal Chancellory (Bundeskanzleramt).
+The legal texts served by this software come from the Austrian RIS and are licensed separately under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de).
 
-Datenquelle: Bundeskanzleramt - RIS/OGD · CC BY 4.0
+Datenquelle: RIS – Rechtsinformationssystem des Bundes, Bundeskanzleramt, CC BY 4.0
