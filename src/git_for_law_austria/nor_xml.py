@@ -78,10 +78,29 @@ class NORCache:
 def fetch_listing(client: RisClient, fields: dict) -> list[dict]:
     """All document references RIS lists for a query, from every result page.
 
-    Raises RisDataError if the answer is not a listing or if the number of
-    documents read differs from the number of hits RIS reports.
+    Raises RisDataError if the answer is not a listing, if fewer rows than the hit
+    count come back, or if a listing whose distinct documents do not match the hit
+    count is not identical on a second read.
     """
+    refs, total = _fetch_listing_once(client, fields)
+    if len(refs) < total:
+        raise RisDataError(f"RIS reports {total} documents, only {len(refs)} were returned")
+    # RIS repeats documents at page boundaries; the hit count counts rows, not distinct documents.
+    by_id = {}
+    for ref in refs:
+        by_id[ref["Data"]["Metadaten"]["Technisch"]["ID"]] = ref
+    if len(by_id) != total:
+        # A repeat can also hide a missing document. Read the listing a second time and
+        # require the same set before trusting it.
+        second, _ = _fetch_listing_once(client, fields)
+        if {r["Data"]["Metadaten"]["Technisch"]["ID"] for r in second} != set(by_id):
+            raise RisDataError("the listing is not stable between reads; cannot build from it")
+    return list(by_id.values())
+
+
+def _fetch_listing_once(client: RisClient, fields: dict) -> tuple[list[dict], int]:
     refs: list[dict] = []
+    total = 0
     page = 1
     while True:
         query = {**fields, "Seitennummer": page, "DokumenteProSeite": "OneHundred"}
@@ -98,14 +117,7 @@ def fetch_listing(client: RisClient, fields: dict) -> list[dict]:
         if len(refs) >= total or not page_refs:
             break
         page += 1
-
-    if len(refs) < total:
-        raise RisDataError(f"RIS reports {total} documents, only {len(refs)} were returned")
-    # RIS repeats documents at page boundaries; the hit count counts rows, not distinct documents.
-    by_id = {}
-    for ref in refs:
-        by_id[ref["Data"]["Metadaten"]["Technisch"]["ID"]] = ref
-    return list(by_id.values())
+    return refs, total
 
 
 def fetch_nor_index(gsn: str, fassung_vom: str, cache: NORCache, client: RisClient) -> list[dict]:

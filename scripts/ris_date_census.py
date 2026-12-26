@@ -37,6 +37,9 @@ from audit_against_ris import ANNOUNCE_HELP, SENTINEL_YEAR, CachedRis, stored_ve
 
 
 def classify(stored: set[str], docs: list[dict], snapshot: str) -> dict:
+    if not docs:
+        return {"status": "unchecked", "note": "RIS returned no document listing",
+                "stored_versions": len(stored)}
     known = [d for d in docs if d["ikra"] and (not d["published"] or d["published"] <= snapshot)]
     all_dates = {d["ikra"] for d in docs if d["ikra"]}
     known_dates = {d["ikra"] for d in known}

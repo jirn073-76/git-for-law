@@ -2,8 +2,8 @@
  "generated_by": "scripts/make_known_issues.py --harvest-report",
  "snapshot": "2026-12-25",
  "harvest_report": {
-  "started_at": "2026-12-25T20:12:56Z",
-  "finished_at": "2026-12-25T22:00:24Z",
+  "first_law_harvested_at": "2026-12-25T11:15:00Z",
+  "last_law_harvested_at": "2026-12-25T23:15:25Z",
   "user_agent": "git-for-law/0.2 (+https://github.com/jirn073-76/git-for-law; d.ramadani@ieee.org)"
  },
  "summary": {
@@ -512,7 +512,7 @@
   "AWEG 2010": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "f73874e3dd4a4ddc252965d67cbd9dac7e9f1aff"
+   "head": "a8f093f9971263647a29e1d79c9125824292417c"
   },
   "AWFVO": {
    "completeness": "complete",
@@ -933,7 +933,7 @@
   "B-BSG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "b9eb5be355426dc6b6869aba20bea55a4f290aa9"
+   "head": "91dcdce402b049f8714921ab9487a796747fb76c"
   },
   "B-GAG": {
    "completeness": "complete",
@@ -973,7 +973,7 @@
   "B-KUVG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "f660d8c90c32aff0b1471998a2a1da815fb5962b"
+   "head": "eb02c406a74e4180f586831c545297263dedbbdb"
   },
   "B-SVP-VO": {
    "completeness": "complete",
@@ -1954,22 +1954,19 @@
    "action": "exclude",
    "reason": "no_provision_text",
    "evidence": "harvest_report",
-   "detail": "RIS enthält zu dieser Vorschrift nur das Kopfdokument (§ 0), keine Bestimmungen mit Text.",
-   "head": null
+   "detail": "RIS enthält zu dieser Vorschrift nur das Kopfdokument (§ 0), keine Bestimmungen mit Text."
   },
   "Bgld. KennV": {
    "action": "exclude",
    "reason": "no_provision_text",
    "evidence": "harvest_report",
-   "detail": "RIS enthält zu dieser Vorschrift nur das Kopfdokument (§ 0), keine Bestimmungen mit Text.",
-   "head": null
+   "detail": "RIS enthält zu dieser Vorschrift nur das Kopfdokument (§ 0), keine Bestimmungen mit Text."
   },
   "Bgld. VOLV – LuFw": {
    "action": "exclude",
    "reason": "no_provision_text",
    "evidence": "harvest_report",
-   "detail": "RIS enthält zu dieser Vorschrift nur das Kopfdokument (§ 0), keine Bestimmungen mit Text.",
-   "head": null
+   "detail": "RIS enthält zu dieser Vorschrift nur das Kopfdokument (§ 0), keine Bestimmungen mit Text."
   },
   "BiBuG 2014": {
    "completeness": "complete",
@@ -3957,7 +3954,7 @@
     "9000-01-01"
    ],
    "detail": "RIS liefert für diese Fassungsdaten keinen Text (etwa nur PDF).",
-   "head": "4abc628f44013285af790271c4749c4914ed5923"
+   "head": "f700cfca3540d190ec68f2ed0e227a26caec055d"
   },
   "HSG 2014": {
    "completeness": "complete",
@@ -4293,8 +4290,7 @@
    "action": "exclude",
    "reason": "no_provision_text",
    "evidence": "harvest_report",
-   "detail": "RIS enthält zu dieser Vorschrift nur das Kopfdokument (§ 0), keine Bestimmungen mit Text.",
-   "head": null
+   "detail": "RIS enthält zu dieser Vorschrift nur das Kopfdokument (§ 0), keine Bestimmungen mit Text."
   },
   "K-ROG": {
    "completeness": "complete",
@@ -4660,15 +4656,13 @@
    "action": "exclude",
    "reason": "no_provision_text",
    "evidence": "harvest_report",
-   "detail": "RIS enthält zu dieser Vorschrift nur das Kopfdokument (§ 0), keine Bestimmungen mit Text.",
-   "head": null
+   "detail": "RIS enthält zu dieser Vorschrift nur das Kopfdokument (§ 0), keine Bestimmungen mit Text."
   },
   "LArbO 1995": {
    "action": "exclude",
    "reason": "no_provision_text",
    "evidence": "harvest_report",
-   "detail": "RIS enthält zu dieser Vorschrift nur das Kopfdokument (§ 0), keine Bestimmungen mit Text.",
-   "head": null
+   "detail": "RIS enthält zu dieser Vorschrift nur das Kopfdokument (§ 0), keine Bestimmungen mit Text."
   },
   "LBG": {
    "completeness": "complete",
@@ -4689,8 +4683,7 @@
    "action": "exclude",
    "reason": "no_provision_text",
    "evidence": "harvest_report",
-   "detail": "RIS enthält zu dieser Vorschrift nur das Kopfdokument (§ 0), keine Bestimmungen mit Text.",
-   "head": null
+   "detail": "RIS enthält zu dieser Vorschrift nur das Kopfdokument (§ 0), keine Bestimmungen mit Text."
   },
   "LFBAG": {
    "completeness": "complete",
@@ -5136,8 +5129,7 @@
    "action": "exclude",
    "reason": "no_provision_text",
    "evidence": "harvest_report",
-   "detail": "RIS enthält zu dieser Vorschrift nur das Kopfdokument (§ 0), keine Bestimmungen mit Text.",
-   "head": null
+   "detail": "RIS enthält zu dieser Vorschrift nur das Kopfdokument (§ 0), keine Bestimmungen mit Text."
   },
   "ODGV 2011": {
    "completeness": "complete",
@@ -5702,7 +5694,7 @@
   "SUG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "efe1697345fbbbdd019ec06e7ab24fc7821a61f7"
+   "head": "2fec395ba3dd8fd77cd002f345eca1c723540778"
   },
   "SV-EG": {
    "completeness": "complete",
@@ -6202,7 +6194,7 @@
   "UG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "d8a1eaaf3c3da90f7fbe5c920803871c03637a59"
+   "head": "f63be7af4772e77eb715c463e90ef27e3674968a"
   },
   "UGB": {
    "completeness": "complete",
@@ -6833,15 +6825,13 @@
    "action": "exclude",
    "reason": "no_provision_text",
    "evidence": "harvest_report",
-   "detail": "RIS enthält zu dieser Vorschrift nur das Kopfdokument (§ 0), keine Bestimmungen mit Text.",
-   "head": null
+   "detail": "RIS enthält zu dieser Vorschrift nur das Kopfdokument (§ 0), keine Bestimmungen mit Text."
   },
   "Wr. LAO 1990": {
    "action": "exclude",
    "reason": "no_provision_text",
    "evidence": "harvest_report",
-   "detail": "RIS enthält zu dieser Vorschrift nur das Kopfdokument (§ 0), keine Bestimmungen mit Text.",
-   "head": null
+   "detail": "RIS enthält zu dieser Vorschrift nur das Kopfdokument (§ 0), keine Bestimmungen mit Text."
   },
   "WucherG": {
    "completeness": "complete",
@@ -6986,7 +6976,7 @@
   "ÖSG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "e262ab42d50a71c093566dea48b09c6cc74c4ac3"
+   "head": "7e044f4a66058cba6b17ecde0eaf74db05fc4fe3"
   },
   "ÖSG 2012": {
    "completeness": "complete",

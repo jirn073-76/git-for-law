@@ -99,12 +99,25 @@ def main() -> int:
                 decision = {"action": "exclude", "reason": "harvest_failed", "evidence": "harvest_report",
                             "detail": "; ".join(entry.get("errors", [])[:2])}
                 counts["excluded"] += 1
-            decision["head"] = corpus.head_commit(args.laws_dir / abbrev)
+            # Prefer the head recorded when the law was built, not whatever is there now.
+            head = entry.get("head") or corpus.head_commit(args.laws_dir / abbrev)
+            if head:
+                decision["head"] = head
             laws[abbrev] = decision
+        expected = set()
+        gsn_map_path = args.laws_dir.parent / "gsn_to_abbrev.json"
+        if gsn_map_path.exists():
+            expected = set(json.loads(gsn_map_path.read_text(encoding="utf-8")).values())
+        for abbrev in sorted(expected - set(report.get("laws", {}))):
+            laws[abbrev] = {"action": "exclude", "reason": "not_harvested", "evidence": "harvest_report",
+                            "detail": "Diese Vorschrift fehlt im Erntebericht; es wurden keine Daten gebaut."}
+            counts["excluded"] += 1
+        harvested = [e.get("harvested_at") for e in report.get("laws", {}).values() if e.get("harvested_at")]
         report_out = {
             "generated_by": "scripts/make_known_issues.py --harvest-report",
             "snapshot": args.snapshot,
-            "harvest_report": {"started_at": report.get("started_at"), "finished_at": report.get("finished_at"),
+            "harvest_report": {"first_law_harvested_at": min(harvested) if harvested else None,
+                               "last_law_harvested_at": max(harvested) if harvested else None,
                                "user_agent": report.get("user_agent")},
             "summary": counts,
             "laws": laws,

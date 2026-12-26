@@ -27,6 +27,8 @@ import subprocess
 import sys
 import time
 import xml.etree.ElementTree as ET
+
+import requests
 from collections.abc import Callable
 from dataclasses import dataclass, replace
 from datetime import datetime, timezone
@@ -35,8 +37,10 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
+from git_for_law_austria import corpus
 from git_for_law_austria.nor_xml import (  # noqa: E402
     NORCache,
+    RisDataError,
     assemble_fassung,
     fetch_listing,
     fetch_nor_xml,
@@ -141,8 +145,11 @@ def in_force_on(items: list[dict], date: str) -> list[dict]:
     Equivalent to RIS's Fassung.FassungVom listing, verified on 116 (law, date)
     checks over 12 laws on 2026-12-25, including 9000-01-01 placeholder dates.
     """
+    # Documents without Inkrafttretensdatum are part of every Fassung whose date
+    # they have not ceased by; RIS includes them in its per-date listings too
+    # (verified for UG, B-BSG, HSG 1998, SUG, B-KUVG, AWEG 2010, ÖSG on 2026-12-25).
     return [item for item in items
-            if item["fassung_vom"] and item["fassung_vom"] <= date
+            if (not item["fassung_vom"] or item["fassung_vom"] <= date)
             and (not item["akra"] or item["akra"] >= date)]
 
 
@@ -182,10 +189,11 @@ def _commit_version(repo: Path, abbrev: str, date: str, note: str, sections: dic
 
 
 def _drop_stale_document(cache: NORCache, nor_id: str, geaendert: str) -> None:
-    """Delete a cached document that RIS corrected after it was downloaded.
+    """Delete a cached document that RIS may have corrected after it was downloaded.
 
-    Cache files keep their original modification time, so a document RIS changed
-    after that day is fetched again instead of serving outdated wording.
+    RIS gives only the day of the correction, so a correction on the cache file's own
+    day cannot be ordered against the download. Such a document is fetched again to be
+    safe, at most once per day, and never once the file is newer than the correction day.
     """
     path = cache.cache_dir / f"{nor_id}.xml"
     if not geaendert or not path.exists():
@@ -194,7 +202,7 @@ def _drop_stale_document(cache: NORCache, nor_id: str, geaendert: str) -> None:
         corrected = datetime.fromisoformat(geaendert).date()
     except ValueError:
         return
-    if datetime.fromtimestamp(path.stat().st_mtime, timezone.utc).date() < corrected:
+    if datetime.fromtimestamp(path.stat().st_mtime, timezone.utc).date() <= corrected:
         path.unlink()
 
 
@@ -289,6 +297,7 @@ def _build_law(gsn: str, abbrev: str, client: RisClient, paths: Paths, entry: di
 
     entry["dates_built"] = built
     entry["sections_newest"] = len(newest)
+    entry["head"] = corpus.head_commit(target)
 
 
 def process_law(gsn: str, abbrev: str, client: RisClient, paths: Paths = Paths(),
@@ -308,6 +317,9 @@ def process_law(gsn: str, abbrev: str, client: RisClient, paths: Paths = Paths()
         entry["status"] = "ok"
     except OutsidePermittedHours:
         raise
+    except (requests.RequestException, RisDataError) as exc:
+        entry["request_error"] = True
+        entry["errors"].append(f"{type(exc).__name__}: {exc}")
     except subprocess.CalledProcessError as exc:
         entry["errors"].append(f"{exc}: {exc.stderr.strip()[:300]}")
     except Exception as exc:
@@ -450,7 +462,9 @@ def main(
         _write_json(paths.report, report)
         if entry["status"] != "ok":
             failed.append(abbrev)
-            consecutive_failures += 1
+            # Only request-level failures point at RIS refusing service; a law without
+            # provision text fails the same way every night and must not stop the run.
+            consecutive_failures = consecutive_failures + 1 if entry.get("request_error") else 0
         else:
             consecutive_failures = 0
             if not args.only:

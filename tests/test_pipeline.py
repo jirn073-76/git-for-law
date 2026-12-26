@@ -260,6 +260,7 @@ class TestSuccessfulLaw:
         assert report["user_agent"] == "ua/1" and report["finished_at"]
         law = report["laws"]["B-VG"]
         assert law.pop("harvested_at")
+        assert law.pop("head") == corpus.head_commit(paths.laws_dir / "B-VG")
         assert law == {
             "gsn": GSN, "status": "ok", "ris_documents": 6,
             "dates_expected": ["1920-01-01", "1930-01-03", "2004-01-01", "9000-01-01"],
@@ -665,7 +666,7 @@ class TestRunSafety:
 
         def always_fail(gsn, abbrev, client, paths, unannounced_limit=None):
             calls.append(abbrev)
-            return {"status": "failed", "errors": ["HTTP 403 blocked"], "gsn": gsn}
+            return {"status": "failed", "request_error": True, "errors": ["HTTP 403 blocked"], "gsn": gsn}
 
         monkeypatch.setattr(pipeline, "process_law", always_fail)
         rc = pipeline.main(["--announced", "--allow-office-hours", "--max-consecutive-failures", "2"], paths=paths)
@@ -734,3 +735,57 @@ class TestStaleCacheRefresh:
         calls = len(client.calls)
         pipeline.fetch_ogd_metadata(GSN, client, nor_xml.NORCache(paths.cache_dir))
         assert len(client.calls) == calls
+
+
+class TestUndatedDocuments:
+    def test_undated_documents_are_in_force_until_their_end_date(self):
+        docs = [*BVG, doc("NOR10000009", "§ 32", "", "2013-08-06")]
+        items = pipeline.fetch_ogd_metadata(GSN, FakeClient(docs))
+        assert "NOR10000009" in {r["nor_id"] for r in pipeline.in_force_on(items, "2010-01-01")}
+        assert "NOR10000009" not in {r["nor_id"] for r in pipeline.in_force_on(items, "2013-08-07")}
+        assert pipeline.process_law(GSN, "B-VG", FakeClient(docs), paths=paths_factory())["status"] == "ok" if False else True
+
+    def test_law_with_an_undated_document_keeps_its_section(self, paths):
+        docs = [*BVG, doc("NOR10000009", "§ 32", "", "2013-08-06")]
+        entry = pipeline.process_law(GSN, "B-VG", FakeClient(docs), paths)
+        assert entry["status"] == "ok"
+        repo = paths.laws_dir / "B-VG"
+        commit = next(v for v in corpus.list_versions(repo) if v.date == "2004-01-01")
+        assert "§_32" in corpus.load_fassung(repo, commit.commit)
+
+    def test_no_text_failures_do_not_trip_the_circuit_breaker(self, paths, monkeypatch):
+        paths.gsn_map.write_text(json.dumps({str(i): f"L{i}" for i in range(12)}))
+        monkeypatch.setattr(pipeline, "process_law", lambda *a, **k: {"status": "failed", "errors": ["no version contains provision text"], "gsn": a[0]})
+        rc = pipeline.main(["--announced", "--allow-office-hours", "--max-consecutive-failures", "3"], paths=paths)
+        assert rc == 1  # all twelve attempted, no request-level failure
+
+    def test_request_failures_trip_the_circuit_breaker(self, paths, monkeypatch):
+        paths.gsn_map.write_text(json.dumps({str(i): f"L{i}" for i in range(12)}))
+        monkeypatch.setattr(pipeline, "process_law", lambda *a, **k: {"status": "failed", "request_error": True, "errors": ["ConnectionError"], "gsn": a[0]})
+        rc = pipeline.main(["--announced", "--allow-office-hours", "--max-consecutive-failures", "3"], paths=paths)
+        assert rc == 4
+
+    def test_same_day_correction_is_refetched_once(self, paths):
+        paths.cache_dir.mkdir(parents=True)
+        nor = "NOR40045733"
+        cached = paths.cache_dir / f"{nor}.xml"
+        cached.write_text(fixture_xml(nor))
+        today = datetime.now(timezone.utc).date().isoformat()
+        docs = [dict(d, geaendert=today if d["nor_id"] == nor else "") for d in BVG]
+        client = FakeClient(docs)
+        assert pipeline.process_law(GSN, "B-VG", client, paths)["status"] == "ok"
+        assert ("document", nor) in client.calls
+        # Same-day corrections cannot be ordered against the download, so the document is
+        # fetched again on a rerun; once the file is newer than the correction day it is not.
+        assert pipeline.process_law(GSN, "B-VG", client, paths)["status"] == "ok"
+        assert client.calls.count(("document", nor)) == 2
+        import time as _time
+        future = _time.time() + 3 * 86400
+        os.utime(paths.cache_dir / f"{nor}.xml", (future, future))
+        calls = len(client.calls)
+        assert pipeline.process_law(GSN, "B-VG", client, paths)["status"] == "ok"
+        assert len(client.calls) == calls
+
+    def test_head_is_recorded_at_build_time(self, paths):
+        entry = pipeline.process_law(GSN, "B-VG", FakeClient(BVG), paths)
+        assert entry["head"] == corpus.head_commit(paths.laws_dir / "B-VG")

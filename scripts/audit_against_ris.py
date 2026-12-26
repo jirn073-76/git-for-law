@@ -76,7 +76,13 @@ class CachedRis:
             if self.offline:
                 raise RuntimeError(f"not in cache (offline): {key}")
             try:
-                path.write_text(fetch(), encoding="utf-8")
+                text = fetch()
+                if key.startswith("list_"):
+                    if "OgdSearchResult" not in json.loads(text):
+                        raise RuntimeError(f"RIS answered {key} without a result listing")
+                elif "<html" not in text[:200].lower():
+                    raise RuntimeError(f"RIS answered {key} with something that is not a document")
+                path.write_text(text, encoding="utf-8")
             except OSError as exc:  # requests exceptions derive from OSError
                 raise RuntimeError(f"RIS request failed for {key}: {exc}") from exc
         retrieved = path.stat().st_mtime

@@ -40,6 +40,21 @@ built and only the ten no-text failures. RIS never returned a 403 or 429.
 | `pytest` (clean venv, `pip install -e ".[dev]"`, excluding `tests/test_data_quality.py`, which needs a corpus on disk) | 344 passed, no failures |
 | `ruff check .` | clean |
 
+Second independent review (harvest-session diff): verdict FIX FIRST. Its blocker was real:
+documents without an Inkrafttretensdatum were dropped from every version by the new local
+in-force computation, so 186 (version, section) pairs were missing in 7 laws while those laws
+were marked complete. Verified against RIS with one per-date listing request per affected law
+(B-BSG, UG, HSG 1998, SUG, B-KUVG, AWEG 2010, ÖSG): RIS includes the undated documents. Fixed in
+`in_force_on` and the 7 laws rebuilt; UG § 32, the reviewer's example, is present in every version
+of the affected span again. Also fixed from that review: listings whose distinct ids do not match
+the hit count are re-read once and rejected if unstable, the circuit breaker now counts only
+request-level failures (header-only laws no longer stop a run), the head commit is recorded at
+build time, catalogue entries missing from the harvest report become explicit `not_harvested`
+exclusions, same-day corrections are refetched, error bodies are no longer cached, and an empty
+RIS listing no longer counts as "complete". After the fixes: `check_site.py --all-versions`
+passes on host and container (61,215 sections), the sample audit is unchanged at 395 of 395 and
+133 of 133, and 163 pipeline/parser tests pass.
+
 The numbers above differ from the old corpus, as intended: B-VG 195 instead of 183 versions,
 ABGB 148 instead of 144, ASVG 434 instead of 220 (the old listing cap had dropped 206 of its
 version dates), VStG 1950 with 11 versions instead of a broken repository, StGB 82 versions and
@@ -227,3 +242,5 @@ wait two seconds between requests. No announcement was sent.
   1,357 laws have the head commits of the harvest of 14 to 23 May.
 * `tests/test_data_quality.py` against the new corpus was not rerun; those tests encode the old
   corpus's expectations (for example VStG 1950 having no repository, which is now repaired).
+* The second review was not itself re-run after its fixes; its other notes (a possible but
+  unobserved loss when RIS pagination is unstable, per-process-only throttling) remain open.
