@@ -1,8 +1,16 @@
 # Publishing a new Zenodo version
 
-`scripts/build_zenodo_release.py --out <dir>` stages everything for a new version of
-https://doi.org/10.5281/zenodo.21855630 : the corpus tarball, full-text and tabular exports,
-metadata, code, docs, audit results, checksums and `zenodo_metadata.json`.
+`scripts/build_zenodo_release.py --out <dir>` stages a new version of
+https://doi.org/10.5281/zenodo.21855630 in the format of the 1.0.0 record:
+
+- `austrian-federal-law-git-corpus-complete.tar.gz` - the repositories under `data/laws/`
+- `versions_fulltext.jsonl.gz` - raw full text, one JSON record per version (with body_blocks)
+- `versions_fulltext_clean.jsonl.gz` - the same records normalised for analysis, without body_blocks
+- `austrian-federal-law-deposit.tar.gz` - documentation, DATASHEET.md, versions.csv and
+  instruments.csv, RIS metadata, the coverage audit, the reconstruction and verification scripts,
+  and checksums.txt
+
+`zenodo_metadata.json` is written next to them for the upload; it is not part of the record.
 
 Nothing is uploaded by the script. Publishing needs your own Zenodo account and token.
 
@@ -11,11 +19,11 @@ Nothing is uploaded by the script. Publishing needs your own Zenodo account and 
 1. Open the record and choose "New version".
 2. Replace the description and version with the values from `zenodo_metadata.json`
    (title 2.0.0, CC BY 4.0, related identifier isNewVersionOf the 1.0.0 DOI).
-3. Upload the files of the staging directory except `zenodo_metadata.json` itself:
-   the corpus tarball, `versions_fulltext.jsonl.gz`, and the directories
-   `data/`, `metadata/`, `code/`, `docs/`, `audit/` plus `README.md` and `checksums.txt`.
-   Zenodo's file limit is 50 GB per file; the corpus tarball is about 2.5 GB.
-4. Check a few checksums against `checksums.txt` after the upload.
+3. Upload exactly these four files: the corpus tarball, `versions_fulltext.jsonl.gz`,
+   `versions_fulltext_clean.jsonl.gz` and `austrian-federal-law-deposit.tar.gz`.
+   `zenodo_metadata.json` is not part of the record.
+   Zenodo's file limit is 50 GB per file; the corpus tarball is about 2.2 GB.
+4. Check the deposit's `checksums.txt` after the upload.
 5. Publish when you are satisfied. Do not publish before the record reads the way you want it.
 
 ## API (optional)
