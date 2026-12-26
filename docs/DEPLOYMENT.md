@@ -77,3 +77,28 @@ Keep the previous image on the server until this check passes
 | `GFL_LAWS_DIR` | `<GFL_DATA_DIR>/laws` | directory with the law repositories |
 
 Health check: `GET /api/health`.
+
+## Reverse proxy on the server (2026-12-26)
+
+Caddy serves git-for-law.at and lex-hygiene.shop as a container with the host's Caddyfile
+(`/root/Caddyfile`, upstream `172.17.0.1:8081`). It was running with `restart=no`, so any exit or
+Docker restart left the sites down until a manual restart. No OOM or crash was found in its logs.
+
+It now runs with a restart policy, a healthcheck and a watchdog:
+
+```bash
+docker run -d --name caddy --restart unless-stopped \
+  -p 80:80 -p 443:443 -p 443:443/udp \
+  -v /var/lib/docker/volumes/caddy_data/_data:/data \
+  -v /root/Caddyfile:/etc/caddy/Caddyfile \
+  -v /root/Lex:/srv/lex-hygiene \
+  --health-cmd "wget -q -O /dev/null http://127.0.0.1:2019/config/ || exit 1" \
+  --health-interval 30s --health-timeout 5s --health-retries 3 --health-start-period 15s \
+  caddy:latest
+```
+
+The admin API listens on IPv4 only, so the healthcheck must use 127.0.0.1, not localhost.
+`/usr/local/bin/caddy-watchdog.sh` restarts the container when Docker reports it unhealthy, driven
+by the systemd timer `caddy-watchdog.timer` every two minutes. If the sites still become
+unreachable while Caddy itself is healthy, the next suspects are the host firewall rewriting
+Docker's NAT rules and the bridge address of the upstream, not the Caddy process.
