@@ -233,8 +233,15 @@ wait two seconds between requests. No announcement was sent.
   present because each law's complete RIS listing was read.
 * Whether days on which provisions only cease to be in force matter for a reader of a given law.
 * The meaning of `9000-01-01` against official RIS documentation.
-* The public server: running container, Caddy configuration, deployment steps. The container was
-  built and checked locally only; the new corpus has not been deployed.
+* Deployment was carried out on 2026-12-26 with the user's approval: image `b40cb0b03694`
+  (`git-for-law:latest`, rollback tag `git-for-law:previous-2026-05-24` kept on the server),
+  uploaded to `root@157.173.123.228` and started with the previous settings (`--network host`,
+  `--restart unless-stopped`). `check_site.py --base https://git-for-law.at --all-versions`
+  passed against the public site (24,651 versions opened), and the browser probe on the live
+  site at 1366 and 390 px showed no page errors, no overflow, no `9000-01-01`; the served
+  JavaScript is the unobfuscated ES modules. The old container was replaced, the old image and
+  its tarball remain on the server for rollback. What remains unverified is anything beyond
+  these checks, including how the site behaves under real user load.
 * Documents RIS corrected after the harvest finished on 2026-12-25 are not covered. The build
   rule handles corrections up to the listing date of each law.
 * Other browsers than Chromium; screen readers.
