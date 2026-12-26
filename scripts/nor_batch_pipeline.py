@@ -37,7 +37,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
-from git_for_law_austria import corpus
+from git_for_law_austria import corpus  # noqa: E402
 from git_for_law_austria.nor_xml import (  # noqa: E402
     NORCache,
     RisDataError,
