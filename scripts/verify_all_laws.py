@@ -1,5 +1,6 @@
 """Comprehensive verification of all laws: section IDs, sr-only, ordering, fallbacks."""
-import json, re
+import json
+import re
 from pathlib import Path
 from collections import Counter, defaultdict
 
@@ -23,10 +24,6 @@ def check_ordering(ids, sections):
         actual = [sid for _, sid in typed]
         for j, (exp, act) in enumerate(zip(sorted_ids, actual)):
             if exp != act:
-                # Check if the expected section exists elsewhere (reordering)
-                # or is missing entirely (repealed section)
-                exp_pos = actual.index(exp) if exp in actual else -1
-                act_pos = sorted_ids.index(act) if act in sorted_ids else -1
                 issues.append({
                     'prefix': prefix,
                     'position': typed[j][0],
@@ -94,7 +91,7 @@ def main():
             ordering_issues.append((d.name, issues, len(ids)))
 
     # Print results
-    print(f"=== VERIFICATION REPORT ===")
+    print("=== VERIFICATION REPORT ===")
     print(f"Total laws: {stats['total']}")
     print(f"Empty: {stats['empty']}")
     print(f"SR-only in IDs: {len(sr_laws)}")
@@ -134,7 +131,7 @@ def main():
 
     # Summary verdict
     ok = len(sr_laws) == 0 and len(fallback_laws) == 0 and real_issues == 0
-    print(f"=== VERDICT ===")
+    print("=== VERDICT ===")
     if ok:
         print("ALL CLEAN - no sr-only, no fallbacks, no real ordering issues")
     else:

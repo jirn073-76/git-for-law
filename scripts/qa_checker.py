@@ -14,7 +14,6 @@ import re
 import subprocess
 import sys
 import time
-import urllib.request
 from pathlib import Path
 from collections import defaultdict
 
@@ -93,7 +92,6 @@ def _check_sections(abbrev: str, sections: list, label: str) -> list:
         return [{"severity": "CRITICAL", "check": f"{label}_empty", "detail": "No sections returned"}]
 
     section_ids = [s["section_id"] for s in sections]
-    bodies = [s.get("body", "") for s in sections]
 
     # Count Section-N and Text IDs
     sn_count = sum(1 for sid in section_ids if sid.startswith("Section-"))
@@ -295,7 +293,7 @@ def main():
 
     # Print critical issues
     if critical_laws:
-        print(f"\nCRITICAL ISSUES:")
+        print("\nCRITICAL ISSUES:")
         for r in critical_laws:
             for issue in r["issues"]:
                 if issue["severity"] == "CRITICAL":
@@ -309,7 +307,7 @@ def main():
                 warn_categories[issue["check"]] += 1
 
     if warn_categories:
-        print(f"\nWARNING categories:")
+        print("\nWARNING categories:")
         for cat, count in sorted(warn_categories.items(), key=lambda x: -x[1]):
             print(f"  {cat}: {count}")
 

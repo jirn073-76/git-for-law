@@ -1,0 +1,11 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        SNAPSHOT_DATE: "2026-12-25"
+    image: git-for-law:latest
+    container_name: git-for-law
+    ports:
+      - "8081:8081"
+    restart: unless-stopped

@@ -1,0 +1,22 @@
+# Only the top-level .git is excluded; the .git directories of the law repositories are the data.
+/.git
+/.worktrees
+/.audit
+/.cache
+/.pytest_tmp
+/.pytest_cache
+/.ruff_cache
+/.venv
+/deploy_merged
+/tests
+/verification
+/docs
+/data/nor_cache
+/data/html_cache
+/data/laws_index.json
+/data/versions_index.json
+/data/manifest.json
+*.tar.gz
+**/__pycache__
+**/*.pyc
+**/node_modules

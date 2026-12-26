@@ -1,31 +1,35 @@
-"""Complete OGD API scanner — exhaustively extract all GSNs by type."""
+"""Complete OGD API scanner: extract all Gesetzesnummern by type.
+
+This sends up to 2,600 requests. RIS requires an announcement by e-mail before such a
+download and permits it only at night, on weekends or on public holidays
+(https://www.ris.bka.gv.at/UI/Ogd.aspx). Requests are two seconds apart.
+
+Usage:
+    python scripts/scan_all_gsns.py --announced
+"""
 
 import json
 import sys
-import time
 from pathlib import Path
 
-import requests
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+
+from git_for_law_austria.ris_client import (  # noqa: E402
+    NotPermittedNow,
+    RisClient,
+    require_permitted_hours,
+)
 
 API_URL = "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht"
-RATE = 0.3
+USER_AGENT = "git-for-law/0.2 (+https://github.com/jirn073-76/git-for-law; d.ramadani@ieee.org)"
+_client = RisClient(USER_AGENT, guard=require_permitted_hours)
 
 
 def fetch_page(typ, page, per_page="OneHundred"):
     """Fetch one page of OGD API results for a given Typ."""
-    body = (
-        f"Applikation=BrKons"
-        f"&Typ={typ}"
-        f"&Seitennummer={page}"
-        f"&DokumenteProSeite={per_page}"
-    )
-    resp = requests.post(
-        API_URL,
-        data=body,
-        headers={"Content-Type": "application/x-www-form-urlencoded"},
-        timeout=30,
-    )
-    resp.raise_for_status()
+    resp = _client.post_form(API_URL, {
+        "Applikation": "BrKons", "Typ": typ, "Seitennummer": str(page), "DokumenteProSeite": per_page,
+    })
     data = resp.json()
     try:
         hits = int(
@@ -64,9 +68,10 @@ def scan_type(typ, total_pages):
     all_gsns = {}
     last_new = 0
     for page in range(1, total_pages + 1):
-        time.sleep(RATE)
         try:
             hits, refs = fetch_page(typ, page)
+        except NotPermittedNow:
+            raise
         except Exception as e:
             print(f"  page {page}: ERROR {e}", flush=True)
             continue
@@ -93,6 +98,10 @@ def scan_type(typ, total_pages):
 
 
 def main():
+    if "--announced" not in sys.argv[1:]:
+        print(__doc__, file=sys.stderr)
+        print("Refusing to start without --announced.", file=sys.stderr)
+        return 2
     types_to_scan = [
         ("BG", 2100),    # ~207,732 hits → ~2078 pages
         ("BVG", 500),    # estimate
@@ -109,7 +118,8 @@ def main():
     out = Path(__file__).resolve().parent.parent / "data" / "law_catalog_complete.json"
     out.write_text(json.dumps(all_catalog, ensure_ascii=False, indent=2))
     print(f"\nSaved {len(all_catalog)} GSNs to {out}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

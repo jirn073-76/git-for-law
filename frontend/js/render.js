@@ -1,425 +1,474 @@
-const Render = {
+/** HTML for every view. All functions return strings; every value from outside goes through esc(). */
 
-  home(laws) {
-    const total = laws.length;
-    const totalCommits = laws.reduce((s, l) => s + (l.versions || 0), 0);
-    const totalSections = laws.reduce((s, l) => s + (l.sections || 0), 0);
+import { diffSection, splitParagraphs } from './diff.js';
 
-    const hs = document.getElementById('header-stats');
-    if (hs) {
-      hs.innerHTML = `<span class="hs-item"><span class="hs-value">${total.toLocaleString()}</span> <span class="hs-label">Rechtstexte</span></span>`
-        + `<span class="hs-sep">·</span>`
-        + `<span class="hs-item"><span class="hs-value">${totalCommits.toLocaleString()}</span> <span class="hs-label">Fassungen</span></span>`
-        + `<span class="hs-sep">·</span>`
-        + `<span class="hs-item"><span class="hs-value">${totalSections.toLocaleString()}</span> <span class="hs-label">Paragrafen</span></span>`;
-    }
+export const LIST_TITLE = 'Bundesvorschriften';
 
-    const currentSort = App._sort || 'alpha';
+const MAX_CHANGED_SHOWN = 8;
+const MAX_MISSING_SHOWN = 10;
 
-    return `
-      <div class="sort-bar">
-        <span class="sort-label">Sortieren nach:</span>
-        <button class="sort-opt${currentSort === 'alpha' ? ' active' : ''}" data-sort="alpha">Name</button>
-        <span class="sort-sep">|</span>
-        <button class="sort-opt${currentSort === 'fassungen' ? ' active' : ''}" data-sort="fassungen">Fassungen</button>
-        <span class="sort-sep">|</span>
-        <button class="sort-opt${currentSort === 'paragraphen' ? ' active' : ''}" data-sort="paragraphen">Paragrafen</button>
+const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+
+/** Escape a value for use in HTML text and in quoted attribute values. */
+export function esc(value) {
+  return value === null || value === undefined
+    ? ''
+    : String(value).replace(/[&<>"']/g, (char) => ENTITIES[char]);
+}
+
+// 'min2' groups from five digits on: 1339, but 23 483.
+const numberFormat = new Intl.NumberFormat('de-AT', { useGrouping: 'min2' });
+const formatNumber = (n) => numberFormat.format(n ?? 0);
+const countOf = (n, one, many) => `${formatNumber(n)} ${n === 1 ? one : many}`;
+const versionCount = (n) => countOf(n, 'Fassung', 'Fassungen');
+const sectionCount = (n) => countOf(n, 'Paragraf', 'Paragrafen');
+
+/** '2026-05-15' -> '15.05.2026' */
+export const formatDate = (iso) => iso.split('-').reverse().join('.');
+
+export const lawUrl = (abbrev) => `/law/${encodeURIComponent(abbrev)}`;
+
+const externalLink = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+
+/* Building blocks */
+
+const heading = (text, extra = '') => `<h1 tabindex="-1">${esc(text)}${extra}</h1>`;
+
+export const loading = () => `
+  <div class="loading" role="status" aria-live="polite">
+    <div class="spinner"></div>
+    <p>Wird geladen …</p>
+  </div>`;
+
+export const loadingPage = (title) => heading(title) + loading();
+
+/** `retry` names what the button reloads: 'page' or 'result'. */
+export const loadError = (retry) => `
+  <div class="error" role="alert">
+    <p>Die Daten konnten nicht geladen werden.</p>
+    <button type="button" class="button" data-retry="${esc(retry)}">Erneut versuchen</button>
+  </div>`;
+
+export const errorMessage = (message) => `<div class="error" role="alert"><p>${esc(message)}</p></div>`;
+
+export const loadErrorPage = (title) => heading(title) + loadError('page');
+
+export const lawMissingPage = (abbrev, message, detail) => `
+  ${heading(abbrev)}
+  <div class="error" role="alert">
+    <p>${esc(message)}</p>
+    ${detail ? `<p class="error-detail">${esc(detail)}</p>` : ''}
+  </div>
+  <p class="page-back"><a href="/" class="back-link">Alle Vorschriften</a></p>`;
+
+export const notFoundPage = () => `
+  <div class="error" role="alert">${heading('Seite nicht gefunden.')}</div>
+  <p class="page-back"><a href="/" class="back-link">Zur Startseite</a></p>`;
+
+const syntheticMark = (law) => (law.synthetic
+  ? '<span class="synthetic-mark" title="Kein offizielles Kurzwort, plausibel ergänzt">*</span>'
+  : '');
+
+/* Header */
+
+export function headerStats(meta) {
+  const { laws, versions, sections } = meta.counts;
+  const item = (name, value, label) => `
+    <span class="hs-item" data-stat="${name}">
+      <span class="hs-value">${esc(value)}</span> <span class="hs-label">${label}</span>
+    </span>`;
+  return [
+    item('laws', formatNumber(laws), 'Vorschriften'),
+    item('versions', formatNumber(versions), 'Fassungen'),
+    item('sections', formatNumber(sections), 'Paragrafen'),
+    `<span class="hs-item" data-stat="snapshot">
+      <span class="hs-label">Datenstand</span> <span class="hs-value">${esc(formatDate(meta.snapshot_date))}</span>
+    </span>`,
+  ].join('<span class="hs-sep" aria-hidden="true">·</span>');
+}
+
+/* List */
+
+const SORT_LABELS = { name: 'Name', versions: 'Fassungen', sections: 'Paragrafen' };
+
+export function listPage(sort) {
+  const buttons = Object.entries(SORT_LABELS).map(([key, label]) => `
+    <button type="button" class="sort-opt" data-sort="${key}" aria-pressed="${key === sort}">${label}</button>`);
+  return `
+    <div class="list-head">
+      ${heading(LIST_TITLE)}
+      <p class="hit-count" id="hit-count" role="status" aria-live="polite"></p>
+      <div class="sort-bar" role="group" aria-labelledby="sort-label">
+        <span class="sort-label" id="sort-label">Sortieren nach:</span>
+        ${buttons.join('<span class="sort-sep" aria-hidden="true">|</span>')}
       </div>
-      <div class="law-grid">
-        ${laws.map(l => this.lawCard(l)).join('')}
-      </div>
-      <p class="site-footer">Keine Gewähr für die Richtigkeit der Daten. Es sind keine Rechtsanspruche ableitbar. Fehler bitte an <a href="mailto:d.ramadani@ieee.org">d.ramadani@ieee.org</a>.</p>`;
-  },
+    </div>
+    <div id="law-list"></div>`;
+}
 
-  lawCard(law) {
-    const abbrev = Render.esc(law.abbrev);
-    const name = Render.esc(law.name || '');
-    const syntheticMark = law.synthetic
-      ? ' <span class="synthetic-mark" title="Kein offizielles Kurzwort - plausibel ergänzt">*</span>'
-      : '';
-    return `
-      <div class="law-card" data-abbrev="${abbrev}">
-        <div class="abbrev">${abbrev}${syntheticMark}</div>
-        ${name ? `<div class="law-name">${name}</div>` : ''}
-        <div class="meta">
-          <span>${law.versions || 0} Fassungen</span>
-          <span>${(law.sections || 0).toLocaleString()} Paragrafen</span>
-        </div>
-      </div>`;
-  },
+export const hitCount = (hits, total, query) => (query
+  ? `${formatNumber(hits)} von ${countOf(total, 'Vorschrift', 'Vorschriften')}`
+  : countOf(total, 'Vorschrift', 'Vorschriften'));
 
-  detail(law) {
-    const abbrev = Render.esc(law.abbrev);
-    const name = Render.esc(law.name || '');
-    const versions = law.versions_list || [];
-    const today = new Date().toISOString().slice(0, 10);
-    const newestEffective = versions.reduce((a, b) => {
-      if (b.fassung_vom > today) return a;
-      if (a.fassung_vom > today) return b;
-      return a.fassung_vom > b.fassung_vom ? a : b;
-    }, versions[0]);
-
-    const syntheticMark = law.synthetic
-      ? ' <span class="synthetic-mark" title="Kein offizielles Kurzwort - plausibel ergänzt">*</span>'
-      : '';
-
-    const sidebar = `
-      <div class="detail-sidebar">
-        <a href="/" class="back-link" data-link>Alle Gesetze</a>
-        <div class="detail-header">
-          <h1>${abbrev}${syntheticMark}</h1>
-          ${name ? `<div class="full-name">${name}</div>` : ''}
-        </div>
-        <div class="sidebar-header">${versions.length} Fassungen</div>
-        <div class="change-graph">
-          ${versions.map((v) => Render.changeNode(v, v.fassung_vom === newestEffective.fassung_vom)).join('')}
-        </div>
-      </div>`;
-
-    const main = `
-      <div class="detail-main">
-        <div class="version-count">
-          Von: <strong>${versions[versions.length - 1]?.fassung_vom || '—'}</strong>
-          &nbsp;Bis: <strong>${newestEffective.fassung_vom}</strong>
-          &nbsp;&middot;&nbsp;${versions.length} Fassungen
-        </div>
-        <div class="diff-controls">
-          <label>Von</label>
-          <select id="diff-from">
-            <option value="">—</option>
-            ${versions.map(v => `<option value="${v.fassung_vom}">${v.fassung_vom}</option>`).join('')}
-          </select>
-          <label>Bis</label>
-          <select id="diff-to">
-            <option value="">—</option>
-            ${versions.map((v) => `<option value="${v.fassung_vom}">${v.fassung_vom}</option>`).join('')}
-          </select>
-          <button id="diff-btn">diff</button>
-        </div>
-        <div id="diff-result">
-          <div class="diff-empty">Zwei Versionen auswählen, um Änderungen anzuzeigen.</div>
-        </div>
-      </div>`;
-
-    return `<div class="detail-page">${sidebar}${main}</div>`;
-  },
-
-  changeNode(version, isLatest) {
-    const date = Render.esc(version.fassung_vom);
-    const aenderung = Render.esc(version.aenderung || '');
-    const sections = version.sections;
-    const changed = version.changed_sections || [];
-    const changedCount = version.changed_count || 0;
-    let html = `<div class="change-node" data-date="${date}" tabindex="0" role="button" aria-label="Fassung vom ${date}${isLatest ? ', aktuell' : ''}">
-      <div class="fassung-date">${date}${isLatest ? '<span class="badge-aktuell">aktuell</span>' : ''}</div>`;
-    if (aenderung) {
-      html += `<div class="bgbl" title="${aenderung}">${aenderung}</div>`;
-    }
-    if (changed.length) {
-      html += `<div class="changed-sections">`;
-      const shown = changed.slice(0, 8);
-      for (const sid of shown) {
-        html += `<span class="cs-tag">${Render.esc(sid)}</span>`;
-      }
-      if (changedCount > 8) {
-        html += `<span class="cs-more">+${changedCount - 8} mehr</span>`;
-      }
-      html += `</div>`;
-    }
-    if (sections) {
-      html += `<div class="sections-count">${sections} Paragrafen</div>`;
-    }
-    html += `</div>`;
-    return html;
-  },
-
-  diffResult(diff) {
-    if (!diff || (!diff.changed_sections || !diff.changed_sections.length) && (!diff.unchanged_sections || !diff.unchanged_sections.length)) {
-      return '<div class="diff-empty">Keine Änderungen.</div>';
-    }
-
-    const changed = diff.changed_sections || [];
-    const unchangedCount = (diff.unchanged_sections || []).length;
-
-    const addedAbsaetze = changed.reduce((n, s) => {
-      if (!s.old_body) return n + Render._absaetze(s.new_body).length;
-      if (!s.new_body) return n;
-      const oa = Render._absaetze(s.old_body);
-      const na = Render._absaetze(s.new_body);
-      let adds = 0;
-      for (const a of na) { if (!oa.includes(a)) adds++; }
-      return n + adds;
-    }, 0);
-    const delAbsaetze = changed.reduce((n, s) => {
-      if (!s.new_body) return n + Render._absaetze(s.old_body).length;
-      if (!s.old_body) return n;
-      const oa = Render._absaetze(s.old_body);
-      const na = Render._absaetze(s.new_body);
-      let dels = 0;
-      for (const a of oa) { if (!na.includes(a)) dels++; }
-      return n + dels;
-    }, 0);
-
-    let html = `<div class="diff-header">
-      diff --git a/${Render.esc(diff.law_abbrev)}/${Render.esc(diff.from_date)} b/${Render.esc(diff.law_abbrev)}/${Render.esc(diff.to_date)}
-    </div>`;
-    html += `<div class="diff-stats">
-      ${changed.length} sections changed, ${addedAbsaetze} insertions(+), ${delAbsaetze} deletions(-)
-    </div>`;
-
-    for (const s of changed) {
-      const heading = Render.esc(s.heading);
-      html += `<div class="diff-section">`;
-      html += `<div class="diff-section-header">@@ ${heading} @@</div>`;
-
-      if (s.old_body && s.new_body) {
-        html += Render._absatzDiff(s.old_body, s.new_body);
-      } else if (s.old_body) {
-        for (const a of Render._absaetze(s.old_body)) {
-          html += `<div class="diff-line diff-line-del">- ${Render.esc(a)}</div>`;
-        }
-      } else if (s.new_body) {
-        for (const a of Render._absaetze(s.new_body)) {
-          html += `<div class="diff-line diff-line-add">+ ${Render.esc(a)}</div>`;
-        }
-      }
-      html += `</div>`;
-    }
-
-    return html;
-  },
-
-  _absaetze(text) {
-    if (!text) return [];
-    return text.split(/(?=\(\d+[a-z]?\))/).filter(p => p.trim()).map(p => p.trim());
-  },
-
-  _absatzDiff(oldBody, newBody) {
-    const oldA = Render._absaetze(oldBody);
-    const newA = Render._absaetze(newBody);
-    const lcs = Render._lcs(oldA, newA);
-
-    let html = '';
-    let oi = 0, ni = 0, li = 0;
-
-    while (oi < oldA.length || ni < newA.length) {
-      if (li < lcs.length && oi < oldA.length && oldA[oi] === lcs[li] &&
-          ni < newA.length && newA[ni] === lcs[li]) {
-        // Matching paragraph — show as context
-        html += `<div class="diff-line diff-line-context">  ${Render.esc(oldA[oi])}</div>`;
-        oi++; ni++; li++;
-      } else if (li < lcs.length && oi < oldA.length && ni < newA.length &&
-                 oldA[oi] !== lcs[li] && newA[ni] !== lcs[li]) {
-        // Both sides differ from next LCS element — modified pair, not independent add/delete
-        html += Render._wordDiffAbsatz(oldA[oi], newA[ni]);
-        oi++; ni++;
-      } else if (li < lcs.length && oi < oldA.length && oldA[oi] !== lcs[li]) {
-        html += `<div class="diff-line diff-line-del">- ${Render.esc(oldA[oi])}</div>`;
-        oi++;
-      } else if (li < lcs.length && ni < newA.length && newA[ni] !== lcs[li]) {
-        html += `<div class="diff-line diff-line-add">+ ${Render.esc(newA[ni])}</div>`;
-        ni++;
-      } else if (oi < oldA.length && ni < newA.length) {
-        // Both remaining — show as modified pair with word diff
-        html += Render._wordDiffAbsatz(oldA[oi], newA[ni]);
-        oi++; ni++;
-      } else if (oi < oldA.length) {
-        html += `<div class="diff-line diff-line-del">- ${Render.esc(oldA[oi])}</div>`;
-        oi++;
-      } else if (ni < newA.length) {
-        html += `<div class="diff-line diff-line-add">+ ${Render.esc(newA[ni])}</div>`;
-        ni++;
-      }
-    }
-
-    return html;
-  },
-
-  _wordDiffAbsatz(oldP, newP) {
-    const oldTokens = oldP.split(/(\s+)/);
-    const newTokens = newP.split(/(\s+)/);
-    const lcs = Render._lcs(oldTokens, newTokens);
-
-    let delHtml = '<div class="diff-line diff-line-del">- ';
-    let addHtml = '<div class="diff-line diff-line-add">+ ';
-    let oi = 0, ni = 0, li = 0;
-    let hasDel = false, hasAdd = false;
-
-    while (oi < oldTokens.length || ni < newTokens.length) {
-      if (li < lcs.length && oi < oldTokens.length && oldTokens[oi] === lcs[li] &&
-          ni < newTokens.length && newTokens[ni] === lcs[li]) {
-        delHtml += Render.esc(lcs[li]);
-        addHtml += Render.esc(lcs[li]);
-        oi++; ni++; li++;
-      } else if (li < lcs.length && oi < oldTokens.length && oldTokens[oi] !== lcs[li]) {
-        delHtml += `<span class="diff-word-del">${Render.esc(oldTokens[oi])}</span>`;
-        hasDel = true;
-        oi++;
-      } else if (li < lcs.length && ni < newTokens.length && newTokens[ni] !== lcs[li]) {
-        addHtml += `<span class="diff-word-add">${Render.esc(newTokens[ni])}</span>`;
-        hasAdd = true;
-        ni++;
-      } else if (oi < oldTokens.length) {
-        delHtml += `<span class="diff-word-del">${Render.esc(oldTokens[oi])}</span>`;
-        hasDel = true;
-        oi++;
-      } else if (ni < newTokens.length) {
-        addHtml += `<span class="diff-word-add">${Render.esc(newTokens[ni])}</span>`;
-        hasAdd = true;
-        ni++;
-      }
-    }
-    delHtml += '</div>';
-    addHtml += '</div>';
-    return (hasDel ? delHtml : '') + (hasAdd ? addHtml : '');
-  },
-
-  _lcs(a, b) {
-    const m = a.length, n = b.length;
-    const dp = new Array(m + 1);
-    for (let i = 0; i <= m; i++) { dp[i] = new Uint32Array(n + 1); }
-    for (let i = 1; i <= m; i++) {
-      for (let j = 1; j <= n; j++) {
-        if (a[i - 1] === b[j - 1]) {
-          dp[i][j] = dp[i - 1][j - 1] + 1;
-        } else {
-          dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
-        }
-      }
-    }
-    const result = [];
-    let i = m, j = n;
-    while (i > 0 && j > 0) {
-      if (a[i - 1] === b[j - 1]) { result.unshift(a[i - 1]); i--; j--; }
-      else if (dp[i - 1][j] > dp[i][j - 1]) { i--; }
-      else { j--; }
-    }
-    return result;
-  },
-
-  diffLoading() {
-    return '<div class="loading"><div class="spinner"></div><div style="margin-top:0.5rem">diff wird berechnet ...</div></div>';
-  },
-
-  diffError(msg) {
-    return `<div class="diff-empty" style="color:var(--red)">${Render.esc(msg)}</div>`;
-  },
-
-  diffEmpty() {
-    return '<div class="diff-empty">Zwei Versionen auswählen, um Änderungen anzuzeigen.</div>';
-  },
-
-  stammfassung(sections, date, abbrev) {
-    let options = '';
-    for (const s of sections) {
-      const id = Render.esc(s.section_id);
-      const heading = Render.esc(s.heading || id);
-      options += `<option value="sf-${id}">${heading}</option>`;
-    }
-    let html = `<div class="stammfassung">
-      <div class="stammfassung-header">
-        ${Render.esc(abbrev)} — Fassung vom ${Render.esc(date)}
-        <div class="sf-jump">
-          <label for="sf-jump-select">§&nbsp;</label>
-          <select id="sf-jump-select" onchange="document.getElementById(this.value)?.scrollIntoView({block:'start'})">
-            <option value="">—</option>
-            ${options}
-          </select>
-          <span class="sf-section-count">${sections.length} Paragrafen</span>
-        </div>
-      </div>`;
-    for (const s of sections) {
-      const id = Render.esc(s.section_id);
-      const heading = Render.esc(s.heading || '');
-      html += `<div class="sf-section" id="sf-${id}">
-        <div class="sf-heading">${heading || id}</div>`;
-      if (s.body) {
-        const absaetze = Render._absaetze(s.body);
-        for (const a of absaetze) {
-          html += `<div class="sf-absatz">${Render.esc(a)}</div>`;
-        }
-      }
-      html += `</div>`;
-    }
-    html += `</div>`;
-    return html;
-  },
-
-  loading() {
-    return '<div class="loading"><div class="spinner"></div></div>';
-  },
-
-  error(msg) {
-    return `<div class="error">${Render.esc(msg)}</div>`;
-  },
-
-  impressum() {
-    return `
-      <div class="impressum">
-        <h1>Impressum & Danksagung</h1>
-
-        <section class="impressum-section">
-          <h2>Datenquelle</h2>
-          <p>
-            Die Rechtsdaten werden von der österreichischen Bundesregierung über die
-            <a href="https://data.bka.gv.at/ris/api/v2.6/Bundesrecht" target="_blank" rel="noopener">OGD-Schnittstelle des RIS</a>
-            (Rechtsinformationssystem des Bundes) bereitgestellt und sind lizenziert unter
-            <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">Creative Commons Namensnennung 4.0 International (CC BY 4.0)</a>.
-          </p>
-          <p class="impressum-attribution">
-            Datenquelle: Bundeskanzleramt — RIS/OGD · CC BY 4.0
-          </p>
-          <p class="impressum-disclaimer">
-            Aus der Verwendung der hier abgerufenen Informationen und Schnittstellen
-            können keinerlei Rechtsansprüche abgeleitet werden.
-          </p>
-        </section>
-
-        <section class="impressum-section">
-          <h2>Weshalb das Ganze?</h2>
-          <p>
-            In der Software Entwicklung wird, aus gutem Grund, immer klar dokumentiert welcher Entwickler weshalb eine 
-            gewisse Änderung durchgeführt hat. Diese Dokumentation passiert in Form einer sogenannten "Commit Message" - man sieht 
-            zu jeder Zeile Code die gesamte Änderungshistorie, d. h. wieso und durch wen Änderungen durchgeführt wurden. 
-          </p>
-          <p>
-            Beim Besuch einer juristischen Vorlesung kam mir der Gedanke, dass dieses Konzept 
-            auch für unsere Rechtstexte sympathisch wäre. Deshalb habe ich Git for Law Austria gebaut, jede Fassung eines Gesetzes
-            ist hier wie ein Commit dargestellt. 
-          </p>
-          <p>
-            Die Autoren des Commits wären in dieser Analogie die entsprechenden Verwaltungslegisten / Abgeordnete (Abänderungsanträge) / etc., 
-            die "Commit Messages" wären z. B. die Erwägungsgründe. Das sind alles jedoch Daten, die in einer strukturierten bzw. leicht maschinenlesbaren Form (noch) nicht vorliegen.  
-          </p>
-          <p>
-            Es handelt sich hierbei also um ein persönliches Experiment an der Schnittstelle
-            zwischen Recht und Technik.
-          </p>
-          <p>
-            Der Datenbestand ist eingefroren mit Stand <strong>15. Mai 2026</strong>.
-            Spätere Gesetzesänderungen sind nicht enthalten.
-          </p>
-        </section>
-
-        <section class="impressum-section">
-          <h2>Offenlegung gemäß §&nbsp;25 Mediengesetz</h2>
-          <p>
-            <strong>Verantwortlicher:</strong><br>
-            Ing. Dionis Ramadani, BSc MSc LL.M.<br>
-            <a href="mailto:d.ramadani@ieee.org">d.ramadani@ieee.org</a>
-          </p>
-        </section>
-
-        <p class="impressum-back">
-          <a href="/" data-link>← Zurück</a>
-        </p>
-      </div>`;
-  },
-
-  esc(str) {
-    if (!str) return '';
-    const div = document.createElement('div');
-    div.appendChild(document.createTextNode(str));
-    return div.innerHTML;
+export function lawList(laws, query) {
+  if (!laws.length) {
+    return `<p class="notice">${query
+      ? `Keine Vorschrift gefunden für „${esc(query)}“.`
+      : 'Der Datenbestand enthält keine Vorschriften.'}</p>`;
   }
+  return `<ul class="law-grid">${laws.map(lawCard).join('')}</ul>`;
+}
+
+const lawCard = (law) => `
+  <li>
+    <a class="law-card" href="${esc(lawUrl(law.abbrev))}">
+      <span class="abbrev">${esc(law.abbrev)}${syntheticMark(law)}</span>
+      ${law.name ? `<span class="law-name" title="${esc(law.name)}">${esc(law.name)}</span>` : ''}
+      <span class="meta">
+        <span class="card-versions">${versionCount(law.versions)}</span>
+        <span class="card-sections">${sectionCount(law.sections)}</span>
+        ${law.completeness === 'incomplete'
+          ? '<span class="card-incomplete" title="Versionsgeschichte unvollständig">unvollständig</span>'
+          : ''}
+      </span>
+    </a>
+  </li>`;
+
+/* Detail */
+
+const isUndetermined = (version) => version.status === 'undetermined';
+
+const dateLabel = (version) => (isUndetermined(version) ? 'Inkrafttreten offen' : version.fassung_vom);
+
+const versionTitle = (version) => (isUndetermined(version)
+  ? 'Fassung, Inkrafttreten offen'
+  : `Fassung vom ${version.fassung_vom}`);
+
+function badge(version, snapshot) {
+  switch (version.status) {
+    case 'latest_at_snapshot':
+      return `<span class="badge" title="Jüngste Fassung im Datenbestand">Stand ${esc(formatDate(snapshot))}</span>
+        <span class="sr-only">(Jüngste Fassung im Datenbestand)</span>`;
+    case 'future':
+      return '<span class="badge">künftig</span>';
+    default:
+      return '';
+  }
+}
+
+export function detailPage(law, snapshot) {
+  const versions = law.versions_list ?? [];
+  return `
+    <div class="detail-page">
+      <div class="detail-sidebar">
+        <a href="/" class="back-link">Alle Vorschriften</a>
+        <div class="detail-header">
+          ${heading(law.abbrev, syntheticMark(law))}
+          ${law.name ? `<p class="full-name">${esc(law.name)}</p>` : ''}
+          ${law.synthetic ? '<p class="synthetic-note">* Kein offizielles Kurzwort, plausibel ergänzt</p>' : ''}
+        </div>
+        ${versions.length ? timeline(versions, snapshot) : ''}
+      </div>
+      <div class="detail-main">
+        ${completenessNote(law)}
+        ${versions.length
+          ? `${versionRange(law, versions)}${versionSelects(versions)}<div id="result" tabindex="-1"></div>`
+          : '<p class="notice">Für diese Vorschrift sind keine Fassungen gespeichert.</p>'}
+      </div>
+    </div>`;
+}
+
+const timeline = (versions, snapshot) => `
+  <h2 class="sidebar-header" id="timeline-title">${versionCount(versions.length)}</h2>
+  <p class="sidebar-hint">Klick zeigt den Text einer Fassung. Vergleich: Umschalt+Klick oder Von/Bis.</p>
+  <div class="timeline-scroll">
+    <ol class="change-graph" aria-labelledby="timeline-title">
+      ${versions.map((version) => `<li>${versionButton(version, snapshot)}</li>`).join('')}
+    </ol>
+  </div>`;
+
+function versionButton(version, snapshot) {
+  const labels = (version.changed_sections ?? []).slice(0, MAX_CHANGED_SHOWN);
+  const more = (version.changed_count ?? 0) - labels.length;
+  const changed = labels.length ? `
+    <span class="changed-sections">
+      <span class="sr-only">Geändert:</span>
+      ${labels.map((label) => `<span class="cs-tag">${esc(label)}</span>`).join(' ')}
+      ${more > 0 ? `<span class="cs-more">+${formatNumber(more)} mehr</span>` : ''}
+    </span>` : '';
+  return `
+    <button type="button" class="change-node" data-date="${esc(version.fassung_vom)}" aria-pressed="false">
+      <span class="fassung-date">${esc(dateLabel(version))} ${badge(version, snapshot)}</span>
+      ${version.aenderung ? `<span class="bgbl">${esc(version.aenderung)}</span>` : ''}
+      ${changed}
+      <span class="sections-count">${sectionCount(version.sections)}</span>
+    </button>`;
+}
+
+const EVIDENCE = {
+  ris_listing: ' laut Abgleich mit dem RIS',
+  second_harvest: ' laut einem zweiten Datenabzug',
 };
+
+function completenessNote(law) {
+  if (law.completeness === 'complete') {
+    return '<p class="completeness-note">Fassungsdaten mit dem RIS abgeglichen</p>';
+  }
+  if (law.completeness !== 'incomplete') {
+    return '<p class="completeness-note">Fassungsdaten nicht mit dem RIS abgeglichen</p>';
+  }
+  const missing = law.missing_versions ?? [];
+  const more = missing.length - MAX_MISSING_SHOWN;
+  return `
+    <div class="incomplete-note" role="note">
+      <p><strong>Versionsgeschichte unvollständig: ${versionCount(missing.length)}
+        ${missing.length === 1 ? 'fehlt' : 'fehlen'}</strong>${EVIDENCE[law.completeness_evidence] ?? ''}.</p>
+      <p>Nicht enthalten: ${missing.slice(0, MAX_MISSING_SHOWN).map(esc).join(', ')}${more > 0
+        ? ` und ${formatNumber(more)} weitere` : ''}</p>
+    </div>`;
+}
+
+function versionRange(law, versions) {
+  const oldest = dateLabel(versions.at(-1));
+  const newest = law.newest_fassung_vom ?? dateLabel(versions[0]);
+  return `
+    <p class="version-count">
+      Älteste: <strong>${esc(oldest)}</strong> · Neueste: <strong>${esc(newest)}</strong> · ${versionCount(versions.length)}
+    </p>`;
+}
+
+const OPTION_SUFFIX = { latest_at_snapshot: ' (Stand)', future: ' (künftig)' };
+
+function versionSelects(versions) {
+  const options = versions.map((version) => {
+    const label = dateLabel(version) + (OPTION_SUFFIX[version.status] ?? '');
+    return `<option value="${esc(version.fassung_vom)}">${esc(label)}</option>`;
+  }).join('');
+  const select = (id, label) => `
+    <span class="control">
+      <label for="${id}">${label}</label>
+      <select id="${id}"><option value="">—</option>${options}</select>
+    </span>`;
+  return `
+    <div class="diff-controls" role="group" aria-label="Fassungen vergleichen">
+      ${select('diff-from', 'Von')}
+      ${select('diff-to', 'Bis')}
+    </div>`;
+}
+
+export const nothingSelected = () => '<p class="notice">Eine Fassung oder zwei Fassungen zum Vergleich auswählen.</p>';
+
+const risUrl = (gsn, date) => 'https://www.ris.bka.gv.at/GeltendeFassung.wxe'
+  + `?Abfrage=Bundesnormen&Gesetzesnummer=${encodeURIComponent(gsn)}&FassungVom=${encodeURIComponent(date)}`;
+
+export function fassung(law, version, sections) {
+  const options = sections.map((section, i) => `<option value="section-${i}">${esc(section.heading)}</option>`);
+  return `
+    <div class="fassung-header">
+      <h2>${esc(law.abbrev)}: ${esc(versionTitle(version))}</h2>
+      ${law.gsn && !isUndetermined(version)
+        ? externalLink(risUrl(law.gsn, version.fassung_vom), 'Diese Fassung im RIS') : ''}
+      <span class="jump">
+        <label for="jump-select">Springe zu</label>
+        <select id="jump-select"><option value="">—</option>${options.join('')}</select>
+        <span class="section-count">${sectionCount(sections.length)}</span>
+      </span>
+    </div>
+    ${sections.map(sectionText).join('') || '<p class="notice">Für diese Fassung ist kein Text gespeichert.</p>'}`;
+}
+
+const sectionText = (section, i) => `
+  <section class="law-section" id="section-${i}">
+    <h3>${esc(section.heading)}</h3>
+    ${section.blocks?.length
+      ? section.blocks.map(sectionBlock).join('')
+      : splitParagraphs(section.body).map((text) => `<p class="absatz">${esc(text)}</p>`).join('')}
+  </section>`;
+
+function sectionBlock(block) {
+  if (block.type === 'table') return tableBlock(block);
+  if (block.type === 'list') {
+    return (block.items || []).map((item) => {
+      const symbol = item.symbol ? `${item.symbol} ` : '';
+      return `<p class="absatz">${esc(symbol + (item.text || ''))}</p>`;
+    }).join('');
+  }
+  return `<p class="absatz">${esc(block.text || '')}</p>`;
+}
+
+function tableBlock(block) {
+  const rows = block.rows || [];
+  // A first row with a colspan is a grouped header, and the row below it belongs to the header too.
+  const headCount = rows[0]?.some((cell) => (cell.colspan || 1) > 1) ? 2 : 1;
+  const cell = (c, tag) => {
+    // Numbers must not break across lines; the wrapper scrolls instead.
+    const cls = /^[\d.,\s-]+$/.test(c.text) ? ' class="num"' : '';
+    return `<${tag}${cls} colspan="${c.colspan || 1}" rowspan="${c.rowspan || 1}">${esc(c.text)}</${tag}>`;
+  };
+  const header = rows.slice(0, headCount)
+    .map((row) => `<tr>${row.map((c) => cell(c, 'th')).join('')}</tr>`).join('');
+  const body = rows.slice(headCount)
+    .map((row) => `<tr>${row.map((c) => cell(c, 'td')).join('')}</tr>`).join('');
+  return `<div class="table-wrap"><table class="law-table"><thead>${header}</thead><tbody>${body}</tbody></table></div>`;
+}
+
+/* Diff */
+
+const CHANGE_LABELS = { added: 'hinzugefügt', removed: 'entfernt', modified: 'geändert' };
+const LINE_PREFIX = { same: ' ', removed: '-', added: '+' };
+const WORD_TAG = { removed: 'del', added: 'ins' };
+
+export function diff(law, from, to, changedSections) {
+  const sections = changedSections.map((section) => ({
+    ...section,
+    lines: diffSection(section.old_body, section.new_body),
+  }));
+  const countLines = (type) => sections.reduce(
+    (sum, { lines }) => sum + lines.filter((line) => line.type === type).length, 0);
+
+  const header = `
+    <div class="fassung-header">
+      <h2>${esc(law.abbrev)}: Vergleich ${esc(dateLabel(from))} → ${esc(dateLabel(to))}</h2>
+    </div>`;
+  if (!sections.length) {
+    return `${header}<p class="notice">Keine Unterschiede zwischen diesen Fassungen.</p>`;
+  }
+  return `
+    ${header}
+    <p class="diff-stats">${sectionCount(sections.length)} geändert,
+      ${countOf(countLines('added'), 'Absatz', 'Absätze')} hinzugefügt,
+      ${formatNumber(countLines('removed'))} entfernt</p>
+    ${sections.map(diffSectionBlock).join('')}`;
+}
+
+const diffSectionBlock = ({ heading: title, change, lines }) => `
+  <section class="diff-section">
+    <h3>@@ ${esc(title)} @@ <span class="change-label">${CHANGE_LABELS[change] ?? ''}</span></h3>
+    ${lines.map(diffLine).join('')}
+  </section>`;
+
+function diffLine({ type, parts }) {
+  const tag = WORD_TAG[type];
+  const text = parts.map((part) => (part.changed ? `<${tag}>${esc(part.text)}</${tag}>` : esc(part.text))).join('');
+  return `<div class="diff-line diff-line-${type}">${LINE_PREFIX[type]} ${text}</div>`;
+}
+
+/* Impressum */
+
+const EXCLUSION_REASONS = {
+  no_repository: 'keine lesbaren Daten',
+  no_versions: 'keine lesbaren Daten',
+  unreadable_version: 'keine lesbaren Daten',
+  truncated: 'jüngste Fassungen fehlen',
+};
+
+/** The part of the Impressum that depends on /api/meta. */
+export function dataStatus(meta) {
+  const { counts, excluded = [] } = meta;
+  const { complete, incomplete, unchecked } = counts.completeness;
+  const excludedItems = excluded.map((law) => `
+    <li><strong>${esc(law.abbrev)}</strong>${law.name ? ` ${esc(law.name)}` : ''}:
+      ${EXCLUSION_REASONS[law.reason] ?? 'nicht verfügbar'}</li>`);
+  return `
+    <p>Datenstand: <strong>${esc(formatDate(meta.snapshot_date))}</strong>.
+      Spätere Änderungen sind nicht enthalten. Ob eine Vorschrift am Stichtag noch in Kraft war,
+      geht aus den Daten nicht hervor.</p>
+    <p>Enthalten: ${countOf(counts.laws, 'Vorschrift', 'Vorschriften')} mit ${versionCount(counts.versions)}.</p>
+    <p>Abgleich der Fassungsdaten:</p>
+    <ul>
+      <li>mit dem RIS abgeglichen: ${formatNumber(complete)}</li>
+      <li>Versionsgeschichte unvollständig: ${formatNumber(incomplete)}</li>
+      <li>nicht mit dem RIS abgeglichen: ${formatNumber(unchecked)}</li>
+    </ul>
+    <p>Nicht in den Datenbestand aufgenommen: ${countOf(counts.excluded, 'Vorschrift', 'Vorschriften')}.</p>
+    ${excluded.length ? `
+      <details>
+        <summary>Liste der nicht aufgenommenen Vorschriften</summary>
+        <ul>${excludedItems.join('')}</ul>
+      </details>` : ''}`;
+}
+
+export const impressumPage = () => `
+  <div class="impressum">
+    ${heading('Impressum')}
+
+    <section>
+      <h2>Datenquelle und Lizenz</h2>
+      <p>
+        Die Texte stammen aus der Anwendung „Bundesrecht konsolidiert“ des
+        ${externalLink('https://www.ris.bka.gv.at/', 'RIS (Rechtsinformationssystem des Bundes)')},
+        herausgegeben vom Bundeskanzleramt der Republik Österreich. Sie wurden über die
+        ${externalLink('https://data.bka.gv.at/ris/api/v2.6/Bundesrecht', 'RIS-OGD-Schnittstelle')}
+        abgerufen und werden unter
+        ${externalLink('https://creativecommons.org/licenses/by/4.0/deed.de',
+          'Creative Commons Namensnennung 4.0 International (CC BY 4.0)')}
+        verwendet.
+      </p>
+      <p class="attribution">Datenquelle: RIS – Rechtsinformationssystem des Bundes, Bundeskanzleramt, CC BY 4.0</p>
+      <p>
+        Die Texte wurden maschinell aus den RIS-Dokumenten ausgelesen, in Paragrafen zerlegt und je Fassung
+        gespeichert. Dabei entstehen Fehler.
+      </p>
+      <p>
+        Die hier gezeigten Fassungen sind nicht authentisch. Rechtlich verbindlich ist ausschließlich der
+        Wortlaut in den authentischen Anwendungen des RIS, etwa „Bundesgesetzblatt authentisch“. Keine Gewähr
+        für Richtigkeit, Aktualität und Vollständigkeit; aus den Informationen können keine Rechtsansprüche
+        abgeleitet werden.
+      </p>
+    </section>
+
+    <section>
+      <h2>Bekannte Einschränkungen</h2>
+      <ul>
+        <li>Tabellen innerhalb von Bestimmungen fehlen.</li>
+        <li>Gelten mehrere gleich bezeichnete Bestimmungen nebeneinander (etwa Übergangsartikel mehrerer
+          Novellen), ist nur eine davon enthalten.</li>
+        <li>Abschnitts- und Paragrafenüberschriften sind teilweise zu einer Zeile zusammengezogen.</li>
+        <li>Eine Fassung entsteht nur an Tagen, an denen eine Bestimmung in Kraft tritt. Tritt eine Bestimmung
+          bloß außer Kraft, zeigt sich das erst in der nächsten Fassung.</li>
+        <li>Die Zeile unter dem Datum einer Fassung ist das RIS-Feld „Kundmachungsorgan“ einer an diesem Tag
+          in Kraft getretenen Bestimmung, nicht notwendig die Novelle, die alle Änderungen bewirkt hat.</li>
+        <li>Nur für einen Teil der Vorschriften ist geprüft, ob alle im RIS dokumentierten Fassungen
+          enthalten sind (siehe Datenstand).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Datenstand</h2>
+      <div id="data-status">${loading()}</div>
+    </section>
+
+    <section>
+      <h2>Weshalb das Ganze?</h2>
+      <p>
+        In der Software Entwicklung wird, aus gutem Grund, immer klar dokumentiert welcher Entwickler weshalb eine
+        gewisse Änderung durchgeführt hat. Diese Dokumentation passiert in Form einer sogenannten "Commit Message" - man sieht
+        zu jeder Zeile Code die gesamte Änderungshistorie, d. h. wieso und durch wen Änderungen durchgeführt wurden.
+      </p>
+      <p>
+        Beim Besuch einer juristischen Vorlesung kam mir der Gedanke, dass dieses Konzept
+        auch für unsere Rechtstexte sympathisch wäre. Deshalb habe ich Git for Law Austria gebaut, jede Fassung eines Gesetzes
+        ist hier wie ein Commit dargestellt.
+      </p>
+      <p>
+        Die Autoren des Commits wären in dieser Analogie die entsprechenden Verwaltungslegisten / Abgeordnete (Abänderungsanträge) / etc.,
+        die "Commit Messages" wären z. B. die Erwägungsgründe. Das sind alles jedoch Daten, die in einer strukturierten bzw. leicht maschinenlesbaren Form (noch) nicht vorliegen.
+      </p>
+      <p>
+        Es handelt sich hierbei also um ein persönliches Experiment an der Schnittstelle
+        zwischen Recht und Technik.
+      </p>
+      <p>Quellcode: <a href="https://github.com/jirn073-76/git-for-law" target="_blank" rel="noopener">https://github.com/jirn073-76/git-for-law</a> (AGPL-3.0)</p>
+    </section>
+
+    <section>
+      <h2>Offenlegung gemäß §&nbsp;25 Mediengesetz</h2>
+      <p>
+        <strong>Verantwortlicher:</strong><br>
+        Ing. Dionis Ramadani, BSc MSc LL.M.<br>
+        <a href="mailto:d.ramadani@ieee.org">d.ramadani@ieee.org</a>
+      </p>
+    </section>
+
+    <p class="page-back"><a href="/" class="back-link">Alle Vorschriften</a></p>
+  </div>`;

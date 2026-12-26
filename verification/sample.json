@@ -1,0 +1,87 @@
+{
+  "frozen_at": "2026-12-25",
+  "frozen_before": "any comparison against RIS was run",
+  "population": {
+    "source": "GET https://git-for-law.at/api/laws on 2026-12-25",
+    "sha256": "ce8d743866611faa83a726e9849c6ed18b708804bf117eea7f9213870ed23338",
+    "entries": 1357
+  },
+  "strata": {
+    "fixed": {
+      "reason": "named in the task",
+      "laws": [
+        "ABGB",
+        "B-VG",
+        "DSG",
+        "IFG",
+        "StGB"
+      ]
+    },
+    "affected": {
+      "reason": "all 14 index entries with versions == 0 on 2026-12-25, plus VStG 1950 (index entry without usable repository in the hosted image)",
+      "laws": [
+        "AVO Verkehr 2017",
+        "BBT AG – Gesetz",
+        "BFRG 2009 bis 2012",
+        "BFRG 2010 bis 2013",
+        "BFRG 2014 - 2017",
+        "BFRG 2015 - 2018",
+        "BFRG 2017 – 2020",
+        "BFRG 2018 – 2021",
+        "BFRG 2019 – 2022",
+        "BVwG PauschGebV Vergabe 2018",
+        "DVPV BMLV 2023",
+        "EKEG (GIRÄG 2003)",
+        "GeV der VA 2025",
+        "W. Sch. G.",
+        "VStG 1950"
+      ]
+    },
+    "random": {
+      "reason": "simple random sample without replacement from the remaining population",
+      "seed": "git-for-law-verification-2026-12-25",
+      "method": "random.Random(seed).sample(sorted(population minus fixed minus affected), 30)",
+      "pool_size": 1337,
+      "laws": [
+        "AZV",
+        "AnmG",
+        "ArtHG",
+        "BLVG",
+        "BSchEG",
+        "BeFG",
+        "C-HG",
+        "ESchV",
+        "EZA-G",
+        "FAG 1985",
+        "FLAG",
+        "FSVG",
+        "GewO 1973",
+        "HDG 1994",
+        "HG",
+        "JBA-G",
+        "KatFG 1996",
+        "MSVAG",
+        "MilBFG 2004",
+        "PMG",
+        "PRIKRAF-G",
+        "Patent-ÜG. 1950",
+        "RKG",
+        "SaatG 1997",
+        "StVO 1960",
+        "UEZG",
+        "UHG",
+        "UStG 1972",
+        "WucherG",
+        "ÖAWG"
+      ]
+    }
+  },
+  "per_law_selection_rules": {
+    "dates_checked": "all version dates (set comparison against RIS)",
+    "dates_for_section_counts": "oldest stored date, newest stored date not after the snapshot date, and one date drawn with random.Random(seed + '|' + abbrev).choice from the remaining stored dates (if any)",
+    "sections_for_wording": "per checked date: 3 sections drawn with random.Random(seed + '|' + abbrev + '|' + date).sample from the sorted RIS document list (all if fewer than 3)",
+    "diff_pair": "the two newest stored dates not after the snapshot date (skipped if the law has one version)"
+  },
+  "untouched_pool": "the 1307 population entries not listed above stay unsampled for a possible second round",
+  "size_rule": "sample sizes fixed here; not to be enlarged or re-drawn after results are known"
+}
