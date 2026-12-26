@@ -743,7 +743,6 @@ class TestUndatedDocuments:
         items = pipeline.fetch_ogd_metadata(GSN, FakeClient(docs))
         assert "NOR10000009" in {r["nor_id"] for r in pipeline.in_force_on(items, "2010-01-01")}
         assert "NOR10000009" not in {r["nor_id"] for r in pipeline.in_force_on(items, "2013-08-07")}
-        assert pipeline.process_law(GSN, "B-VG", FakeClient(docs), paths=paths_factory())["status"] == "ok" if False else True
 
     def test_law_with_an_undated_document_keeps_its_section(self, paths):
         docs = [*BVG, doc("NOR10000009", "§ 32", "", "2013-08-06")]
