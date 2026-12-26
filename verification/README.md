@@ -233,6 +233,12 @@ wait two seconds between requests. No announcement was sent.
   present because each law's complete RIS listing was read.
 * Whether days on which provisions only cease to be in force matter for a reader of a given law.
 * The meaning of `9000-01-01` against official RIS documentation.
+* Table rendering follow-up on 2026-12-26: RIS marks grouped table headers with colspan/rowspan,
+  which the parser had discarded, so tables read as pipe-joined lines. The parser now stores cells
+  with their spans, the sections endpoint returns the structured `blocks`, and the frontend renders
+  real HTML tables. The 247 laws containing tables were rebuilt from the cache, all tests pass
+  (including table rendering in the browser), `check_site.py --all-versions` passed again locally
+  and publicly after the redeploy, and the BFRG 2026-2029 table was inspected on the live site.
 * Deployment was carried out on 2026-12-26 with the user's approval: image `b40cb0b03694`
   (`git-for-law:latest`, rollback tag `git-for-law:previous-2026-05-24` kept on the server),
   uploaded to `root@157.173.123.228` and started with the previous settings (`--network host`,

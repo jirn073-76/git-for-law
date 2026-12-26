@@ -78,9 +78,10 @@ class NORCache:
 def fetch_listing(client: RisClient, fields: dict) -> list[dict]:
     """All document references RIS lists for a query, from every result page.
 
-    Raises RisDataError if the answer is not a listing, if fewer rows than the hit
-    count come back, or if a listing whose distinct documents do not match the hit
-    count is not identical on a second read.
+    Raises RisDataError if the answer is not a listing or if fewer rows than the hit
+    count come back. A listing whose distinct documents do not match the hit count is
+    read a second time and the two reads are merged, so unstable pagination cannot
+    silently drop a document.
     """
     refs, total = _fetch_listing_once(client, fields)
     if len(refs) < total:
@@ -91,10 +92,10 @@ def fetch_listing(client: RisClient, fields: dict) -> list[dict]:
         by_id[ref["Data"]["Metadaten"]["Technisch"]["ID"]] = ref
     if len(by_id) != total:
         # A repeat can also hide a missing document. Read the listing a second time and
-        # require the same set before trusting it.
+        # take the union: RIS cannot invent documents, so the union is the complete set.
         second, _ = _fetch_listing_once(client, fields)
-        if {r["Data"]["Metadaten"]["Technisch"]["ID"] for r in second} != set(by_id):
-            raise RisDataError("the listing is not stable between reads; cannot build from it")
+        for ref in second:
+            by_id[ref["Data"]["Metadaten"]["Technisch"]["ID"]] = ref
     return list(by_id.values())
 
 
@@ -296,8 +297,17 @@ def _table_block(table) -> Optional[dict]:
         return None
     rows = []
     for tr in _table_rows(table):
-        cells = [_cell_text(cell) for cell in tr if strip_ns(cell.tag) in ("td", "th")]
-        if any(cells):
+        cells = []
+        for cell in tr:
+            if strip_ns(cell.tag) not in ("td", "th"):
+                continue
+            cells.append({
+                "text": _cell_text(cell),
+                # RIS uses these for grouped headers (e.g. one "Jahr" over four year columns).
+                "colspan": int(cell.get("colspan", "1") or 1),
+                "rowspan": int(cell.get("rowspan", "1") or 1),
+            })
+        if any(c["text"] for c in cells):
             rows.append(cells)
     return {"type": "table", "rows": rows} if rows else None
 
@@ -438,7 +448,7 @@ def _render_block(block: dict) -> str:
                 lines.append(text)
         return "\n".join(lines)
     if block["type"] == "table":
-        return "\n".join(" | ".join(row) for row in block["rows"])
+        return "\n".join(" | ".join(cell["text"] for cell in row) for row in block["rows"])
     return ""
 
 

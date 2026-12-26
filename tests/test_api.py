@@ -267,3 +267,12 @@ def test_server_refuses_index_files_of_different_builds(data_copy):
     path.write_text(json.dumps(versions))
     with pytest.raises(StaleIndexError, match="versions_index.json does not belong"):
         create_app(data_copy)
+
+
+def test_sections_expose_table_blocks_with_spans(client):
+    sections = client.get("/api/laws/ABGB/sections", params={"date": "2026-01-01"}).json()
+    table = next(b for s in sections for b in s["blocks"] if b["type"] == "table")
+    assert table["rows"][0][1] == {"text": "Jahr", "colspan": 3, "rowspan": 1}
+    assert sections[2]["body"].startswith("Text 3")
+    # The blocks must not repeat the label either.
+    assert sections[2]["blocks"][0]["text"] == "Text 3"

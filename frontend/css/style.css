@@ -762,3 +762,31 @@ main > .loading, #result > .loading { min-height: 100vh; }
     scroll-behavior: auto !important;
   }
 }
+
+/* Tables inside provisions (e.g. the BFRG expenditure ceilings) */
+.table-wrap {
+  overflow-x: auto;
+  margin: 0.5rem 0 1rem;
+}
+.law-table {
+  border-collapse: collapse;
+  font-size: 0.9em;
+  min-width: 40%;
+}
+.law-table th,
+.law-table td {
+  border: 1px solid var(--border);
+  padding: 0.2rem 0.45rem;
+  vertical-align: top;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: normal;
+}
+.law-table .num {
+  white-space: nowrap;
+  text-align: right;
+}
+.law-table thead th {
+  background: var(--bg-alt);
+  font-weight: 600;
+}

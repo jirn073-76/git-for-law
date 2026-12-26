@@ -219,6 +219,7 @@ def create_app(data_dir: Path | None = None, laws_dir: Path | None = None) -> Fa
                 "section_id": key,
                 "heading": corpus.display_heading(key, sec.get("heading", "")),
                 "body": corpus.display_body(key, sec.get("body", "")),
+                "blocks": _display_blocks(key, sec),
                 "section_type": sec.get("section_type", ""),
             }
             for key, sec in sorted(fassung.items(), key=lambda kv: corpus.section_sort_key(kv[0]))
@@ -271,6 +272,14 @@ def create_app(data_dir: Path | None = None, laws_dir: Path | None = None) -> Fa
         return FileResponse(index, status_code=404)
 
     return app
+
+
+def _display_blocks(key: str, sec: dict) -> list[dict]:
+    """Structured blocks of a section, without the leading label the heading already shows."""
+    blocks = sec.get("body_blocks", [])
+    if blocks and blocks[0].get("type") == "text":
+        blocks = [{**blocks[0], "text": corpus.display_body(key, blocks[0].get("text", ""))}, *blocks[1:]]
+    return blocks
 
 
 def _error(status: int, code: str, message: str) -> JSONResponse:

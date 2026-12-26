@@ -154,7 +154,7 @@ class TestTables:
         assert Counter(AMOUNT.findall(parsed["body"])) == amounts
 
         assert [b["type"] for b in parsed["body_blocks"]] == ["text", "table"]
-        rows = parsed["body_blocks"][1]["rows"]
+        rows = [[c["text"] for c in row] for row in parsed["body_blocks"][1]["rows"]]
         assert len(rows) == 51
         assert rows[0] == ["Unter-gliederung", "Bezeichnung", "Jahr (Beträge in Millionen €)"]
         assert ["11", "Inneres", "2.362,171", "2.401,4", "2.449,6", "2.508,7"] in rows
@@ -167,7 +167,7 @@ class TestTables:
             absatz("§ 1. Tabelle:") + table(["", "<nbsp/>"], ["a", ""]) + table(["", ""])
         )
         blocks = nor_xml.parse_nor_xml(xml, "NOR1", "§ 1")["body_blocks"]
-        assert blocks[1:] == [{"type": "table", "rows": [["a", ""]]}]
+        assert blocks[1:] == [{"type": "table", "rows": [[{"text": "a", "colspan": 1, "rowspan": 1}, {"text": "", "colspan": 1, "rowspan": 1}]]}]
 
     def test_header_cells_and_row_groups(self):
         xml = document(
@@ -310,3 +310,31 @@ class TestListingCompleteness:
         docs = [doc(f"NOR{i}", "§ 1", "2000-01-01") for i in range(1, 6)]
         with pytest.raises(nor_xml.RisDataError):
             nor_xml.fetch_listing(Truncating(docs, page_size=3), {"Gesetzesnummer": GSN})
+
+
+class TestTableStructure:
+    def test_cells_keep_their_span(self):
+        parsed = nor_xml.parse_nor_xml(fixture_xml("NOR40108760"), "NOR40108760", "Art. 2 § 2")
+        table = next(b for b in parsed["body_blocks"] if b["type"] == "table")
+        first = table["rows"][0]
+        assert first[0]["text"] == "Unter-gliederung"
+        assert first[0]["rowspan"] == 2
+        assert first[2]["colspan"] == 4
+        # The flattened body is unchanged: one line per row, cells joined by " | ".
+        assert "Unter-gliederung | Bezeichnung | Jahr (Beträge in Millionen €)" in parsed["body"]
+
+    def test_data_cells_default_to_one(self):
+        parsed = nor_xml.parse_nor_xml(fixture_xml("NOR40108760"), "NOR40108760", "Art. 2 § 2")
+        table = next(b for b in parsed["body_blocks"] if b["type"] == "table")
+        data_row = table["rows"][2]
+        assert all(cell["colspan"] == 1 and cell["rowspan"] == 1 for cell in data_row)
+
+
+class TestUnstableListing:
+    def test_unstable_pagination_yields_the_union_of_two_reads(self):
+        from tests.test_pipeline import FakeClient, doc, GSN
+
+        docs = [doc(f"NOR{i}", "§ 1", "2000-01-01") for i in range(1, 7)]
+        docs.insert(2, docs[1])
+        refs = nor_xml.fetch_listing(FakeClient(docs, page_size=3), {"Gesetzesnummer": GSN})
+        assert len(refs) == 6

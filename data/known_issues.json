@@ -3,7 +3,7 @@
  "snapshot": "2026-12-25",
  "harvest_report": {
   "first_law_harvested_at": "2026-12-25T11:15:00Z",
-  "last_law_harvested_at": "2026-12-25T23:15:25Z",
+  "last_law_harvested_at": "2026-12-26T04:50:09Z",
   "user_agent": "git-for-law/0.2 (+https://github.com/jirn073-76/git-for-law; d.ramadani@ieee.org)"
  },
  "summary": {
@@ -65,12 +65,12 @@
   "ABO 2005": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "6be45359f602c25d0edeb25e0258db98635b2889"
+   "head": "49058f94021b0d8573de3538157a92ef42351cdb"
   },
   "ABV": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "10b5989c6bba08014007d66b846e7fc91f1b5627"
+   "head": "719f093b137814c7b8131bc174d7365f71230939"
   },
   "ABVO": {
    "completeness": "complete",
@@ -80,7 +80,7 @@
   "ABlVO": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "b406d2e6c48c7e9619aa9015741c9ae16784d440"
+   "head": "5fe862d23b3cc49af9594359ec7877bc2026d5e9"
   },
   "ADAG": {
    "completeness": "complete",
@@ -110,12 +110,12 @@
   "ADGMV 2010": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "a69b73d0601d3b56d0547fb8934d85b45d7157b8"
+   "head": "51785e32a5d7ce47819c075bc138725e22e5015b"
   },
   "ADGMV 2015": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "f58b84ae5846297a8f1bc3df39a7b029d85d1f79"
+   "head": "e3cf5cf5f613f8ceba450691ad83c41edc09b671"
   },
   "ADNVO": {
    "completeness": "complete",
@@ -140,7 +140,7 @@
   "AEV": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "bb51a28dd70b0bdbb1adcfcd2836c7c1426dee4c"
+   "head": "0ff9a2aed44536bc9d29160d01e290021f2b4600"
   },
   "AEZG": {
    "completeness": "complete",
@@ -165,7 +165,7 @@
   "AFV": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "7dd52efe48cbc5f28b8fb3adfd3e802b6830cfba"
+   "head": "82f35d24b3ef2fc5d13c92311905c94366219aa2"
   },
   "AFV 2002": {
    "completeness": "complete",
@@ -210,7 +210,7 @@
   "AKG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "44abcd9be2908923ce61ca15093457f0f0201c73"
+   "head": "90fac861e6fa5a85c193cc4054a540cf0ef08f24"
   },
   "AKV": {
    "completeness": "complete",
@@ -220,17 +220,17 @@
   "AKWO": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "85801f1dce7c73dc5632828926df1881f65bb5a4"
+   "head": "488294d62677912ad949d65550721153dc86ed83"
   },
   "ALSAG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "c5f46db39f63f69bc8f7032eddb0817580bf290d"
+   "head": "3647069cc97ec6b1f90276cd3dcf59a97e98df12"
   },
   "AM-VO": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "fba0c1a9663d3d55cb6e6418dfc7da984b9b91cb"
+   "head": "ab780e58b4ceb8bfdf50e671a97b0d2883b65378"
   },
   "AMD-G": {
    "completeness": "complete",
@@ -266,7 +266,7 @@
   "AMPFG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "87c4dae89dca15beff0b5c700938737734e30cf8"
+   "head": "f9ef93759a04aceda58b602d74bbd02650489436"
   },
   "AMSAnwVO": {
    "completeness": "complete",
@@ -276,7 +276,7 @@
   "AMSG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "78ce4b0c4491611664cbc44d1aa619649a00453a"
+   "head": "4d80dc52e64c6afc400b43c502a8211994355cc5"
   },
   "AMSprV": {
    "completeness": "complete",
@@ -322,7 +322,7 @@
   "APG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "fe07a56cf1153ddcff6bd672b8e6b2aa461d04fc"
+   "head": "d5f7117e199c1d542b924b3ae6c0742d76701728"
   },
   "APSG": {
    "completeness": "complete",
@@ -337,7 +337,7 @@
   "ARFKMV": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "ffc0dcc72974e1c602679c06b21537c1f7b645ab"
+   "head": "60363b40192401cd8cf27856d245ccfe61ccfe20"
   },
   "ARG": {
    "completeness": "complete",
@@ -367,7 +367,7 @@
   "ARÜG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "1eda4545a74a0816519b677cc7313c631d5a0e88"
+   "head": "08f19644222bae8b0abc18c3faba0c1ebf6f8095"
   },
   "ASFErmG": {
    "completeness": "complete",
@@ -382,7 +382,7 @@
   "ASGG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "86de730a16c3fceecef503d03f441e94836faeb5"
+   "head": "dfe0b77c70970a1d0d6ec42755da5727e1ad9e9c"
   },
   "ASR": {
    "completeness": "complete",
@@ -402,17 +402,17 @@
   "ASV 2008": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "735b46f5deea56dc66c121b9d670a2f6641710fb"
+   "head": "1ebf90cd8ba5e16de4fdb910b2a974004f5c8758"
   },
   "ASV 2015": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "7f61574190248c1585ae1776d12c318936ddb6d3"
+   "head": "8a0b4c439d264b55ab0ddaf50648e426dc798013"
   },
   "ASVG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "bc6c1d30a10c41d1a72c5ebc5e0a7917bc4fd0de"
+   "head": "f99ebd939b5b5c3518307af8e67b221e709c1c02"
   },
   "ASchG": {
    "completeness": "complete",
@@ -477,7 +477,7 @@
   "AVO 2014": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "c2a5bf66e3e06d5d74018d3d89b8d1aa7785606a"
+   "head": "1fd61460104cfb7ce25e9309ff9123bf3541c5b1"
   },
   "AVO Verkehr 2017": {
    "completeness": "complete",
@@ -502,12 +502,12 @@
   "AVV": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "9d77ae7a41ff8027de1af340aa702f36b8691d3e"
+   "head": "1de213d043cde448b01ca2afe8500307e1b58fbd"
   },
   "AVV 2024": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "584de677f697d85fa254c77abcaace23637e1ded"
+   "head": "0f2fa5257067893e10945e2521d7eca247e9f96b"
   },
   "AWEG 2010": {
    "completeness": "complete",
@@ -527,7 +527,7 @@
   "AWG 2002": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "f4c8c1dc235293fac8fce37e2a027867ca5765c1"
+   "head": "e69ecbd041945bf574c537fcf771c82b3ffd0855"
   },
   "AWSG": {
    "completeness": "complete",
@@ -547,7 +547,7 @@
   "AZHG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "68021bb2e765d5a44c1b384756b74512863f006b"
+   "head": "b6a27617f8e6718ca1eeb566ad1c5d109da82fca"
   },
   "AZV": {
    "completeness": "complete",
@@ -562,7 +562,7 @@
   "AbgUEG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "df36813da3e64f9dc595933742b2d0c981ef1fa0"
+   "head": "7f39076fc3dcf9a53780a642299da0580ea46428"
   },
   "AbglufBG": {
    "completeness": "complete",
@@ -572,7 +572,7 @@
   "AbnVO": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "fa8f9bbfac6668b24399abd521c720ff789f65c4"
+   "head": "6394290c374e57156ddbfb8ff4c1f368f09253b8"
   },
   "AbpVO": {
    "completeness": "complete",
@@ -592,7 +592,7 @@
   "AeroPVO": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "15263e8cfa0d18f053f5009d29791f304a5a7483"
+   "head": "96e5f9585fbe18ca00a4bb8123d077df694ee6a7"
   },
   "AfEF": {
    "completeness": "complete",
@@ -617,7 +617,7 @@
   "AkkGebV": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "bc4d7c9fbd7cc166c05c9d913b0d1bd55383f4e8"
+   "head": "a92194e2af38c80566eb1f04d13791f3d58043e6"
   },
   "AkkZV 2013": {
    "completeness": "complete",
@@ -647,12 +647,12 @@
   "AlkStG 2022": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "fbc7ed9fbf5c73e1650c03bfd5447816d4d1221a"
+   "head": "e63f1a9e644ad70bb256eaf4676dd60e13de6dee"
   },
   "AlkangVO": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "9861351bdff677a587e83bcb2276dc5876c63083"
+   "head": "53fa4e251a8cee2760606c2afb16d5e85668fdd6"
   },
   "AlkomVO": {
    "completeness": "complete",
@@ -662,7 +662,7 @@
   "AlkvtgVO": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "c3ae7258a6f238fc7ea2c0c86ae1002dff06532b"
+   "head": "307098e6c617c2740d82e9bd4639a025f2cf90dd"
   },
   "Allg GAG": {
    "completeness": "complete",
@@ -682,7 +682,7 @@
   "AllgStrSchV": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "36f777a5ebdb83d1e2626d28de9d32ea021a9cab"
+   "head": "24f404c158c63c6675bbcb70014736c824d53449"
   },
   "AltFG": {
    "completeness": "complete",
@@ -692,7 +692,7 @@
   "AltfVO": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "2761cc6632d250cfc53f2132177ea0c9fa04b675"
+   "head": "be7d62df2c1f6460e8221bfcccc8ffc162e4d539"
   },
   "AnerbenG": {
    "completeness": "complete",
@@ -717,7 +717,7 @@
   "AnmG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "efc28feda3612705f7758bd6b854699950fcf2a7"
+   "head": "521d02d69b7ce4c3cd8e869bd8e586642f56fb22"
   },
   "ApoG": {
    "completeness": "complete",
@@ -777,7 +777,7 @@
   "ArtKV": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "83b257c517df8f9ff8395d20725010610002128d"
+   "head": "45ce11e4a68be8f81a8abe8fde0252bfc4cec119"
   },
   "ArznbVO": {
    "completeness": "complete",
@@ -847,7 +847,7 @@
   "AusbPO": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "96644c82e24a04f2db1e02955b2b42ead54696e1"
+   "head": "9c2e7a5b1e80e66136f87c2f74d0c4af5fbf2682"
   },
   "AusfFG": {
    "completeness": "complete",
@@ -862,7 +862,7 @@
   "AuslBG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "e6e67d96362b7eceef8815b8e61ee449071c360f"
+   "head": "273b0bfa6f1def2c7137456a20968f65dd216b27"
   },
   "AuslBVO": {
    "completeness": "complete",
@@ -878,7 +878,7 @@
     "2002-01-01"
    ],
    "detail": "RIS liefert für diese Fassungsdaten keinen Text (etwa nur PDF).",
-   "head": "457f5305dced7090bf00ae67b019ead91fd7cbfc"
+   "head": "30ad2a8094402ed2578ecbfc7c0361f2c0bf0392"
   },
   "AuslEG 2001": {
    "completeness": "complete",
@@ -893,7 +893,7 @@
   "AußHG 2005": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "063c78920e288e1b64b4a248bd097fb44ecdf534"
+   "head": "0d1c886ca652073cff8016fd51d91fa691a38f62"
   },
   "AußHV": {
    "completeness": "complete",
@@ -963,7 +963,7 @@
   "B-KJHG 2013": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "1c459ac7bd8da537faafbcae9a13b359c46d845d"
+   "head": "488f94deb912a088c40eaa3bb40b42e775fecb16"
   },
   "B-KSG": {
    "completeness": "complete",
@@ -978,12 +978,12 @@
   "B-SVP-VO": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "57a3cdfa7b097ecec9efc57170e19932737cd686"
+   "head": "45b21d28f805d10b5266e194e59e7d766845d123"
   },
   "B-SprLV": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "5d9de73b0482a22e36da4d2fdb212e314c328338"
+   "head": "0d56be92e90d05a8589737fb6f5b1e6a33ec6c24"
   },
   "B-UHG": {
    "completeness": "complete",
@@ -1003,7 +1003,7 @@
   "BAG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "0bceffb1854960fa85650a3e79e80a05b64e7201"
+   "head": "d31e084feb23f5c2b1490a01500678d5bd3419c9"
   },
   "BAK-G": {
    "completeness": "complete",
@@ -1028,7 +1028,7 @@
   "BB-PG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "ec4f40b04bacd6e15b0e9fc7ea3138ef16d37c3c"
+   "head": "a63c54e283f6aad9669327f7059a1c8b404b7e98"
   },
   "BB-SozPG": {
    "completeness": "complete",
@@ -1068,12 +1068,12 @@
   "BBezG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "ae9eb40242338ff4e586aa7dec32020e6dec551f"
+   "head": "496bfb98fcd66439c0310c9b998930ed293ac7af"
   },
   "BC-V": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "c37fd3c671354121fc193f83bb2c076093aeff49"
+   "head": "c61dade816beb12979673d6cf5d3e4408b21156f"
   },
   "BD-EG": {
    "completeness": "complete",
@@ -1083,7 +1083,7 @@
   "BDG 1979": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "56563b4655e05c774968d222f6cc1b3e81797bcc"
+   "head": "ce786a243df512b8598c65774b5bca1b47b95a77"
   },
   "BDRV": {
    "completeness": "complete",
@@ -1178,137 +1178,137 @@
   "BFG 2000": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "81dbb100fca0103274b81b34314d002736153c5f"
+   "head": "8a14d3ecd1b31802167747cafe416aed0aff008f"
   },
   "BFG 2001": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "38bc75f243df31cecc3bb8f4e73349a51f44e604"
+   "head": "e6568a8b5e5cb6d97bd08aa26d2214a6d6db9da3"
   },
   "BFG 2002": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "c48c87b7e2717cd033821992a3a9f11fa7f47830"
+   "head": "654d99508bf9457f10627ae13a30369f9312b4b7"
   },
   "BFG 2003": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "54da640335ded33a64d46630f32d1be233271e18"
+   "head": "c66e8e2592951bc671c398c65b8f7f23114c9c90"
   },
   "BFG 2004": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "abc672625925a082a0e3d83ffabe093afd6d37c2"
+   "head": "e0da7c99cc0177ff6853c7ad1e965cfd7085732b"
   },
   "BFG 2005": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "3f8f89466c7f4d6f793e8f8d9c9583abf94bebe9"
+   "head": "73f55484d8bec4dcb8aab78f97eca2816f2c8b2b"
   },
   "BFG 2006": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "7ad349239d074e22b2e811aad638dc3804f5bca9"
+   "head": "8dbd76ad9bc5783e0763793b0d8c3b0bec926316"
   },
   "BFG 2007": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "1a24fb73651a9a24ed937e8e56579394ffb9a15e"
+   "head": "620cf7bdcb3f42234e2d3ecdb2e570fb1429e27d"
   },
   "BFG 2008": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "3c93d7ae9a94edb27169dd3052077ff507f561ee"
+   "head": "7be58a2f1a6e3fe3796bbc6bf9d1ee61be306ac7"
   },
   "BFG 2009": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "bbb750ef4b8316ed3298cedf35bfb17dd157beb3"
+   "head": "69403ce2c530d99765b3da0f15627f4822171cbe"
   },
   "BFG 2010": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "29856fc1fdd04ef7a233c734d27408afb7a84d9e"
+   "head": "518298099a475257d9183e40113687fa874aaad2"
   },
   "BFG 2011": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "50716279173899cdb78c646ae990771b026921f1"
+   "head": "18f244f7171f4191be697f6edf4ee0f52297655a"
   },
   "BFG 2012": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "a2c6a9acdbf4260b65490ec3b2877be8b5760520"
+   "head": "fdf0352f52e2f4933fa2ccf26e238694507a85f3"
   },
   "BFG 2013": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "6828ee929dd1e94d4d86096b70cc8e3c28546bcd"
+   "head": "0e17239c591b42dd34791bcd49908bec6133b7c0"
   },
   "BFG 2014": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "0bc9b39636c9d52da26f0f3d07ae5823679e5110"
+   "head": "607c45ebde3c4655343a690a9dcf522f90eb6059"
   },
   "BFG 2015": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "4def1a1f5bb566b373cf0d594432c7869b69d8d0"
+   "head": "ca3f8251f91a8081aab84c491317f9aefc4e45dc"
   },
   "BFG 2016": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "fc64009003906ac468b0989d134e7592745a0497"
+   "head": "6e2f762273793735c02aab8a385a2d1f201e3503"
   },
   "BFG 2017": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "a9f4bb5a7eee6b27651459774c192537cb922eee"
+   "head": "2d710cdb1bba8bc99086aa5112ca28bba59b70ec"
   },
   "BFG 2018": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "f746e9c0320791e0984a60ffeb064ba9c70b554d"
+   "head": "60ae08ffd766e32d22e39bb5185d672a771ae829"
   },
   "BFG 2019": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "23e09d35f4083e607e833ce98899e235b2cd26fa"
+   "head": "12a421280dd5ea4a05b8c126e5208ff9347383d1"
   },
   "BFG 2020": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "fabad0930851c73902fd011af3193cbe915af03b"
+   "head": "559c0c98f7d88822daef6a7a00f0e9e3c53d7ff9"
   },
   "BFG 2021": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "53898c735f8f3ca5b7958487d59fb8fa60d0f72f"
+   "head": "5a39c42ef10c7fd9953eb2005bb1bbdc2c0fe8f8"
   },
   "BFG 2022": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "96c6b349201dd68563f42a1510177761a9be278a"
+   "head": "6fd35e6617cf1fe3a7adfd30ca1272d31890a94f"
   },
   "BFG 2023": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "860d4047264261372a46d46ff6ab3c76c1c46d1f"
+   "head": "45098736af9d58369a5a845961202f0c62a7a4b0"
   },
   "BFG 2024": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "6f2db88b5e873ee3373c9dc04db638d8cce18753"
+   "head": "42b60931796013f5f2ca58d8deaed0dc330cf00a"
   },
   "BFG 2025": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "4d1975af167d764a0a4b0027a46951a556679e1f"
+   "head": "224b7e9b55f02482636445a60790b5dc4fc513ef"
   },
   "BFG 2026": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "5ca93e1e9adba0a43a08c7ad7d3c1d48b249111e"
+   "head": "2f3433f5103fc40e9523edae73b849b49d01b19a"
   },
   "BFGG": {
    "completeness": "complete",
@@ -1318,92 +1318,92 @@
   "BFRG 2009 bis 2012": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "92bcd490745423f94bca5a856b4b4457043771c4"
+   "head": "45a9120bcc177249fc72cf0f548aea2d828c72f7"
   },
   "BFRG 2010 bis 2013": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "f4e8af472538550ea8d859c8a7e369e32f55d85f"
+   "head": "cdd19ee25ac404002da403d20d3de9db16633200"
   },
   "BFRG 2011-2014": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "4d7a0beccfc372727bdefa720892dd75a53b8c35"
+   "head": "5a8205a3cb5dcb728221fc229cc43387ab793fec"
   },
   "BFRG 2012-2015": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "351128db301749d4c9f03298ec7284eff6e5539e"
+   "head": "fe8cc0327522f823c3fc9c977f2e1505df9c1e2d"
   },
   "BFRG 2014 - 2017": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "b28c46d7f65b27bca7ef5e7a0c384239b8e62bab"
+   "head": "4091d9c87d5d71e900188eb0e3d8dc8bcb34b2a2"
   },
   "BFRG 2015 - 2018": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "26e285f2c26751550f2a4c855e93d93b1830926d"
+   "head": "4685a1315759c343e48e24bc87359dfd2b469cbf"
   },
   "BFRG 2016-2019": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "93d1e426ebfb59e47e7246ff81e9376734cc8db3"
+   "head": "1f3ed30d99dc62e8b7a41db95ce4bfa6daa0721b"
   },
   "BFRG 2017 – 2020": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "ae448987d8534740388a2a5011b2e30fcdae1cc5"
+   "head": "e7bb42f515144c9ad35e02ae4f59a87d992944ec"
   },
   "BFRG 2018 – 2021": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "4551c3603dde9f0ed6bc6561bdd67d382c00186f"
+   "head": "882f7e649d7681eec88e19a8ff0ee6193c76c595"
   },
   "BFRG 2019 – 2022": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "6eac0227962b0971be7f8bdf424cd0be9b12419b"
+   "head": "4f86946d393e71f88e45a64843adffd1785e3039"
   },
   "BFRG 2020-2023": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "7c808a1d75cd7f8a31d1d933a5582d1a6e6d394f"
+   "head": "4cbd2078eebed55a196c1e66eb357b2040221349"
   },
   "BFRG 2021-2024": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "82ec14ee7940e23f5e52a4812e3a5e06d5fa2801"
+   "head": "1949bae723af62cc8169eaff52db01bd1790731d"
   },
   "BFRG 2022-2025": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "9af2330650b76873109543337760e63633b2f5f7"
+   "head": "66a65bb70554f64e6536ddf4867fd731e97942ea"
   },
   "BFRG 2023-2026": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "df9db1c500b8cf4036d24eac7aeb4a55e31ab5ee"
+   "head": "159a0bedcd25c89b03ec49f1cc453ccf7bf52d5b"
   },
   "BFRG 2024-2027": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "745d4b690405453a3195a63965f317aea33be3bd"
+   "head": "c7f19e4649271b168360dc550c965b1da25c0411"
   },
   "BFRG 2025-2028": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "a0be6e079f61274ed0946a6a495c179a0e83b84f"
+   "head": "c63f571624de40a31685db5faea139f0bd8dbfe8"
   },
   "BFRG 2026-2029": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "a1c1756589153f91abc656b8f1605b5b435b01ca"
+   "head": "97bbc324943dfdd124a8806938f9e722a120cb78"
   },
   "BFV": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "1ee1dd3feed992f032d5e74e7819d6d9192fa6a3"
+   "head": "cbd59ea163c9f0fdf7cc1752274de6c55637c5ca"
   },
   "BFWG": {
    "completeness": "complete",
@@ -1428,12 +1428,12 @@
   "BGVO": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "b61d3475f297362b3b8672a4a726978380db1d7f"
+   "head": "02375ec4a913186cd37e547cc081c2466abdfca2"
   },
   "BGewV": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "46e5f1819a28c3d3cda786b00438d58cb39bbbfa"
+   "head": "0752a0c81a9eb52bdbd1189d907a85ac0990029c"
   },
   "BGlSVV": {
    "completeness": "complete",
@@ -1543,7 +1543,7 @@
   "BLVG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "6aef75024704243017eb2c5c6ec9d5023a4bb991"
+   "head": "3af0fd0ee6338c822dd00b79d8f01972cccc9276"
   },
   "BMG": {
    "completeness": "complete",
@@ -1563,7 +1563,7 @@
   "BNK-GV": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "0e0bbe41b0271a248ee812b7fabdbe411160f5e9"
+   "head": "33b81dfa729fc2b934b6befbf32e3ace5bffafab"
   },
   "BO 1994": {
    "completeness": "complete",
@@ -1618,12 +1618,12 @@
   "BRPCV": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "17d07c2b1c68a983cd5e6691484089416f32aac9"
+   "head": "63a69bde56374921e2c4082500e46344c94c0544"
   },
   "BRPG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "3849b3c0dbcf9cfaa7119463a65b7c0f51468d95"
+   "head": "5fc863cb398b4a3252f6409b0831145b2f23f203"
   },
   "BRZ GmbH": {
    "completeness": "complete",
@@ -1638,7 +1638,7 @@
   "BSEOG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "633397691dd91524ad1235717f0b86b1d1bae595"
+   "head": "53fdd55df8043d8d38b75622c8dd05e2ef15de82"
   },
   "BSFG": {
    "completeness": "complete",
@@ -1658,7 +1658,7 @@
   "BSFV": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "0a350f5d83967cc2e3161796b057671d795e60f0"
+   "head": "d6a53e839ccb75b57d0307ffe037a56deee4e456"
   },
   "BSG": {
    "completeness": "complete",
@@ -1678,7 +1678,7 @@
   "BSVG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "3c7bd71938ec23e932db81b97c644facc739f3d0"
+   "head": "67acaab6c74d1aa27c329684a0e0822d88f834f6"
   },
   "BSZ 2012": {
    "completeness": "complete",
@@ -1688,7 +1688,7 @@
   "BSZ 2014": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "b3cebf6cbca610303ed7061207cdb6e20fb9a365"
+   "head": "f79ebb017e1470befa3b9aedc9cdeaec37ad2f7a"
   },
   "BSchEG": {
    "completeness": "complete",
@@ -1708,12 +1708,12 @@
   "BSpV": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "4dc5209897468c677e84c9d9e203bcb3b4377df9"
+   "head": "08e5db02be990299d982ddca224298e524271ae0"
   },
   "BSpkV": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "051c7fa7f8554b1b7be1e79e0b39225bc7a90091"
+   "head": "d68c2e555245a58e098f266366506e69e81e6ca4"
   },
   "BStFG 1996": {
    "completeness": "complete",
@@ -1728,12 +1728,12 @@
   "BStG 1971": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "8bfabad87a77dfd60ffd19b7df6c8988a67df18c"
+   "head": "8caa583778772ae444c837148e96a124990a4b03"
   },
   "BStMG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "52186464b62c46abb843dcb89ed1df8ca653a078"
+   "head": "13a0304d6c88e8626871ca6f3a7c3885a56cd51f"
   },
   "BStNG": {
    "completeness": "complete",
@@ -1763,7 +1763,7 @@
   "BThPG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "7edfabe57aa10adfc306cdceff70202452ca8186"
+   "head": "2b44d9b405cbf43fcea0f3593408ccb49bd758d5"
   },
   "BUAG": {
    "completeness": "complete",
@@ -1773,7 +1773,7 @@
   "BVA-GebV 2012": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "d2e8fe32526987f4f430cd9c48625fa4acc8ec27"
+   "head": "21df93f04a51ec80a79ce3d18a5bd20f58ca1eba"
   },
   "BVG MedKF-T": {
    "completeness": "complete",
@@ -1798,27 +1798,27 @@
   "BVergG 2006": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "4d9799fb03ec72ee65018be36216f617af8630f6"
+   "head": "7bda0ee5c87647f6d15ec242b75988cf8693e6a0"
   },
   "BVergG 2018": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "25ec8370c5361e95819dab028da8726c81f17271"
+   "head": "1f5fe80ddeeda5327fd098f94683c6fe183d0b76"
   },
   "BVergGKonz 2018": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "4b3dbb584604574c7621e9f96a6e14d08aaca352"
+   "head": "731eca4486a03e06a814c3b84c5bcc0604a98fbb"
   },
   "BVergGVS 2012": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "514ad542fcec04fd26516c03cae864720e6140eb"
+   "head": "c305ce72e9db4d8f20ab82761a19cb086dbb32df"
   },
   "BVwG PauschGebV Vergabe 2018": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "3e7595e5919ae895bf16582d3a3d30f40262c557"
+   "head": "458d966b7bd198acced538fa5faf767f46c06203"
   },
   "BVwG-EV": {
    "completeness": "complete",
@@ -1843,7 +1843,7 @@
   "BWG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "ab835c9ed5cddd5e75757825e227feb127c88c06"
+   "head": "c637c63d7418923ddf65a59fe2da2a511438ddf6"
   },
   "BZG": {
    "completeness": "complete",
@@ -1883,7 +1883,7 @@
   "BatVO": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "d3d164af85a77e91e67a6480d85732fb9463f9dd"
+   "head": "935d866faab9b9c9a647833a485e5b4dd00bca4e"
   },
   "BauKG": {
    "completeness": "complete",
@@ -1948,7 +1948,7 @@
   "BewG 1955": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "4208dfcaaf2a8330226950a644794a024af1cc0e"
+   "head": "4a1af06b6f702fe1d7573c9c7d00fd030ac87a37"
   },
   "Bgld. DOK-VO": {
    "action": "exclude",
@@ -1996,12 +1996,12 @@
   "BilDokV 2021": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "ec9a38ec38adcecdc229fdca83806223f5316abc"
+   "head": "c68b0f237909c74ee99c3bf77b9c0bd90abe31b4"
   },
   "BiozidG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "138a61312bb3126558d119e063a6aefdc09b48bb"
+   "head": "e7700838e4d5057a17be17aa6b8d658c4ee5e062"
   },
   "BiozidprodukteG": {
    "completeness": "complete",
@@ -2031,7 +2031,7 @@
   "BstatG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "1dbb5914197a4d8767ba773f5c2d8c64d6c6947b"
+   "head": "02d3f00c5cf5f56840d057ce2f25229c4ae66d85"
   },
   "Bundes-LärmG": {
    "completeness": "complete",
@@ -2116,7 +2116,7 @@
   "BÜG 2007": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "0a80a19aee8e0e4ba5e6bd12a49d4445225f41b7"
+   "head": "d4a843c552841a906799cbc92189babbed89e920"
   },
   "BäckAG 1996": {
    "completeness": "complete",
@@ -2293,17 +2293,17 @@
   "DGVO": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "c22d2faef2fef90679f9dc97847b556419f06ed5"
+   "head": "fac510896f359c20f29e62bc60e2c9eab22fa531"
   },
   "DGZ-V": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "4c9ecd5d405b0dfe73960324a15f3b8725176e13"
+   "head": "aa28b0f116922f81462551295910a5ce2660d481"
   },
   "DGÜW-V": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "e67ba78825006f9d20d73f261ffe389add7adcb6"
+   "head": "c4ad60b5eda4fdfce3086bc38e941e6177da94d5"
   },
   "DHG": {
    "completeness": "complete",
@@ -2403,7 +2403,7 @@
   "DTAV": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "cae98354890ed5c51942bdde2b975345449d9c73"
+   "head": "15f9f5de1d14bc5f986251e3dadbae630993d221"
   },
   "DVG": {
    "completeness": "complete",
@@ -2413,7 +2413,7 @@
   "DVO 2008": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "f882aae42a3bc141c6a1a776f3d8ac4a0a226412"
+   "head": "4e3f0ac5ecfe5b6ab2732fd8215c3cce3c4f1b0a"
   },
   "DVPV BMLV 2023": {
    "completeness": "complete",
@@ -2438,7 +2438,7 @@
   "DZ-V": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "6003ce0dc5c1fa3e2a989c210ad7e1de0a223e75"
+   "head": "4eff99a59d64092c3cd9d612ff5b7774993c6d4d"
   },
   "DZG": {
    "completeness": "complete",
@@ -2513,17 +2513,17 @@
   "EAG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "dbe8c93421315c4180fa2e050e9b3b28dfa4f852"
+   "head": "7b28d4d1d594fef3c688967a45d1d9e352cee42c"
   },
   "EAG-IZV": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "f53859639bb114523939600b2a1fae3f460a58ef"
+   "head": "616d27b2ac50705bc5d5340b21da9db97881b084"
   },
   "EAG-VO": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "59e53ac602c0310c36cb525b056d7e26faf1f713"
+   "head": "71eb8e0db18ef33e35b88bcbcb80f02c803427c4"
   },
   "EAVG": {
    "completeness": "complete",
@@ -2548,7 +2548,7 @@
   "EBG 2012": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "dd061c87552f9645fa74a832a82c4bf009828562"
+   "head": "9b24ff0a121d1a46318e900569cd0411e82b6bf9"
   },
   "EBIG": {
    "completeness": "complete",
@@ -2583,12 +2583,12 @@
   "EEZG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "e8c2b2b8ef1218894521c40ffec610705d5b739a"
+   "head": "f488de7f4d3fa1297a5c03584fad89ad47195b13"
   },
   "EEffG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "c6a56b7f23f142e342eb90be0ab833e88c2848ea"
+   "head": "f630152900a38132d28f4ae98951b373ed3374f2"
   },
   "EFG 1969": {
    "completeness": "complete",
@@ -2613,17 +2613,17 @@
   "EG-K 2013": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "52df684846e65b9e4a30c39b318cfe51e310ca2c"
+   "head": "ecd4851ae5d8a4d2a8878135817892599726aeb3"
   },
   "EG-L": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "3fb27b846e6cfdef896643e1b474beee644da4a0"
+   "head": "ce55747584ee58e88f4a0040be3a7a6ad1f5bf69"
   },
   "EG-L 2018": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "8965433185aa44d9625df6a702769a09f5598e2c"
+   "head": "f7f311a122b7bf5885e65870771ad0fb5bdd41cc"
   },
   "EG-UStG 1972": {
    "completeness": "complete",
@@ -2648,7 +2648,7 @@
   "EGHD-VO": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "fd5208bb437c60f44304c33154bb3bbcd61779aa"
+   "head": "6eafa9b1fd21e453b900ad4382317f9c92f1c4e3"
   },
   "EGJN": {
    "completeness": "complete",
@@ -2683,7 +2683,7 @@
   "EIRAG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "82b83b25650ae5be5a2c22ff9015110241ce45cc"
+   "head": "2d2fabba69ba1a479dbdb7618cf2e3087d87ee05"
   },
   "EKAG 2022": {
    "completeness": "complete",
@@ -2738,7 +2738,7 @@
   "EMV-L": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "8461849740e4369b6fc1af3624691e2269cb501a"
+   "head": "1929dd8e5ca6f661aaf1f192ed2472d2552c42ea"
   },
   "EMVV 2006": {
    "completeness": "complete",
@@ -2788,7 +2788,7 @@
   "ESV 2012": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "a9754ef4314349d734cb0cfeb49e3fb3591641e5"
+   "head": "d9caa29237919876ebba2c13a9586ae814683cb6"
   },
   "ESchV": {
    "completeness": "complete",
@@ -2803,7 +2803,7 @@
   "EStG 1988": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "1040513d9c1e8feafb428b125c8251f05a5aaaaa"
+   "head": "904fc80ececb23b658d2315fd9614d1e72df9f24"
   },
   "ETG 1992": {
    "completeness": "complete",
@@ -2818,7 +2818,7 @@
   "ETV 2002": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "4c498aca29045d1137a006c626add3820d4a4862"
+   "head": "426b7040111d7762265d7920f2429d924edee872"
   },
   "EU-AHG": {
    "completeness": "complete",
@@ -2868,7 +2868,7 @@
   "EU-QuStG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "ff75bf422a4707da946f2081960cea11e6f0b94c"
+   "head": "0a0838afe3f143572d44da31abb76e0fd24dfcdd"
   },
   "EU-QuaDG": {
    "completeness": "complete",
@@ -2933,7 +2933,7 @@
   "EWR-RAG 1992": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "42e3cb3c308e1a6f95cc447ab87b789225c6eda9"
+   "head": "194374e5a8c622d7cf251950b747e0fe84239699"
   },
   "EWR-WBG": {
    "completeness": "complete",
@@ -2948,12 +2948,12 @@
   "EZG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "caa0a096df856be2a89f549bcb5c39cc020cab28"
+   "head": "214a777859e370a7d1557c9d71741827c57e1652"
   },
   "EZG 2011": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "9dee884b56eaa09590a207ad67cabda94f371f4c"
+   "head": "84854be8b9dfa661be82f6511dd58f96213955b7"
   },
   "EheG": {
    "completeness": "complete",
@@ -2968,7 +2968,7 @@
   "EichstellenV": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "7880d03dad075ec22e5e95bb88708c742a6af5ec"
+   "head": "17e6d0b4e79829f496eaeb3d636b28e49ab7212d"
   },
   "EisBG": {
    "completeness": "complete",
@@ -2978,12 +2978,12 @@
   "EisbAV": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "d87885ded952c3e7fbaa785e4e16af8402b2b119"
+   "head": "a3ab4753be6a11d1934a4aa18aa118b9d8401845"
   },
   "EisbBBV": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "df3ad7bab7dd4df008454a5f03f810c8514651ab"
+   "head": "8c5386cd261b20c3b961e0a9122ffdfd0bd398e4"
   },
   "EisbEG": {
    "completeness": "complete",
@@ -3003,7 +3003,7 @@
   "EisbKrV": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "68e64446b7eea9ae8328fec96175f279dd99da24"
+   "head": "409eb7fc63ba573977bdcdbef9f3827a5f19d48b"
   },
   "EisbSV": {
    "completeness": "complete",
@@ -3033,7 +3033,7 @@
   "ElWG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "1b4879b0902e3077ebfe21f6b2e2ddf47fa53719"
+   "head": "fba9188ad218ebb3ba262e3731f04c2de8042826"
   },
   "ElWOG": {
    "completeness": "complete",
@@ -3043,7 +3043,7 @@
   "ElWOG 2010": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "7d4cc3718ee255d432ce5fbba6179c1ba6666510"
+   "head": "b59ac06396d543bf9156c8e938d865b3f0a8f213"
   },
   "EnDG": {
    "completeness": "complete",
@@ -3118,7 +3118,7 @@
   "ExtPruefVO": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "166732a0fb2eca2e6375c91290149d410409d928"
+   "head": "05265f75fe30e8e74890026bba8230d00e042380"
   },
   "FAG 1985": {
    "completeness": "complete",
@@ -3158,7 +3158,7 @@
     "2017-01-01"
    ],
    "detail": "RIS liefert für diese Fassungsdaten keinen Text (etwa nur PDF).",
-   "head": "6b64e6ef9f454ed33c6c75ddcd3414e466de1a3a"
+   "head": "47a636f501f607ad9145f41abbf652a6d0131d3e"
   },
   "FAG 2017": {
    "action": "flag",
@@ -3168,7 +3168,7 @@
     "2024-01-01"
    ],
    "detail": "RIS liefert für diese Fassungsdaten keinen Text (etwa nur PDF).",
-   "head": "17572f4268e6ce6c2c923b8d1af0053862a40632"
+   "head": "278675f8a9356bff3cab9e7052a0a7503c147645"
   },
   "FAG 2024": {
    "completeness": "complete",
@@ -3238,7 +3238,7 @@
   "FK-V": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "a35b8168b2544b310fe04a6204a4487c6f8d818c"
+   "head": "e3282e803c0f15b8518942e87ceee6372e411c0c"
   },
   "FKG": {
    "completeness": "complete",
@@ -3318,7 +3318,7 @@
   "FPVO 1993": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "da8499c6f12e9d5418bd3c4ad8907ea49e5070a5"
+   "head": "8d49e8d090e10f2a98defe9defe54c9f42b5c809"
   },
   "FS-G": {
    "completeness": "complete",
@@ -3333,7 +3333,7 @@
   "FSG-PV": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "ce9c3df8b942b253e1a20577ae2dde4d1989d7cc"
+   "head": "ff842f954931af379a692408f4d962594e234da5"
   },
   "FSSGG": {
    "completeness": "complete",
@@ -3468,7 +3468,7 @@
   "FlugAbgG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "7aee102d90853dcbc1c283d5b3065a2cd4b9b949"
+   "head": "0873ae63c6aad66dfac34ad6076969f9da2b3ffc"
   },
   "FoFinaG": {
    "completeness": "complete",
@@ -3478,7 +3478,7 @@
   "ForstG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "7739e79d5d69fd1eb2bdff6045ae90695683af10"
+   "head": "d1a8dbfa24ef42109f4d85f05dabf74dcdc0cfa7"
   },
   "FrG": {
    "completeness": "complete",
@@ -3548,7 +3548,7 @@
   "GGG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "7b27c5adc4e483dbcd972298862b2b651dedade6"
+   "head": "ec6981a2e9489de51314d6cb59f798da4ab74e59"
   },
   "GGSt": {
    "completeness": "complete",
@@ -3638,12 +3638,12 @@
   "GSG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "61b77f9f02029a70da3763a4f374f36bf280bb6c"
+   "head": "b5d4c3f6c10b433d91831e379d5b66116325ce29"
   },
   "GSVG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "135caf2c1fb4d48c4a76b4bf754f09e029769daf"
+   "head": "6d93f5cbcf1c128b0ba75abdd48d23db1e7088ae"
   },
   "GSchG": {
    "completeness": "complete",
@@ -3658,12 +3658,12 @@
   "GStG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "cd61d575cca1b04d275cf2894a82d2386c045d0c"
+   "head": "a5e67df310ec8a3fda17a225b36c7b42d62f29b5"
   },
   "GTG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "d5378354ee74e59781a4464ce8ddeda51dcb47fd"
+   "head": "b2ea2fc9b9b8eac0711ce4f6b66a6b3f88f39ce5"
   },
   "GTV-GewO 2015": {
    "completeness": "complete",
@@ -3683,7 +3683,7 @@
   "GUG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "04856c43e626d45e173eddfca1f9fb4cb3662779"
+   "head": "5a8d798a7ea817270b4bf1b469082a2dca4b9c64"
   },
   "GVG-B 2005": {
    "completeness": "complete",
@@ -3693,7 +3693,7 @@
   "GWG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "9768402f6d46f546b5d8ba581642ae57d4f2e453"
+   "head": "bc26e284d1779e961fa777ca8ec79e482f698e4e"
   },
   "GWG 2011": {
    "completeness": "complete",
@@ -3723,12 +3723,12 @@
   "GebG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "e33972f1da92bd2722c39fb0b241b7dedd2d7539"
+   "head": "18703bf4b5567b7116b8947ab9e39c0ff07e51f2"
   },
   "GehG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "3fa327c3355b80a1d641098224d78d93fbbb022a"
+   "head": "f7fbb3d6b94cc52f2a0e7f81a70d1c05e7097f7b"
   },
   "GelverkG": {
    "completeness": "complete",
@@ -3789,7 +3789,7 @@
     "1996-02-01"
    ],
    "detail": "RIS liefert für diese Fassungsdaten keinen Text (etwa nur PDF).",
-   "head": "7edbd4cfc6a85d8cd161f9d0b42064d277d77b12"
+   "head": "fbece7979c411f8c67cf60f057f993874fa75c3c"
   },
   "GewO 1994": {
    "completeness": "complete",
@@ -3864,7 +3864,7 @@
   "HDG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "af408c4a18aedaf68e746ce1d4d23ff75719d836"
+   "head": "3dcab841fa64847a7e7b3671ab38605099dc853e"
   },
   "HDG 1994": {
    "completeness": "complete",
@@ -3874,12 +3874,12 @@
   "HDG 2002": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "8c571e562decf7219d49f3fc52d6e2621785737f"
+   "head": "4e46af61e3b6f391c9b628cecb80105b8e158315"
   },
   "HDG 2014": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "2e61277046ad948f43cc1b25dbf11c77980c4c22"
+   "head": "8b2edc1be7352f0f882c3582eea3ad487ec1e85e"
   },
   "HEG": {
    "completeness": "complete",
@@ -3889,7 +3889,7 @@
   "HG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "0b7056b5e0584d1fa4f9753f3095b76bd584e0c7"
+   "head": "8f51d838ea945e5b279ed3e4c6a46e20dfa058d5"
   },
   "HGG": {
    "completeness": "complete",
@@ -3909,17 +3909,17 @@
   "HGG 2001": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "477746c2c4143ba53ae6451e0695cc94718739af"
+   "head": "85fbee17437a468dd984591cb7bfec8004f21aa8"
   },
   "HGHAG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "2e45e3473fc9b20b00865bb45a1a78a0c4942cd4"
+   "head": "b38897d7e32b5e66b9f260981c959324390e0740"
   },
   "HIKrG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "38afa821afbab8575759ca8c3b036064ac59316d"
+   "head": "5f8194e25abe93dc80016bf9cd7ea938d3d7dddb"
   },
   "HKG": {
    "completeness": "complete",
@@ -3939,7 +3939,7 @@
   "HS-QSG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "8e0e47ef32455ea726c0af7c01aa95eb37d58f9e"
+   "head": "e8d4f111cf02e79b6cdb3ed0ca3d3d639f302271"
   },
   "HSG": {
    "completeness": "complete",
@@ -3959,7 +3959,7 @@
   "HSG 2014": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "48c8642ebf6f7f55962a4be531f616367361f983"
+   "head": "3557db737e7d84955dff6ecc718005cb9566deee"
   },
   "HSchG": {
    "completeness": "complete",
@@ -3974,7 +3974,7 @@
   "HStudBerG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "33ca8a786f22bd26fd37f714582e7e43d9b7ed71"
+   "head": "381be0241ab05a96ba1cee6859044b6fcd0b2a3b"
   },
   "HVG": {
    "action": "flag",
@@ -3984,7 +3984,7 @@
     "9000-01-01"
    ],
    "detail": "RIS liefert für diese Fassungsdaten keinen Text (etwa nur PDF).",
-   "head": "8199f774017b22b95ef7ec05299b527beca279bf"
+   "head": "9100e652f0d9235f7add168aeda2dcdb4457734f"
   },
   "HVertrG 1993": {
    "completeness": "complete",
@@ -4109,7 +4109,7 @@
   "IG-L": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "77a55d2b629534244a15f6d982a0223096f84001"
+   "head": "b957d7850539959da875038c5dc209d0c59b6e39"
   },
   "IG-ZG": {
    "completeness": "complete",
@@ -4139,7 +4139,7 @@
   "IO": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "5b1f7da907f659fcffbd92d6f2c98c4cd5aafbc4"
+   "head": "52f55454648ca6b6358ffe4ec996847477d083b3"
   },
   "IPRG": {
    "completeness": "complete",
@@ -4310,7 +4310,7 @@
   "KAKuG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "7697f53fc7b6b9d171aca9fd2a6ddaf48c230145"
+   "head": "6105b0e79d5ae910da27abac7a3aac9547fbb671"
   },
   "KAV": {
    "completeness": "complete",
@@ -4320,7 +4320,7 @@
   "KBGG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "7aa353251ca10e00a8fba03306d6b7d9818c7d4f"
+   "head": "210ac3efe1b91d873449a9d71a4546f9ed658545"
   },
   "KBeglG": {
    "completeness": "complete",
@@ -4335,12 +4335,12 @@
   "KFG 1967": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "6ce17b3cfb1cc860a42cea0319132a048f93afe0"
+   "head": "caba66295b7c55ef7408a3620c19b3e112c4d09a"
   },
   "KFZStG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "d3e313cb84524816b14ff639134c020e7fb78cfd"
+   "head": "dd8315c493c5890de76256a734eca5d9fc39ce34"
   },
   "KGEG": {
    "completeness": "complete",
@@ -4355,7 +4355,7 @@
   "KGG 1992": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "74e8d89874d9b8540770c7c5a95a94fcebf53799"
+   "head": "51d1428ffe6b98fd4cf1686b37948ddd9b017c32"
   },
   "KGRG": {
    "completeness": "complete",
@@ -4430,7 +4430,7 @@
   "KMG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "cbeb4c314184e5726ef61bdef47e2183b89dcee4"
+   "head": "d758913ec413a77d014cb3f310d4df0466f80a20"
   },
   "KMG 2019": {
    "completeness": "complete",
@@ -4445,7 +4445,7 @@
   "KOVG 1957": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "79954008cc1aad873d5ded866b954c9fe9df59c8"
+   "head": "b196eb0553a8ce2e3aa954daeb4aba54a5643ef7"
   },
   "KPG": {
    "completeness": "complete",
@@ -4460,7 +4460,7 @@
   "KRV": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "0058418075c7036db2f79ab7a5c4f5e8fbf545ca"
+   "head": "37ccf29657954718c1dfa6b30474c50301a22a8d"
   },
   "KSE-BVG": {
    "completeness": "complete",
@@ -4470,7 +4470,7 @@
   "KSG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "d317bdc9f9d288fff9b036a397756e22e5b17a9d"
+   "head": "a498d096759a948d137ad0b3c6fccbcd51460b54"
   },
   "KSchG": {
    "completeness": "complete",
@@ -4480,7 +4480,7 @@
   "KStG 1988": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "d9758ad0943857132efc3f147cd828e00c13e7d8"
+   "head": "0697841a00086ce42bd8e366eb50dce4f366583a"
   },
   "KTG": {
    "completeness": "complete",
@@ -4510,27 +4510,27 @@
   "KVG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "1c885fb44fc2e0bc864bcb28a9087509d3dc95db"
+   "head": "8a8cecdfe68a7a7aab93fffc40e1d902df910283"
   },
   "KVSG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "74db5fc9ca4948a1f6719f657565c003b19bb455"
+   "head": "1afa30d14a53075a81f6a939292cea2f969b6328"
   },
   "KartG 1988": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "4e44157d5555f5f1c6c89f16c93b4007548f11b8"
+   "head": "3d0cd21d3ad89b61d6bd0cc128e1f4d1ade3f1de"
   },
   "KartG 2005": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "a3710874c8003d03a8d7ec1048876b37b9ace8c3"
+   "head": "fc08443c2b6e99002a06acc53c4001900acadf25"
   },
   "KatFG 1996": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "81ea592a70aca65fe4aaf29151d60449efa03455"
+   "head": "f3e41226d7728792faeec33892e1408418ca3bc8"
   },
   "KberG": {
    "completeness": "complete",
@@ -4545,7 +4545,7 @@
   "KflG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "bde7fbeaa96cc7a7315687f979ec00f6de95fc89"
+   "head": "dbf02ede0d6a16c686f5f518484618502177f71c"
   },
   "KflG 1952": {
    "completeness": "complete",
@@ -4555,7 +4555,7 @@
   "KfzStG 1992": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "9e12e85cfcfba1d74f4b799fb092d2a3a3ef7536"
+   "head": "86c2175a45310597678b77571c3f2a61078e4932"
   },
   "KindRÄG 2001": {
    "completeness": "complete",
@@ -4677,7 +4677,7 @@
   "LDG 1984": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "08759c89808a0f05caa1c66f7ff2ea02896c91ca"
+   "head": "71433e4d40d9993920fbfb27130f8748583a4d09"
   },
   "LFAG.": {
    "action": "exclude",
@@ -4698,17 +4698,17 @@
   "LFG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "ee3666a17cff6d5f8e91cf5d5555c2354b407b43"
+   "head": "0a2e03a4ac9793aefb99ca7f7cacb08df57bb19c"
   },
   "LLDG 1985": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "58c745aa82b99676068c28f5915cb07170f4b711"
+   "head": "38c534129c15b06bde543dcdfaff39c2cf31fad7"
   },
   "LLVG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "7b905c60247dea42a0b62665d9dcbac8071743db"
+   "head": "a73d5096aba25b7a16c322b0374c83d0dad7be6f"
   },
   "LMG 1975": {
    "completeness": "complete",
@@ -4753,7 +4753,7 @@
   "LVG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "3a7d36a1bdc421d8ba01271941c8789d5f9bd85d"
+   "head": "58cd4fb2912fc9d88c351d33bcd9df6893c6daaa"
   },
   "LWA-G": {
    "completeness": "complete",
@@ -4813,7 +4813,7 @@
   "MEG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "4f8407b714fd9f6bda257954894f709d1e86d7df"
+   "head": "f9988834131d5e5dfc575242637a00ba6b06d6a1"
   },
   "MING": {
    "completeness": "complete",
@@ -4953,7 +4953,7 @@
   "MinBestG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "4bef2e80b89b89523ab1b09734e57526b4b5a30e"
+   "head": "0a7f743a0f01f3e8513a854771367e43b9b6c30b"
   },
   "MinStG 1981": {
    "completeness": "complete",
@@ -5008,7 +5008,7 @@
   "NEHG 2022": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "0a32c2e2cd59d4a865b54eee86658c3840b23220"
+   "head": "31c12092ac68b24a8ade246c888fd8c55a694937"
   },
   "NGZG": {
    "action": "flag",
@@ -5058,12 +5058,12 @@
   "NQR-Gesetz": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "8aefae5f3fc556e3c1780ef2adaa42f80fb4f414"
+   "head": "c4841d9cab2db7b075f00a03201edec5da14dfca"
   },
   "NRWO": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "75fc454eed84f2af9dc5549abcd47ccd11d3de88"
+   "head": "f1c1644a2289b2e11c0d5e41db8124b5ecc8f6ef"
   },
   "NRWO 1971": {
    "completeness": "complete",
@@ -5078,7 +5078,7 @@
   "NSchG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "3e5cb7915d0ecb235c9d14e46453f066bbbff609"
+   "head": "0f16d1450e5dcdde61680e3738800515e6ac191d"
   },
   "NTG": {
    "completeness": "complete",
@@ -5088,7 +5088,7 @@
   "NVG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "88e04c24e2cd5568622c71663956ff5b3f460cbd"
+   "head": "b8f9f01ec031c7883b8e1454432da10cc07ddb01"
   },
   "NVG 2020": {
    "completeness": "complete",
@@ -5103,7 +5103,7 @@
   "NoVAG 1991": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "5c3d62859f73e25a46157b2488a854a0d03b0de4"
+   "head": "9e66079152903ee9ccb3a130dfc80a4aecaa33ac"
   },
   "NormG 2016": {
    "completeness": "complete",
@@ -5134,7 +5134,7 @@
   "ODGV 2011": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "f364c621fa8b618af334c7f5de5037dcf5e435c0"
+   "head": "bb71b8f89f68923247062314ea85327aeef6c990"
   },
   "OGHG": {
    "completeness": "complete",
@@ -5164,7 +5164,7 @@
   "OpferFG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "d794cf8e83c5bdce101a666510f747c0de2b5eb2"
+   "head": "d53a4b7cd8b0afd5eb9b34d969fbb434880b2c33"
   },
   "OrgHG": {
    "completeness": "complete",
@@ -5204,7 +5204,7 @@
   "PG 1965": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "d79bd16bfb0695d17a91692123a0af8ac65596ff"
+   "head": "e62a6cb051096931a43a56b0ba4afc24c4c5770f"
   },
   "PGSG": {
    "completeness": "complete",
@@ -5259,7 +5259,7 @@
   "PRIKRAF-G": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "1554e434a486aad4770bfd8e1287a30fba883de4"
+   "head": "50f4ba4e363c2f658ad523492bb1e5e0ce54db3d"
   },
   "PSG": {
    "completeness": "complete",
@@ -5279,7 +5279,7 @@
   "PSV 2019": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "0c3867c870dd45a732cdcffcc113e1593af4357e"
+   "head": "e3122463f149e05599bff9b1dcb9eb228ff8937e"
   },
   "PStG": {
    "completeness": "complete",
@@ -5294,7 +5294,7 @@
   "PTG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "efea60173908174fc998bf4d7311d03d1eb87c06"
+   "head": "e2f7dc9006c2c2ec736fd61136b4daebd75eca1b"
   },
   "PTSG": {
    "completeness": "complete",
@@ -5439,7 +5439,7 @@
   "ProkG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "92689264892d2c6316498c60b745edcd1e7f17ff"
+   "head": "6ece97d1aeb62409f8c5ab8549cab16505c750ff"
   },
   "PubFG": {
    "completeness": "complete",
@@ -5499,17 +5499,17 @@
   "RGG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "8dcabd697f4234cafd0059b7b85fec2f695ac026"
+   "head": "fe2949da802ef28b6b6f84b3987d8fdbfdb02a6b"
   },
   "RGV": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "368755eba2c2f952e63006d441d7863b3ec13933"
+   "head": "819b5764deb96d783201cd29e34b95e6b3b39f47"
   },
   "RHG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "fc4fde041f558946dbdc515303a42e81784864bb"
+   "head": "dfc58041af1a434e3df9663349cb0cacc8580d4d"
   },
   "RKEG": {
    "completeness": "complete",
@@ -5539,7 +5539,7 @@
   "RStDG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "bf99218a30b2e8b7bdd797960f1a7dabb47ac65d"
+   "head": "006a36c7874b0b0a9f4037c2bf4e1f3a14ec932a"
   },
   "RW-VG": {
    "completeness": "complete",
@@ -5559,7 +5559,7 @@
   "RegZG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "d1ef61909016964e15daeb89dbf33d6bd8d86705"
+   "head": "39003c44b19bcd04a1d92b905c2e6270bf28e296"
   },
   "RezeptPG": {
    "completeness": "complete",
@@ -5579,12 +5579,12 @@
   "SAG 2022": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "632c1dfb5e7077802d7d4c755b637ccc8bba6397"
+   "head": "c561a9285f35af6a7b8b4952956d48784d5cffa4"
   },
   "SAG 2025": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "26b7c1834dcfe3033e6bb4f20e05ee1f107a464d"
+   "head": "0deae2709f4a02a274cea349f990f5aac4054bb7"
   },
   "SBBG": {
    "completeness": "complete",
@@ -5619,7 +5619,7 @@
   "SFBG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "264d27631dd061b1c61492433decf56148c9d323"
+   "head": "a363d116760baa6faa0eadc21e18448e78fe7e70"
   },
   "SH-GG": {
    "completeness": "complete",
@@ -5679,7 +5679,7 @@
   "STAVO": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "654e126bd2e6dc3a309904404379a7b807d83267"
+   "head": "0f073dffd4eacea7ce5d6af42250e516ff14d71a"
   },
   "STS-VVG": {
    "completeness": "complete",
@@ -6084,7 +6084,7 @@
   "TNG 2011": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "ad4f0f7faae2eed00cbf72f00921dfe8b41295a0"
+   "head": "406da1a8b7fb08044bf14b94e32d0db5d6e52b0d"
   },
   "TNRSG": {
    "completeness": "complete",
@@ -6159,7 +6159,7 @@
   "TÄKamG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "ab64aac447b46787c0500a536ac23f4a36f767f6"
+   "head": "b5df2898f32408024a675b4406ab9cd9a09e9990"
   },
   "UBASG": {
    "completeness": "complete",
@@ -6179,7 +6179,7 @@
   "UFG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "2cd399a9b195aab8975535d356127d15ea19cc33"
+   "head": "d48b468765e9a4fe012484dbf808f7450ed2ad83"
   },
   "UFSG": {
    "action": "flag",
@@ -6289,7 +6289,7 @@
   "UVP-G 2000": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "f0fd4b2c59229c12335f8d96fba1a0fd62db9866"
+   "head": "ac3dcaa12d5cdc7ad31b96fa0a6a92bf6f5d80d1"
   },
   "UWFG": {
    "completeness": "complete",
@@ -6344,7 +6344,7 @@
   "UrhG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "480de65ef63911cdf9153a1d5dfc44b80015de76"
+   "head": "028f857a0b873875e1bf2a7b09d22118ae13d6f9"
   },
   "UrhG-Nov. 1996": {
    "completeness": "complete",
@@ -6384,7 +6384,7 @@
   "VBG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "f2d6d5dc7303aee1cc466b6b75f69a4fc02ebbf1"
+   "head": "414677e0fa8691d08829d43790f136efb64b5c74"
   },
   "VBKG": {
    "completeness": "complete",
@@ -6394,7 +6394,7 @@
   "VBV 2011": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "d618ea386dfcf38037535d7c90aaf1cba032f11a"
+   "head": "52315385c6515c534a04cf0a2ad1162e1446495a"
   },
   "VBefrG": {
    "completeness": "complete",
@@ -6449,7 +6449,7 @@
   "VKrG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "be48f3e1f3e213c04330573a3226652b29b3c56a"
+   "head": "0504609703c771d04beb648dd55f85832cbb88e0"
   },
   "VLÖ-G": {
    "completeness": "complete",
@@ -6464,7 +6464,7 @@
   "VNG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "869bda5c7d4d60b93a96c3a18b5da519f112e214"
+   "head": "cf05d55f0232230775fa5df724a408ea18c58705"
   },
   "VOEG": {
    "completeness": "complete",
@@ -6479,7 +6479,7 @@
   "VPDG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "3a0af6bd0c7983c6b0f48397f23eb4085f310455"
+   "head": "627622700b8f10e8413e4d0a86ce2addcbcbe236"
   },
   "VPG": {
    "completeness": "complete",
@@ -6554,7 +6554,7 @@
   "VersStG 1953": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "5d1a28dec73fd1de3a117f89fd95177638048117"
+   "head": "24e9b14387b6a679fde6709050e7c53f317a71e3"
   },
   "VersVG": {
    "completeness": "complete",
@@ -6609,7 +6609,7 @@
   "VoGrG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "86227c5b0373a0eae79ec72ef3d636bf2fba5362"
+   "head": "3ce1982191217b387d5fed61c725fe4e9c3ed779"
   },
   "VwGG": {
    "completeness": "complete",
@@ -6704,7 +6704,7 @@
   "WG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "de822f2b49b8d4bfa8ca51841d9640a0ac86e1da"
+   "head": "53f4401bbdee9b23e02154f6f8446a4e4ec21159"
   },
   "WG 2001": {
    "completeness": "complete",
@@ -6734,7 +6734,7 @@
   "WKG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "3ade6733038ada14c39372871d64418842116a13"
+   "head": "4cb3f4e3daf5e1939c7d9d300d3d835b11b9ee52"
   },
   "WKLG": {
    "completeness": "complete",
@@ -6749,7 +6749,7 @@
   "WRG 1959": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "25a43dabdeae671f44f941d9e83ae5e89942ff80"
+   "head": "f07b2e28be8b68d9e758ca8c142da8024ce810d8"
   },
   "WSG": {
    "completeness": "complete",
@@ -6876,7 +6876,7 @@
   "ZZG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "58109eb36371c04c2d29b8fb6c43fd9027266c19"
+   "head": "3048794fb1c1e30407fc68a742965357857a0e60"
   },
   "ZaBiStaG": {
    "completeness": "complete",
@@ -6976,12 +6976,12 @@
   "ÖSG": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "7e044f4a66058cba6b17ecde0eaf74db05fc4fe3"
+   "head": "8a9dfb7011ad239302e24a9048b25fa03bda53e5"
   },
   "ÖSG 2012": {
    "completeness": "complete",
    "evidence": "harvest_report",
-   "head": "6c443e8a99bf4adc241b5a50e299ff88822f78cc"
+   "head": "dccd8f3fda02e433c1a6e7cb4b30b19c7d2e1c03"
   },
   "ÜHG": {
    "completeness": "complete",

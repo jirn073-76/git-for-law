@@ -823,3 +823,18 @@ def test_impressum_keeps_the_legal_notice_when_the_data_cannot_be_loaded(page):
     page.unroute("**/api/meta")
     page.get_by_role("button", name="Erneut versuchen").click()
     expect(page.locator("main")).to_contain_text("Datenstand: 15.05.2026")
+
+
+def test_tables_render_as_real_tables(page, base_url):
+    page.goto(f"{base_url}/law/ABGB")
+    table = page.locator(".law-table").first
+    expect(table).to_be_visible()
+    header = table.locator("thead tr").first.locator("th")
+    expect(header.nth(0)).to_have_text("Rubrik")
+    expect(header.nth(0)).to_have_attribute("rowspan", "2")
+    expect(header.nth(1)).to_have_text("Jahr")
+    expect(header.nth(1)).to_have_attribute("colspan", "3")
+    # Second header row carries the years, the data rows are below it.
+    expect(table.locator("thead tr").nth(1).locator("th").nth(0)).to_have_text("2026")
+    expect(table.locator("tbody tr").first.locator("td").nth(0)).to_have_text("01")
+    assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")

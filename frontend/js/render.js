@@ -280,8 +280,37 @@ export function fassung(law, version, sections) {
 const sectionText = (section, i) => `
   <section class="law-section" id="section-${i}">
     <h3>${esc(section.heading)}</h3>
-    ${splitParagraphs(section.body).map((text) => `<p class="absatz">${esc(text)}</p>`).join('')}
+    ${section.blocks?.length
+      ? section.blocks.map(sectionBlock).join('')
+      : splitParagraphs(section.body).map((text) => `<p class="absatz">${esc(text)}</p>`).join('')}
   </section>`;
+
+function sectionBlock(block) {
+  if (block.type === 'table') return tableBlock(block);
+  if (block.type === 'list') {
+    return (block.items || []).map((item) => {
+      const symbol = item.symbol ? `${item.symbol} ` : '';
+      return `<p class="absatz">${esc(symbol + (item.text || ''))}</p>`;
+    }).join('');
+  }
+  return `<p class="absatz">${esc(block.text || '')}</p>`;
+}
+
+function tableBlock(block) {
+  const rows = block.rows || [];
+  // A first row with a colspan is a grouped header, and the row below it belongs to the header too.
+  const headCount = rows[0]?.some((cell) => (cell.colspan || 1) > 1) ? 2 : 1;
+  const cell = (c, tag) => {
+    // Numbers must not break across lines; the wrapper scrolls instead.
+    const cls = /^[\d.,\s-]+$/.test(c.text) ? ' class="num"' : '';
+    return `<${tag}${cls} colspan="${c.colspan || 1}" rowspan="${c.rowspan || 1}">${esc(c.text)}</${tag}>`;
+  };
+  const header = rows.slice(0, headCount)
+    .map((row) => `<tr>${row.map((c) => cell(c, 'th')).join('')}</tr>`).join('');
+  const body = rows.slice(headCount)
+    .map((row) => `<tr>${row.map((c) => cell(c, 'td')).join('')}</tr>`).join('');
+  return `<div class="table-wrap"><table class="law-table"><thead>${header}</thead><tbody>${body}</tbody></table></div>`;
+}
 
 /* Diff */
 

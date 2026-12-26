@@ -25,6 +25,19 @@ def _p(n: int, text: str = "") -> dict:
     return section(f"§_{n}", f"§ {n}. {text or 'Text ' + str(n)}")
 
 
+def _with_table(sec: dict) -> dict:
+    return {**sec, "body_blocks": [
+        {"type": "text", "text": sec["body"]},
+        {"type": "table", "rows": [
+            [{"text": "Rubrik", "colspan": 1, "rowspan": 2}, {"text": "Jahr", "colspan": 3, "rowspan": 1}],
+            [{"text": "2026", "colspan": 1, "rowspan": 1}, {"text": "2027", "colspan": 1, "rowspan": 1},
+             {"text": "2028", "colspan": 1, "rowspan": 1}],
+            [{"text": "01", "colspan": 1, "rowspan": 1}, {"text": "79", "colspan": 1, "rowspan": 1},
+             {"text": "80", "colspan": 1, "rowspan": 1}, {"text": "81", "colspan": 1, "rowspan": 1}],
+        ]},
+    ]}
+
+
 def build_sample_corpus(data):
     """A small corpus with every shape that broke the public site or could break it."""
     laws = data / "laws"
@@ -33,9 +46,9 @@ def build_sample_corpus(data):
     # Commits are NOT in date order, one date is committed twice, one version lies after the snapshot.
     make_law(laws, "ABGB", [
         ("2026-01-01", "JGS Nr. 946/1811 zuletzt geändert durch BGBl. I Nr. 11/2025",
-         {"§_1": _p(1), "§_2": _p(2, "neu gefasst"), "§_3": _p(3)}),
+         {"§_1": _p(1), "§_2": _p(2, "neu gefasst"), "§_3": _with_table(_p(3))}),
         ("2028-07-01", "JGS Nr. 946/1811 zuletzt geändert durch BGBl. I Nr. 59/2025",
-         {"§_1": _p(1), "§_2": _p(2, "neu gefasst"), "§_3": _p(3), "§_4": _p(4)}),
+         {"§_1": _p(1), "§_2": _p(2, "neu gefasst"), "§_3": _with_table(_p(3)), "§_4": _p(4)}),
         ("1812-01-01", "JGS Nr. 946/1811", {"§_1": _p(1), "§_2": _p(2, "veraltet")}),
         ("1812-01-01", "JGS Nr. 946/1811", {"§_1": _p(1), "§_2": _p(2)}),
     ])

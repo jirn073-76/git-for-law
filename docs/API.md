@@ -106,8 +106,11 @@ The list entry plus `versions_count` (equal to `versions`) and `versions_list`, 
 ## GET /api/laws/{abbrev}/sections?date=YYYY-MM-DD
 
 The wording stored for that version, in reading order.
-`[{"section_id", "heading", "body", "section_type"}]`. `body` keeps line breaks (`\n`) between
-paragraphs and list items.
+`[{"section_id", "heading", "body", "blocks", "section_type"}]`. `body` keeps line breaks (`\n`)
+between paragraphs and list items. `blocks` is the structured form: `{"type": "text", "text"}`,
+`{"type": "list", "style", "items": [{"symbol", "text"}]}` and
+`{"type": "table", "rows": [[{"text", "colspan", "rowspan"}, ...]]}`. Tables are flattened into
+`body` as one line per row with cells joined by ` | `; use `blocks` to render a real table.
 
 ## GET /api/laws/{abbrev}/diff?from=YYYY-MM-DD&to=YYYY-MM-DD
 

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-25T23:17:14Z",
+ "generated_at": "2026-12-26T04:53:27Z",
  "snapshot_date": "2026-12-25",
  "source": {
   "name": "Rechtsinformationssystem des Bundes (RIS), Bundesrecht konsolidiert",
@@ -31,7 +31,7 @@
   "snapshot": "2026-12-25",
   "harvest_report": {
    "first_law_harvested_at": "2026-12-25T11:15:00Z",
-   "last_law_harvested_at": "2026-12-25T23:15:25Z",
+   "last_law_harvested_at": "2026-12-26T04:50:09Z",
    "user_agent": "git-for-law/0.2 (+https://github.com/jirn073-76/git-for-law; d.ramadani@ieee.org)"
   },
   "summary": {
@@ -113,9 +113,9 @@
    "evidence": "harvest_report"
   }
  ],
- "corpus_fingerprint": "sha256:de055f8caeba0c47e70aad93d5797007d2b7e036f45b514aad96f4f4fbf961ae",
+ "corpus_fingerprint": "sha256:bff3d3bce9d75538a0b5c8b84a4cf14c4ed0e34a17c43b7d084d9b247eaf380f",
  "files": {
   "laws_index.json": "sha256:213f46c07222503815cb0ba64b726b985cfae48d54e05252ea6449a23cd7d3c4",
-  "versions_index.json": "sha256:39c906d037dc15edef463ceff19833489600e232e84e5e5b1114eb7456d83243"
+  "versions_index.json": "sha256:65a7044352ef834d913dd51cdba41e05a6028d810fa485264ef3cc43cc9bc866"
  }
 }
