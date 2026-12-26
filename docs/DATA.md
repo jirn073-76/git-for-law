@@ -101,6 +101,14 @@ after lists, collapsed equally-labelled documents, placeholder labels, capped li
 defects of the old harvest code, not of RIS, and are fixed in the current pipeline. The audit
 figures for the current corpus are in `verification/README.md`.
 
+## Offline quality check
+
+`scripts/check_corpus.py` validates the whole corpus without contacting RIS: repository
+integrity, version dates and section counts against the cached listings, and every stored
+section against an independent re-read of its cached XML. The 2026-12-26 run covered all
+3,097,748 section instances and found no substantial deviations. See
+`verification/results/corpus_check_2026-12-26.json`.
+
 ## Rebuilding the corpus from RIS
 
 Read https://www.ris.bka.gv.at/UI/Ogd.aspx first. RIS requires:

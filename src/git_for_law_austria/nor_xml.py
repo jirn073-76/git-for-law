@@ -222,7 +222,7 @@ def parse_nor_xml(xml_text: str, nor_id: str, apa: str = "") -> dict:
                     if t:
                         heading_parts.append(t)
 
-            elif tag in ("absatz", "listelem", "schlussteil", "schluss", "beschr"):
+            elif tag in ("absatz", "listelem", "schlussteil", "schluss", "beschr", "abstand"):
                 if ct != "text":
                     continue
                 pieces = _split_at_tables(child)

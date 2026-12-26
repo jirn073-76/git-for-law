@@ -338,3 +338,15 @@ class TestUnstableListing:
         docs.insert(2, docs[1])
         refs = nor_xml.fetch_listing(FakeClient(docs, page_size=3), {"Gesetzesnummer": GSN})
         assert len(refs) == 6
+
+
+class TestSpacingParagraphs:
+    def test_list_items_in_abstand_are_kept(self):
+        xml = document(absatz("§ 3. Anfechtbar sind:") + '<abstand ct="text">3. die Sicherstellung des Heiratsgutes.</abstand>')
+        parsed = nor_xml.parse_nor_xml(xml, "NOR1", "§ 3")
+        assert "3. die Sicherstellung des Heiratsgutes." in parsed["body"]
+
+
+def test_anfo_third_item_is_not_lost():
+    parsed = nor_xml.parse_nor_xml(fixture_xml("NOR12023209"), "NOR12023209", "§ 3")
+    assert "3. die Sicherstellung oder Rückstellung des Heiratsgutes" in parsed["body"]

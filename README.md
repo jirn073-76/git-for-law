@@ -73,6 +73,15 @@ Check a running instance (exit status 1 on any inconsistency):
 python scripts/check_site.py --base http://127.0.0.1:8081
 ```
 
+Check the data itself, offline, over the whole corpus (uses the cached RIS listings and XML):
+
+```bash
+python scripts/check_corpus.py --out verification/results/corpus_check.json
+```
+
+It compares every version's dates and section counts with the cached RIS listings and every
+stored section with an independent re-read of its source document.
+
 Deployment as a container: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). API: [docs/API.md](docs/API.md).
 
 ## Build the data

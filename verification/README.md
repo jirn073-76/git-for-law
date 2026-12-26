@@ -233,6 +233,17 @@ wait two seconds between requests. No announcement was sent.
   present because each law's complete RIS listing was read.
 * Whether days on which provisions only cease to be in force matter for a reader of a given law.
 * The meaning of `9000-01-01` against official RIS documentation.
+* Offline whole-corpus check on 2026-12-26 (`scripts/check_corpus.py`,
+  `results/corpus_check_2026-12-26.json`): all 1,357 laws and all 24,651 versions, no RIS
+  traffic. Every version's section count matches the cached RIS listing; the 47 differences are
+  documents without provision text (annotations and stubs, for example "ARTIKEL II (Anm.: ...)"
+  in NSchG and "Anlage 1 bleibt frei" in EisbBBV), classified rather than counted as gaps. Zero
+  empty bodies, zero placeholder ids, zero unsupported version dates. All 3,097,748 section
+  instances were compared with an independent re-read of their cached XML (no use of the
+  pipeline's parser): zero substantial wording deviations. This check found and fixed a real
+  defect first: RIS puts some provision text in `<abstand>`, which the parser ignored (AnfO § 3
+  lost its third list item). 870 laws containing such documents were rebuilt. Remaining minor
+  deviations are repeated labels only. The 32 missing dates are the disclosed no-text dates.
 * Table rendering follow-up on 2026-12-26: RIS marks grouped table headers with colspan/rowspan,
   which the parser had discarded, so tables read as pipe-joined lines. The parser now stores cells
   with their spans, the sections endpoint returns the structured `blocks`, and the frontend renders
