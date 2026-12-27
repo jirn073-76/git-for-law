@@ -16,7 +16,7 @@ import requests
 
 MIN_INTERVAL = 2.0
 # Lower bound even for a rate agreed with the RIS operators.
-AGREED_MIN_INTERVAL = 0.5
+AGREED_MIN_INTERVAL = 0.3
 MAX_ATTEMPTS = 4
 TIMEOUT = (15, 60)
 VIENNA = ZoneInfo("Europe/Vienna")

@@ -796,7 +796,7 @@ class TestAgreedRate:
             ris_client.RisClient("ua/1", min_interval=0.75)
         assert ris_client.RisClient("ua/1", min_interval=0.75, rate_agreed=True).min_interval == 0.75
         with pytest.raises(ValueError):
-            ris_client.RisClient("ua/1", min_interval=0.1, rate_agreed=True)
+            ris_client.RisClient("ua/1", min_interval=0.2, rate_agreed=True)
 
     def test_agreed_rate_spaces_requests_but_keeps_the_long_backoff(self):
         clock = FakeClock()
@@ -812,6 +812,7 @@ class TestAgreedRate:
 
     def test_cli_passes_the_agreed_interval(self, paths):
         seen = {}
+
 
         def factory(user_agent, guard, **kwargs):
             seen.update(kwargs)

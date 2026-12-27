@@ -379,7 +379,7 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
                              "agreement of the RIS operators")
     parser.add_argument("--agreed-interval", type=float, metavar="SECONDS",
                         help="pause between requests if the RIS operators agreed to less than the "
-                             "published two seconds (minimum 0.5); requests stay sequential")
+                             "published two seconds (minimum 0.3); requests stay sequential")
     parser.add_argument("--user-agent", default=USER_AGENT, help="default: %(default)s")
     parser.add_argument("--laws-dir", type=Path, help="where to write the law repositories")
     parser.add_argument("--cache-dir", type=Path,
