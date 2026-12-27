@@ -377,6 +377,9 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument("--allow-office-hours", action="store_true",
                         help="send requests outside the hours RIS permits; only with the "
                              "agreement of the RIS operators")
+    parser.add_argument("--agreed-interval", type=float, metavar="SECONDS",
+                        help="pause between requests if the RIS operators agreed to less than the "
+                             "published two seconds (minimum 0.5); requests stay sequential")
     parser.add_argument("--user-agent", default=USER_AGENT, help="default: %(default)s")
     parser.add_argument("--laws-dir", type=Path, help="where to write the law repositories")
     parser.add_argument("--cache-dir", type=Path,
@@ -431,7 +434,9 @@ def main(
         if not args.allow_office_hours and not allowed_now(now()):
             raise OutsidePermittedHours(HOURS_RULE)
 
-    client = client_factory(args.user_agent, guard=guard)
+    rate = {} if args.agreed_interval is None else {
+        "min_interval": args.agreed_interval, "rate_agreed": True}
+    client = client_factory(args.user_agent, guard=guard, **rate)
     done = load_checkpoint(paths.checkpoint)
     if args.only:
         pending = [(gsn_by_abbrev[args.only], args.only)]

@@ -25,3 +25,6 @@ data/harvest_report.json
 data/versions_index.json
 data/laws-next/
 data/laws-may2026/
+data/laws-full-next/
+data/full_checkpoint.json
+data/full_harvest_report.json

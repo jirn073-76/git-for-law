@@ -15,6 +15,8 @@ from zoneinfo import ZoneInfo
 import requests
 
 MIN_INTERVAL = 2.0
+# Lower bound even for a rate agreed with the RIS operators.
+AGREED_MIN_INTERVAL = 0.5
 MAX_ATTEMPTS = 4
 TIMEOUT = (15, 60)
 VIENNA = ZoneInfo("Europe/Vienna")
@@ -71,9 +73,12 @@ class RisClient:
         session: Optional[requests.Session] = None,
         *,
         guard: Optional[Callable[[], None]] = None,
+        rate_agreed: bool = False,
     ):
-        if min_interval < MIN_INTERVAL:
-            raise ValueError(f"RIS allows one request every {MIN_INTERVAL} seconds at most")
+        floor = AGREED_MIN_INTERVAL if rate_agreed else MIN_INTERVAL
+        if min_interval < floor:
+            raise ValueError(f"at least {floor} seconds between requests; below {MIN_INTERVAL} "
+                             "only with the agreement of the RIS operators")
         self.min_interval = min_interval
         self.requests_made = 0
         self._clock = clock
@@ -102,7 +107,8 @@ class RisClient:
                 if last or not (resp.status_code == 429 or resp.status_code >= 500):
                     resp.raise_for_status()
                     return resp
-            self._sleep(self.min_interval * 2 ** attempt)
+            # Back off from the published interval, however fast the agreed rate is.
+            self._sleep(max(self.min_interval, MIN_INTERVAL) * 2 ** attempt)
         raise AssertionError("unreachable")
 
     def _send(self, method: str, url: str, **kwargs) -> requests.Response:

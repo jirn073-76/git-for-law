@@ -788,3 +788,35 @@ class TestUndatedDocuments:
     def test_head_is_recorded_at_build_time(self, paths):
         entry = pipeline.process_law(GSN, "B-VG", FakeClient(BVG), paths)
         assert entry["head"] == corpus.head_commit(paths.laws_dir / "B-VG")
+
+
+class TestAgreedRate:
+    def test_faster_rate_needs_the_explicit_opt_in(self):
+        with pytest.raises(ValueError):
+            ris_client.RisClient("ua/1", min_interval=0.75)
+        assert ris_client.RisClient("ua/1", min_interval=0.75, rate_agreed=True).min_interval == 0.75
+        with pytest.raises(ValueError):
+            ris_client.RisClient("ua/1", min_interval=0.1, rate_agreed=True)
+
+    def test_agreed_rate_spaces_requests_but_keeps_the_long_backoff(self):
+        clock = FakeClock()
+        client = ris_client.RisClient(
+            "ua/1", min_interval=0.75, rate_agreed=True, clock=clock.time, sleep=clock.sleep,
+            session=FakeSession(clock, [200, 200, 429, 200]),
+        )
+        client.get("https://example.org/a")
+        client.get("https://example.org/b")
+        assert clock.slept == [0.75]
+        client.get("https://example.org/c")
+        assert max(clock.slept) >= 4.0
+
+    def test_cli_passes_the_agreed_interval(self, paths):
+        seen = {}
+
+        def factory(user_agent, guard, **kwargs):
+            seen.update(kwargs)
+            return FakeClient(BVG, guard=guard)
+
+        argv = ["--announced", "--agreed-interval", "0.75"]
+        assert pipeline.main(argv, paths=paths, client_factory=factory, now=lambda: NIGHT) == 0
+        assert seen == {"min_interval": 0.75, "rate_agreed": True}
