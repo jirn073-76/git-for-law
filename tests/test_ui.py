@@ -229,7 +229,8 @@ def test_large_list_renders_and_filters_quickly(page, site):
     laws = [{**template, "abbrev": f"Gesetz {n}", "name": f"Bundesgesetz Nummer {n}"} for n in range(1400)]
     page.route("**/api/laws", fulfill_json(laws))
     page.goto("/")
-    expect(page.locator(".law-card")).to_have_count(1400)
+    expect(page.locator(".law-card")).to_have_count(300)
+    expect(page.locator("#page-info")).to_have_text("Seite 1 von 5")
     page.get_by_role("searchbox").fill("nummer 139")
     expect(page.locator("#hit-count")).to_have_text("11 von 1400 Vorschriften", timeout=1500)
 
@@ -838,3 +839,27 @@ def test_tables_render_as_real_tables(page, base_url):
     expect(table.locator("thead tr").nth(1).locator("th").nth(0)).to_have_text("2026")
     expect(table.locator("tbody tr").first.locator("td").nth(0)).to_have_text("01")
     assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
+
+
+def test_pagination_keeps_dom_small_and_search_covers_all_laws(page, base_url):
+    import json as _json
+
+    fake = [{"abbrev": f"LAW{i:04d}", "name": f"Testgesetz {i:04d}", "versions": 2, "sections": 5,
+             "shown_fassung_vom": "2025-01-01", "latest_fassung_vom": "2025-01-01",
+             "newest_fassung_vom": "2025-01-01", "synthetic": False, "completeness": "complete"}
+            for i in range(1, 701)]
+
+    def route_list(route):
+        route.fulfill(status=200, content_type="application/json", body=_json.dumps(fake))
+
+    page.route("**/api/laws", route_list)
+    page.goto(base_url)
+    expect(page.locator("a.law-card")).to_have_count(300)
+    expect(page.locator("#page-info")).to_have_text("Seite 1 von 3")
+    page.locator('button[data-page="next"]').click()
+    expect(page.locator("#page-info")).to_have_text("Seite 2 von 3")
+    expect(page.locator("a.law-card").first).to_contain_text("LAW0301")
+    # Search across all 700, not just the current page.
+    page.fill("#search", "LAW0699")
+    expect(page.locator("a.law-card")).to_have_count(1)
+    expect(page.locator("a.law-card").first).to_contain_text("LAW0699")

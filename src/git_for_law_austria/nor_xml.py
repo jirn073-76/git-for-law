@@ -241,9 +241,7 @@ def parse_nor_xml(xml_text: str, nor_id: str, apa: str = "") -> dict:
                 _process_list(child, blocks)
 
             elif tag == "table":
-                block = _table_block(child)
-                if block:
-                    blocks.append(block)
+                blocks.extend(_table_blocks(child))
 
             elif tag == "abschnitt":
                 _process_children(child)
@@ -290,26 +288,49 @@ def _cell_text(cell) -> str:
     return " ".join("".join(parts).split())
 
 
-def _table_block(table) -> Optional[dict]:
-    """Block for a <table>, or None if it is empty or belongs to the metadata of the document."""
+def _table_blocks(table) -> list[dict]:
+    """Blocks for a <table>: normally one table block.
+
+    RIS sometimes puts whole paragraphs and further tables inside a single layout
+    cell. Such cells are emitted in document order as text and inner table blocks
+    instead of being flattened into one run-on cell.
+    """
     content_types = {elem.get("ct") for elem in table.iter() if elem.get("ct")}
     if content_types and "text" not in content_types:
-        return None
-    rows = []
+        return []
+    out: list[dict] = []
+    pending: list[list[dict]] = []
+
+    def flush():
+        if pending:
+            out.append({"type": "table", "rows": list(pending)})
+            pending.clear()
+
     for tr in _table_rows(table):
-        cells = []
-        for cell in tr:
-            if strip_ns(cell.tag) not in ("td", "th"):
-                continue
-            cells.append({
-                "text": _cell_text(cell),
-                # RIS uses these for grouped headers (e.g. one "Jahr" over four year columns).
-                "colspan": int(cell.get("colspan", "1") or 1),
-                "rowspan": int(cell.get("rowspan", "1") or 1),
-            })
-        if any(c["text"] for c in cells):
-            rows.append(cells)
-    return {"type": "table", "rows": rows} if rows else None
+        tds = [c for c in tr if strip_ns(c.tag) in ("td", "th")]
+        complex_row = any(any(strip_ns(x.tag) == "table" for x in cell) for cell in tds)
+        if complex_row:
+            flush()
+            for cell in tds:
+                for piece in _split_at_tables(cell):
+                    if isinstance(piece, str):
+                        if piece.strip():
+                            out.append({"type": "text", "text": piece.strip()})
+                    else:
+                        out.append(piece)
+        else:
+            cells = []
+            for cell in tds:
+                cells.append({
+                    "text": _cell_text(cell),
+                    # RIS uses these for grouped headers (e.g. one "Jahr" over four year columns).
+                    "colspan": int(cell.get("colspan", "1") or 1),
+                    "rowspan": int(cell.get("rowspan", "1") or 1),
+                })
+            if any(c["text"] for c in cells):
+                pending.append(cells)
+    flush()
+    return out
 
 
 def _split_at_tables(elem) -> list:
@@ -328,9 +349,7 @@ def _split_at_tables(elem) -> list:
         for child in node:
             if strip_ns(child.tag) == "table":
                 flush()
-                block = _table_block(child)
-                if block:
-                    pieces.append(block)
+                pieces.extend(_table_blocks(child))
             else:
                 walk(child)
             buffer.append(child.tail or "")
@@ -379,7 +398,7 @@ def _process_items(tag: str, list_elem, blocks: list) -> None:
     for li in list_elem:
         li_tag = strip_ns(li.tag)
         if li_tag == "table":
-            pieces, symbol = [_table_block(li)], ""
+            pieces, symbol = _table_blocks(li), ""
         elif li_tag == "listelem" and li.get("ct") == "text":
             pieces = _split_at_tables(li)
             sym = li.find(f"{{{NAMESPACE}}}symbol")
@@ -426,10 +445,8 @@ def _process_list(list_elem, blocks):
             flush()
             _process_list(child, blocks)
         elif tag == "table":
-            block = _table_block(child)
-            if block:
-                flush()
-                blocks.append(block)
+            flush()
+            blocks.extend(_table_blocks(child))
     flush()
 
 

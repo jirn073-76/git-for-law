@@ -123,7 +123,7 @@ async function showList(present) {
     if (!laws) present(render.loadingPage(render.LIST_TITLE), { final: false });
     const [, list] = await Promise.all([loadMeta(), laws ?? api.listLaws()]);
     laws = list;
-    if (present(render.listPage(sort))) updateList();
+    if (present(render.listPage(sort))) updateList({ resetPage: true });
   } catch (err) {
     present(render.loadErrorPage(render.LIST_TITLE));
     rethrowUnlessApiError(err);
@@ -182,15 +182,28 @@ const COMPARE = {
   sections: (a, b) => b.sections - a.sections || byName(a, b),
 };
 let sort = 'name';
+// Full-universe corpora have ~15,000 laws; rendering them all at once blocks the page for seconds.
+const PAGE_SIZE = 300;
+let pageIndex = 0;
 
-function updateList() {
+function updateList({ resetPage = false } = {}) {
   const query = search.value.trim();
   const needle = query.toLowerCase();
   const hits = laws
-    .filter((law) => `${law.abbrev}\n${law.name}`.toLowerCase().includes(needle))
+    .filter((law) => `${law.abbrev.replaceAll('_', ' ')}\n${law.abbrev}\n${law.name}`.toLowerCase().includes(needle))
     .sort(COMPARE[sort]);
+  const pages = Math.max(1, Math.ceil(hits.length / PAGE_SIZE));
+  pageIndex = resetPage ? 0 : Math.min(Math.max(pageIndex, 0), pages - 1);
   document.getElementById('hit-count').textContent = render.hitCount(hits.length, laws.length, query);
-  document.getElementById('law-list').innerHTML = render.lawList(hits, query);
+  const slice = hits.slice(pageIndex * PAGE_SIZE, (pageIndex + 1) * PAGE_SIZE);
+  document.getElementById('law-list').innerHTML =
+    render.lawList(slice, query) + render.pagination(pages, pageIndex + 1, hits.length);
+}
+
+function goToPage(target) {
+  pageIndex = target === 'prev' ? pageIndex - 1 : target === 'next' ? pageIndex + 1 : Number(target) - 1;
+  updateList();
+  document.getElementById('hit-count')?.scrollIntoView({ block: 'start' });
 }
 
 function onSearch() {
@@ -198,7 +211,7 @@ function onSearch() {
     // Clearing the field on another page is no search.
     if (search.value.trim()) navigate('/', { focus: false });
   } else if (document.getElementById('law-list')) {
-    updateList();
+    updateList({ resetPage: true });
   }
 }
 
@@ -207,7 +220,7 @@ function setSort(key) {
   content.querySelectorAll('.sort-opt').forEach((button) => {
     button.setAttribute('aria-pressed', String(button.dataset.sort === key));
   });
-  updateList();
+  updateList({ resetPage: true });
 }
 
 /* Detail: selected versions */
@@ -315,6 +328,8 @@ function onClick(event) {
     onVersionClick(button.dataset.date, event.shiftKey);
   } else if (button.dataset.sort) {
     setSort(button.dataset.sort);
+  } else if (button.dataset.page) {
+    goToPage(button.dataset.page);
   } else if (button.dataset.retry === 'page') {
     route({ focus: true });
   } else if (button.dataset.retry === 'result') {

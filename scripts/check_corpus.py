@@ -78,40 +78,31 @@ def independent_xml_text(xml_text: str) -> str:
         return ""
     parts = []
 
-    def walk(elem):
+    def walk(elem, in_table=False):
+        tag = elem.tag.split("}", 1)[-1]
         if elem.get("ct") in METADATA_CT:
             return
-        tag = elem.tag.split("}", 1)[-1]
-        if tag in SKIP_ELEMENTS:
+        if not in_table and tag in SKIP_ELEMENTS:
+            # Page running headers, footers and tables of contents (outside tables).
             return
         if tag == "ueberschrift" and elem.get("typ") == "titel":
             return
-        # Only provision text counts: editorial notes (beachte, dates, keywords) are
-        # dropped by the pipeline on purpose. This is a different traversal than the
-        # block parser, so dropped tables or closing words still show up.
-        if tag in ("absatz", "listelem", "schlussteil", "schluss", "beschr", "ueberschrift") \
+        # Outside tables only provision text counts; editorial notes (beachte,
+        # dates, keywords) are dropped by the pipeline on purpose. Inside a table
+        # all cell text counts. Whitespace separates every text node so table
+        # cells never merge into one token.
+        if not in_table and tag in ("absatz", "listelem", "schlussteil", "schluss", "beschr", "ueberschrift") \
                 and elem.get("ct") != "text":
             return
-        if tag == "table":
-            return  # tables are collected separately below, including annex tables
+        now_in_table = in_table or tag == "table"
         if elem.text:
             parts.append(elem.text)
         for child in elem:
-            walk(child)
+            walk(child, now_in_table)
             if child.tail:
                 parts.append(child.tail)
 
     walk(nutzdaten)
-    # Annex tables can sit outside the provision-text elements; include every table
-    # that is not metadata or a running header/footer.
-    for table in nutzdaten.iter(f"{NS}table"):
-        ancestor_ct = table.get("ct")
-        if ancestor_ct in METADATA_CT:
-            continue
-        for row in table.iter(f"{NS}tr"):
-            for cell in row:
-                if cell.tag.split("}", 1)[-1] in ("td", "th"):
-                    parts.append("".join(cell.itertext()))
     # Separate the pieces with spaces: table cells and paragraphs must not merge into one token.
     return " ".join(" ".join(parts).split())
 
@@ -258,11 +249,12 @@ def main() -> int:
     ap.add_argument("--laws-dir", type=Path, default=REPO_ROOT / "data" / "laws")
     ap.add_argument("--cache-dir", type=Path, default=REPO_ROOT / "data" / "nor_cache")
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--gsn-map", type=Path, default=REPO_ROOT / "data" / "gsn_to_abbrev.json")
     ap.add_argument("--workers", type=int, default=10)
     ap.add_argument("--only", nargs="*")
     args = ap.parse_args()
 
-    gsn_map = json.loads((REPO_ROOT / "data" / "gsn_to_abbrev.json").read_text(encoding="utf-8"))
+    gsn_map = json.loads(args.gsn_map.read_text(encoding="utf-8"))
     by_abbrev = {}
     for gsn, abbrev in sorted(gsn_map.items()):
         by_abbrev.setdefault(abbrev, gsn)

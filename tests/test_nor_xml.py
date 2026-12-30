@@ -201,9 +201,11 @@ class TestTables:
         xml = document("<liste>" + table(["A", "1,5"]) + "</liste>")
         assert nor_xml.parse_nor_xml(xml, "NOR1", "§ 1")["body"] == "A | 1,5"
 
-    def test_nested_table_is_text_of_its_cell(self):
+    def test_nested_table_is_kept_as_its_own_table_block(self):
         xml = document("<table><tr><td>x" + table(["A", "1,5"]) + "</td></tr></table>")
-        assert nor_xml.parse_nor_xml(xml, "NOR1", "§ 1")["body"] == "x A 1,5"
+        parsed = nor_xml.parse_nor_xml(xml, "NOR1", "§ 1")
+        assert [b["type"] for b in parsed["body_blocks"]] == ["text", "table"]
+        assert "A" in parsed["body"] and "1,5" in parsed["body"]
 
     def test_table_of_an_editorial_note_is_not_provision_text(self):
         note = table(["Hinweis"]).replace('ct="text"', 'ct="beachte"')
@@ -350,3 +352,24 @@ class TestSpacingParagraphs:
 def test_anfo_third_item_is_not_lost():
     parsed = nor_xml.parse_nor_xml(fixture_xml("NOR12023209"), "NOR12023209", "§ 3")
     assert "3. die Sicherstellung oder Rückstellung des Heiratsgutes" in parsed["body"]
+
+
+class TestLayoutWrapperTables:
+    """RIS sometimes wraps a table in a one-cell layout table; the inner rows must stay rows."""
+
+    def test_wrapper_table_is_unwrapped_into_its_inner_rows(self):
+        parsed = nor_xml.parse_nor_xml(fixture_xml("NOR40185091"), "NOR40185091", "§ 3")
+        tables = [b for b in parsed["body_blocks"] if b["type"] == "table"]
+        all_cells = " ".join(c["text"] for t in tables for row in t["rows"] for c in row)
+        assert "4401 10 00" in all_cells or "4401 10" in all_cells
+        assert any(len(t["rows"]) >= 15 for t in tables), [len(t["rows"]) for t in tables]
+        kn = [t for t in tables if any("4401" in row[0]["text"] for row in t["rows"])]
+        assert kn and all(len(row) == 2 for t in kn for row in t["rows"])
+
+
+def test_text_and_table_inside_layout_cell_are_emitted_in_order():
+    parsed = nor_xml.parse_nor_xml(fixture_xml("NOR40246551"), "NOR40246551", "Anlage 5A")
+    types = [b["type"] for b in parsed["body_blocks"]]
+    assert "table" in types and types[0] == "text"
+    tables = [b for b in parsed["body_blocks"] if b["type"] == "table"]
+    assert any(len(t["rows"]) >= 8 for t in tables)

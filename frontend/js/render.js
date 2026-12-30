@@ -89,6 +89,9 @@ export function headerStats(meta) {
 
 /* List */
 
+// Directory keys of instruments without an official abbreviation are title slugs.
+export const displayAbbrev = (abbrev) => (abbrev.includes('_') ? abbrev.replaceAll('_', ' ') : abbrev);
+
 const SORT_LABELS = { name: 'Name', versions: 'Fassungen', sections: 'Paragrafen' };
 
 export function listPage(sort) {
@@ -110,6 +113,15 @@ export const hitCount = (hits, total, query) => (query
   ? `${formatNumber(hits)} von ${countOf(total, 'Vorschrift', 'Vorschriften')}`
   : countOf(total, 'Vorschrift', 'Vorschriften'));
 
+export function pagination(pages, current, total) {
+  if (pages <= 1) return '';
+  return `<nav class="pagination" aria-label="Seiten der Liste">
+    <button type="button" data-page="prev" ${current <= 1 ? 'disabled' : ''}>Zurück</button>
+    <span id="page-info">Seite ${current} von ${pages}</span>
+    <button type="button" data-page="next" ${current >= pages ? 'disabled' : ''}>Weiter</button>
+  </nav>`;
+}
+
 export function lawList(laws, query) {
   if (!laws.length) {
     return `<p class="notice">${query
@@ -122,7 +134,7 @@ export function lawList(laws, query) {
 const lawCard = (law) => `
   <li>
     <a class="law-card" href="${esc(lawUrl(law.abbrev))}">
-      <span class="abbrev">${esc(law.abbrev)}${syntheticMark(law)}</span>
+      <span class="abbrev">${esc(displayAbbrev(law.abbrev))}${syntheticMark(law)}</span>
       ${law.name ? `<span class="law-name" title="${esc(law.name)}">${esc(law.name)}</span>` : ''}
       <span class="meta">
         <span class="card-versions">${versionCount(law.versions)}</span>
@@ -163,7 +175,7 @@ export function detailPage(law, snapshot) {
       <div class="detail-sidebar">
         <a href="/" class="back-link">Alle Vorschriften</a>
         <div class="detail-header">
-          ${heading(law.abbrev, syntheticMark(law))}
+          ${heading(displayAbbrev(law.abbrev), syntheticMark(law))}
           ${law.name ? `<p class="full-name">${esc(law.name)}</p>` : ''}
           ${law.synthetic ? '<p class="synthetic-note">* Kein offizielles Kurzwort, plausibel ergänzt</p>' : ''}
         </div>
@@ -265,7 +277,7 @@ export function fassung(law, version, sections) {
   const options = sections.map((section, i) => `<option value="section-${i}">${esc(section.heading)}</option>`);
   return `
     <div class="fassung-header">
-      <h2>${esc(law.abbrev)}: ${esc(versionTitle(version))}</h2>
+      <h2>${esc(displayAbbrev(law.abbrev))}: ${esc(versionTitle(version))}</h2>
       ${law.gsn && !isUndetermined(version)
         ? externalLink(risUrl(law.gsn, version.fassung_vom), 'Diese Fassung im RIS') : ''}
       <span class="jump">
@@ -328,7 +340,7 @@ export function diff(law, from, to, changedSections) {
 
   const header = `
     <div class="fassung-header">
-      <h2>${esc(law.abbrev)}: Vergleich ${esc(dateLabel(from))} → ${esc(dateLabel(to))}</h2>
+      <h2>${esc(displayAbbrev(law.abbrev))}: Vergleich ${esc(dateLabel(from))} → ${esc(dateLabel(to))}</h2>
     </div>`;
   if (!sections.length) {
     return `${header}<p class="notice">Keine Unterschiede zwischen diesen Fassungen.</p>`;

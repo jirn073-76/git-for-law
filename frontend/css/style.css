@@ -790,3 +790,11 @@ main > .loading, #result > .loading { min-height: 100vh; }
   background: var(--bg-alt);
   font-weight: 600;
 }
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1rem 0;
+}

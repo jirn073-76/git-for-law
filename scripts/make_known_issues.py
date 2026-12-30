@@ -74,6 +74,7 @@ def main() -> int:
     ap.add_argument("--second-harvest", type=Path, help="JSON object: abbreviation -> list of version dates")
     ap.add_argument("--harvest-report", type=Path,
                     help="data/harvest_report.json of a completed harvest; its fresh listings are the evidence")
+    ap.add_argument("--gsn-map", type=Path, help="gsn_to_abbrev.json to take the expected laws from")
     ap.add_argument("--out", type=Path, default=ROOT / "data" / "known_issues.json")
     args = ap.parse_args()
 
@@ -105,7 +106,7 @@ def main() -> int:
                 decision["head"] = head
             laws[abbrev] = decision
         expected = set()
-        gsn_map_path = args.laws_dir.parent / "gsn_to_abbrev.json"
+        gsn_map_path = args.gsn_map or args.laws_dir.parent / "gsn_to_abbrev.json"
         if gsn_map_path.exists():
             expected = set(json.loads(gsn_map_path.read_text(encoding="utf-8")).values())
         for abbrev in sorted(expected - set(report.get("laws", {}))):
