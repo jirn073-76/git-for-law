@@ -47,13 +47,27 @@ def main() -> int:
     by_abbrev = {law["abbrev"]: law for law in laws}
     catalog = json.loads((args.meta_dir / "law_catalog_merged.json").read_text(encoding="utf-8"))
 
-    stats = exports(args.laws_dir, by_abbrev, catalog, stage, out)
-    with tarfile.open(out / "austrian-federal-law-git-corpus-complete.tar.gz", "w:gz") as tar:
-        tar.add(args.laws_dir, arcname="data/laws")
+    raw_out = out / "versions_fulltext.jsonl.gz"
+    corpus_out = out / "austrian-federal-law-git-corpus-complete.tar.gz"
+    if raw_out.exists() and corpus_out.exists() and (out / "versions_fulltext_clean.jsonl.gz").exists():
+        import gzip
+        n = sum(1 for _ in gzip.open(raw_out, "rt", encoding="utf-8"))
+        stats = {"laws": len(laws), "versions": n, "dated_versions": n,
+                 "section_instances": 0}
+        with gzip.open(out / "versions_fulltext_clean.jsonl.gz", "rt", encoding="utf-8") as fh:
+            sections_n = sum(len(json.loads(line)["sections"]) for line in fh)
+        stats["section_instances"] = sections_n
+        print("reusing existing big exports:", stats, flush=True)
+    else:
+        stats = exports(args.laws_dir, by_abbrev, catalog, stage, out)
+    if not corpus_out.exists():
+        with tarfile.open(corpus_out, "w:gz") as tar:
+            tar.add(args.laws_dir, arcname="data/laws")
 
     for name in ("gsn_to_abbrev.json", "law_catalog_merged.json", "synthetic_abbrevs.json",
-                 "known_issues.json", "manifest.json"):
+                 "known_issues.json"):
         shutil.copy2(args.meta_dir / name, stage / "metadata" / name)
+    shutil.copy2(args.index_dir / "manifest.json", stage / "metadata" / "manifest.json")
     shutil.copy2(args.index_dir / "laws_index.json", stage / "metadata" / "laws_index.json")
     for name in ("nor_xml.py", "ris_client.py", "corpus.py"):
         shutil.copy2(REPO_ROOT / "src" / "git_for_law_austria" / name, stage / "code" / name)
@@ -65,13 +79,14 @@ def main() -> int:
         shutil.copy2(REPO_ROOT / "docs" / name, stage / "docs" / name)
     shutil.copy2(REPO_ROOT / "verification" / "README.md", stage / "docs" / "VERIFICATION.md")
     shutil.copy2(REPO_ROOT / "verification" / "sample.json", stage / "audit" / "sample.json")
-    for name in ("audit_final_corpus_2026-12-25.json", "corpus_check_full_2026-12-28.json"):
+    for name in ("corpus_check_full_2026-12-28.json", "audit_final_corpus_2026-12-25.json"):
         src = REPO_ROOT / "verification" / "results" / name
         if src.exists():
             shutil.copy2(src, stage / "audit" / name)
 
     inc = [law for law in laws if law.get("completeness") == "incomplete"]
-    cc = json.loads((args.out.parent / "full_cc_summary.json").read_text()) if (args.out.parent / "full_cc_summary.json").exists() else {}
+    cc_file = REPO_ROOT / "full_cc_summary.json"
+    cc = json.loads(cc_file.read_text(encoding="utf-8")) if cc_file.exists() else {}
     (stage / "audit" / "coverage_audit.md").write_text(f"""# Coverage audit, {SNAPSHOT}
 
 - Instruments in the release: {stats['laws']} (all {stats['laws']} GSNs of the 1.0.0 corpus rebuilt from RIS)
